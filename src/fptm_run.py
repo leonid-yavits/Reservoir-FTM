@@ -3,8 +3,9 @@ import subprocess, sys, os, re, csv, time
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 JULIA = os.environ.get('JULIA', 'julia')
 THREADS = os.environ.get('JULIA_THREADS', '2')
-CONFIGS = {  # (clauses per class and polarity, T, S, L, LF)
-    'c20': (20, 20, 200, 150, 75), 'c100': (100, 20, 200, 16, 8), 'c200': (200, 20, 200, 16, 8)}
+CONFIGS = {  # (clauses per class, half positive and half negative, T, S, L, LF)
+    'c20': (20, 20, 200, 150, 75), 'c100': (100, 20, 200, 16, 8), 'c200': (200, 20, 200, 16, 8),
+    'c512': (512, 32, 200, 16, 8)}
 
 def run(datadir, cfg, epochs, seed, tag, results_csv, incl=200):
     c = CONFIGS[cfg]
