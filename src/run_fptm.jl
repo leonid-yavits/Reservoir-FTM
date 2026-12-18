@@ -1,7 +1,7 @@
 # FPTM driver: loads packed-bit datasets written by Python, trains the reference
 # FuzzyPatternTM (BooBSD/FuzzyPatternTM, unmodified), selects the epoch on the
 # validation split, reports test accuracy at that epoch.
-include(joinpath(@__DIR__, "..", "third_party", "FuzzyPatternTM", "src", "FuzzyPatternTM.jl"))
+include(joinpath(@__DIR__, "..", "fptm_ref", "src", "FuzzyPatternTM.jl"))
 using .FuzzyPatternTM: TMInput, TMClassifier, train!, predict, accuracy, diff_count
 using .FuzzyPatternTM
 using Random, Printf

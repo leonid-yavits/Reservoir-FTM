@@ -1,7 +1,6 @@
-data/
 work/
-logs/
-results/
-third_party/
+out/
+data/
+fptm_ref/
 __pycache__/
-*.npz
+*.pyc

@@ -8,7 +8,7 @@ Split rules:
 - **Track split (GTSRB):** the official training set, split 80/20 by physical track within each class, so that no track appears in both splits.
 - **Stratified split:** all other datasets. A stratified 80/20 split, seed 0 (`load_imagefolder.py <name> <root> 32`, one subfolder per class).
 
-In every case, `prep_images.py` takes a random 10% of the training split as the validation split (seed 0).
+In every case, `split_val` in `src/prep_images.py` (called by `src/prep_esn.py`) takes a random 10% of the training split as the validation split (seed 0).
 
 | Name (`<name>`) | Dataset | Source publication | Classes | Split |
 |---|---|---|---|---|

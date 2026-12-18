@@ -20,7 +20,6 @@ if __name__ == '__main__':
     np.random.seed(seed)
     (Xtr, ytr), (Xva, yva), (Xte, yte) = (load_bits(d, k) for k in ('train', 'val', 'test'))
     tm = (TMClassifier if kind == 'vanilla' else TMCoalescedClassifier)(C, T, s, platform='CPU')
-    os.makedirs(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'logs'), exist_ok=True)
     log = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'logs', f'{tag}_{kind}_C{C}_s{seed}.csv')
     best = (-1, 0, 0, 0, None); ttr = 0
     with open(log, 'w') as f:

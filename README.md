@@ -1,74 +1,41 @@
-# Reservoir-FTM
+# RvFTM: Reservoir Fuzzy-Pattern Tsetlin Machine
 
-Training and evaluation code for the Reservoir Fuzzy-Pattern Tsetlin Machine (RvFTM).
+Code for the paper "Reservoir Fuzzy-Pattern Tsetlin Machine for Memory Efficient Image Classification" (H. Shrot, L. Yavits, Bar-Ilan University).
 
-RvFTM classifies images in three steps:
+RvFTM feeds the booleanized states of a fixed, untrained echo state reservoir to a Fuzzy-Pattern Tsetlin Machine (FPTM).
 
-1. A fixed random convolutional reservoir maps each image to a feature vector. The reservoir is never trained.
-2. A per-feature thermometer code converts the features to bits.
-3. A Fuzzy-Pattern Tsetlin Machine (FPTM) learns the class rules from these bits. It is the only trained part.
+## Model
 
-## Pipeline
+* **Echo state reservoir** (`LocalESN` in `src/reservoir.py`). The image is scanned column by column: one column is one time step. Every vertical position holds 32 units with 5x5 input filters and recurrent weights to the neighbouring positions. Spectral radius 0.9, leak rate 0.3, input scaling 4, tanh, 4x4 average pooling of the states.
+* **Booleanization**: 3 level thermometer code at per feature training quartiles (`Thermometer` in `src/reservoir.py`).
+* **Readout**: the unmodified reference FPTM (Julia), cloned by `setup.sh` from github.com/BooBSD/FuzzyPatternTM at commit e25a51e1. 100 clauses per class (200 for Fashion-MNIST), T=20, S=200, L=16, LF=8, 100 epochs.
+* RvFTM-H uses the reservoir bits plus the pixel bits.
+* The reported test accuracy is taken at the first epoch with the highest validation accuracy.
 
-| Stage | Setting | Code |
+## Reproducing the paper
+
+1. Datasets: see `DATASETS.md`. They are converted to `data/<name>.npz`.
+2. `bash setup.sh` installs the Python packages and Julia, and clones the FPTM reference at the pinned commit.
+3. Optionally, edit `config.sh` (epochs, seeds, GPUs, CPU jobs and threads).
+4. `SEEDS="1 2 3" bash run.sh` prepares the bit sets (`prep_all.sh`, `src/prep_esn.py`) and runs every model of the main tables in the background (`run_all.py`).
+5. `bash collect.sh` packs the results.
+
+| Script | Paper content | Output |
 |---|---|---|
-| Input | RGB, 32×32, values scaled to [0, 1] (Fashion-MNIST: 28×28 grayscale) | `src/load_imagefolder.py`, `src/load_gtsrb.py` |
-| Reservoir | 32 filters of 5×5×C, standard normal weights, zero mean, unit norm, bias ~ N(0, 0.1²), tanh, 4×4 average pooling, seed 1. For 32×32 inputs: 32 × 7 × 7 = 1568 states | `src/reservoir.py` (`ConvReservoir`) |
-| Booleanization | 3 bit thermometer per state. Thresholds are the quartiles of each state on the training split. 1568 × 3 = 4704 bits | `src/reservoir.py` (`Thermometer`) |
-| Pixel bits (FPTM baseline, RvFTM-H) | 2 bit thermometer at 0.33 and 0.66 (Fashion-MNIST: 4 bits at 0, 0.25, 0.5, 0.75) | `src/prep_images.py` |
-| Readout | FPTM, 100 clauses per class, half positive and half negative (200 for Fashion-MNIST), T = 20, S = 200, L = 16, L_F = 8, 256 automaton states, include limit 200, 15 epochs | `src/fptm_run.py`, `src/run_fptm.jl` |
-| Epoch selection | Highest validation accuracy. Test accuracy is reported at that epoch | all drivers |
+| `run.sh` / `run_all.py` | FPTM, RvFTM, RvFTM-H, vanilla TM, doubled vanilla TM, CoTM, ridge and logistic regression readouts, Fashion-MNIST clause sweep | `out/fptm.csv`, `out/tm.csv`, `out/linear.csv` |
+| `run_r2.py` | Convolutional CoTM, additional readouts and front end variants | `out/r2_*.csv` |
+| `run_r3.py` | FPTM on edge filtered pixels (Sobel), alone and with the pixel bits | `out/r3_fptm.csv` |
+| `src/res_timing.py` | Reservoir inference time | `results/res_timing.json` |
+| `src/esn_convergence.py` | Reservoir state convergence along the scan | `results/esn_convergence.json` |
 
-The validation split is a random 10% of the training split (seed 0). Every fitted step (thermometer thresholds, standardization) uses the training split only.
+Every TM run writes a per epoch log (validation accuracy, test accuracy, training time, included literals) to `out/logs/`. The scripts can be restarted. Finished runs are skipped.
 
-## Baselines
+`src/prep_images.py` with `ConvReservoir` is the non recurrent random filter front end used to screen the filter count, filter size and pooling (supplementary material).
 
-| Model | Setting | Code |
-|---|---|---|
-| Vanilla TM on pixel bits and on reservoir bits | tmu 0.7.1, 100 clauses per class (200 for Fashion-MNIST), T = 25 (50), s = 10 | `src/tm_run.py` |
-| Coalesced TM on pixel bits and on reservoir bits | tmu 0.7.1, 2000 shared clauses, T = 2000, s = 10, 5 epochs | `src/tm_run.py` |
-| Ridge on standardized reservoir states | α ∈ {0.01, 0.1, 1, 10, 100, 1000}, selected on validation | `src/baselines.py`, `src/gridext.py` |
-| Logistic regression on reservoir bits | C ∈ {0.001, 0.01, 0.1, 1}, selected on validation. One more decade, up to 5000 iterations, where an edge value is selected | `src/baselines.py`, `src/gridext.py`, `src/gridext2.py` |
-| Literal count, doubled clause budget | Vanilla TM with twice the FPTM clauses and coalesced TM with 15 epochs, with included literal counting | `src/tm_run2.py` |
+## Hardware
 
-## Setup
-
-```bash
-pip install -r requirements.txt
-# FPTM reference implementation (Julia), used unmodified
-git clone https://github.com/BooBSD/FuzzyPatternTM.git third_party/FuzzyPatternTM
-git -C third_party/FuzzyPatternTM checkout e25a51e1ad6778f503f8725b9d98b60b4904e68b
-export JULIA=/path/to/julia     # default: julia on PATH
-```
-
-## Data
-
-The datasets are not included in this repository. Their licenses differ. [DATASETS.md](DATASETS.md) lists the source publication of each dataset and the command that converts it to `data/<name>.npz` with the splits used in the paper.
-
-## Running
-
-```bash
-# one dataset: reservoir, booleanization, FPTM / RvFTM / RvFTM-H, TM and CoTM baselines, linear readouts
-bash scripts/run_dataset.sh eurosat          # 15 FPTM epochs, seed 1
-bash scripts/run_dataset.sh fruits360 8      # 8 FPTM epochs
-bash scripts/run_dataset.sh eurosat 15 2     # another seed (reservoir seed = FPTM seed = 2)
-```
-
-Each driver appends one summary row per run to a CSV file under `results/`, and writes per epoch logs to `logs/`. The summary holds the validation selected epoch, the test accuracy at that epoch, the test macro-F1 (tmu and linear drivers), the training time and the number of included literals.
-
-The Fashion-MNIST clause sweep uses the `c20`, `c200` and `c512` configurations of `src/fptm_run.py` with 30, 15 and 30 epochs.
-
-Individual steps:
-
-```bash
-RAW_T=0.33,0.66 python3 src/prep_images.py <dataset> <workdir> 32 5 4 3 <seed>   # writes <workdir>/{raw,res,hyb}
-python3 src/fptm_run.py <workdir>/res c100 15 <seed> <tag> results/fptm.csv
-python3 src/tm_run.py <workdir>/res vanilla 100 25 10 15 <seed> <tag> results/tm.csv
-python3 src/baselines.py <workdir> <tag> results/linear.csv
-```
-
-Bit datasets are stored packed (`.xbin`, little endian bit order), with labels as int16 (`.ybin`) and a header with the sample count and bit count (`.hdr`).
+The paper runs used a server with an NVIDIA H100 (TMU CUDA for the vanilla TM and the CoTM) and multithreaded Julia on the CPU for the FPTM models.
 
 ## License
 
-MIT, see [LICENSE](LICENSE). The FPTM reference implementation is a separate project under its own MIT license.
+MIT (see `LICENSE`). The FPTM reference implementation and TMU are third party packages under their own licenses.
