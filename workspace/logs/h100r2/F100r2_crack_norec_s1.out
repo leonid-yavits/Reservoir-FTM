@@ -1,0 +1,1 @@
+{'tag': 'F100r2_crack_norec_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 26.3, 'best_val': '0.98281', 'epoch': '21', 'test_at_best_val': '0.97913', 'literals': '5864', 'train_s_to_epoch': '7.62', 'best_test_any_epoch': '0.98275', 'd': '4704'}

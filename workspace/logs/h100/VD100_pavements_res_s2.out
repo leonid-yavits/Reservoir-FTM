@@ -1,0 +1,1 @@
+{'tag': 'VD100_pavements_res_s2', 'model': 'vanilla', 'clauses': 200, 'T': 50, 's': 10.0, 'seed': 2, 'epochs': 100, 'best_val': 0.515, 'epoch': 64, 'test_at_best_val': 0.463, 'test_macroF1': 0.45274, 'train_s_to_epoch': 132.6, 'literals': 273025, 'd': 4704, 'platform': 'CPU'}

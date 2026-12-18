@@ -1,0 +1,1 @@
+{'tag': 'F100r3_facemask_edge_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 12.0, 'best_val': '0.91743', 'epoch': '69', 'test_at_best_val': '0.91320', 'literals': '5706', 'train_s_to_epoch': '5.95', 'best_test_any_epoch': '0.93276', 'd': '4050'}

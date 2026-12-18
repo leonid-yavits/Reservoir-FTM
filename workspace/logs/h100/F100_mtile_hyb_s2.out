@@ -1,0 +1,1 @@
+{'tag': 'F100_mtile_hyb_s2', 'cfg': 'c100', 'seed': 2, 'epochs': 100, 'wall_s': 12.3, 'best_val': '0.93458', 'epoch': '59', 'test_at_best_val': '0.94007', 'literals': '33034', 'train_s_to_epoch': '7.65', 'best_test_any_epoch': '0.97378', 'd': '10848'}

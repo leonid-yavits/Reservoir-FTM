@@ -1,0 +1,1 @@
+{'tag': 'F100_pavements_raw_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 52.8, 'best_val': '0.50250', 'epoch': '18', 'test_at_best_val': '0.42900', 'literals': '26234', 'train_s_to_epoch': '15.44', 'best_test_any_epoch': '0.44500', 'd': '6144'}

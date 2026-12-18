@@ -1,0 +1,1 @@
+{'tag': 'C100_crack_raw_s2', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 2, 'epochs': 100, 'best_val': 0.97062, 'epoch': 17, 'test_at_best_val': 0.9645, 'test_macroF1': 0.9645, 'train_s_to_epoch': 1421.8, 'literals': 767473, 'd': 6144, 'platform': 'CPU'}

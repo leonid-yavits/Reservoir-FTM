@@ -1,0 +1,1 @@
+{'tag': 'V100_cub200_raw_s1', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 1, 'epochs': 100, 'best_val': 0.0293, 'epoch': 68, 'test_at_best_val': 0.01548, 'test_macroF1': 0.0123, 'train_s_to_epoch': 299.0, 'literals': 1467602, 'd': 6144, 'platform': 'CPU'}

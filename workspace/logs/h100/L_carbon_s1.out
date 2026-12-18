@@ -1,0 +1,9 @@
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:253: LinAlgWarning: Ill-conditioned matrix (rcond=3.26974e-08): result may not be accurate.
+  dual_coef = linalg.solve(K, y, assume_a="pos", overwrite_a=False)
+{'tag': 'L_carbon_s1', 'readout': 'ridge_states', 'param': 1000, 'val_acc': 0.54167, 'test_acc': 0.50667, 'test_macroF1': 0.49518, 'fit_s': 0.0, 'd': 1568}
+{'tag': 'L_carbon_s1', 'readout': 'ridge_bits', 'param': 1000, 'val_acc': 0.56667, 'test_acc': 0.54667, 'test_macroF1': 0.54312, 'fit_s': 0.1, 'd': 4704}
+{'tag': 'L_carbon_s1', 'readout': 'logreg_bits', 'param': 0.01, 'val_acc': 0.525, 'test_acc': 0.54333, 'test_macroF1': 0.54071, 'fit_s': 1.0, 'd': 4704}
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:253: LinAlgWarning: Ill-conditioned matrix (rcond=1.08055e-08): result may not be accurate.
+  dual_coef = linalg.solve(K, y, assume_a="pos", overwrite_a=False)
+{'tag': 'L_carbon_s1', 'readout': 'ridge_states', 'param': 0.01, 'val_acc': 0.35, 'test_acc': 0.50333, 'test_macroF1': 0.49443, 'fit_s': 0.0, 'd': 1568, 'converged': 1}
+{'tag': 'L_carbon_s1', 'readout': 'logreg_bits', 'param': 0.001, 'val_acc': 0.575, 'test_acc': 0.54, 'test_macroF1': 0.53657, 'fit_s': 0.3, 'd': 4704, 'converged': 1}

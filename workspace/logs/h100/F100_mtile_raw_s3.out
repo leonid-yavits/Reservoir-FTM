@@ -1,0 +1,1 @@
+{'tag': 'F100_mtile_raw_s3', 'cfg': 'c100', 'seed': 3, 'epochs': 100, 'wall_s': 11.0, 'best_val': '0.74766', 'epoch': '31', 'test_at_best_val': '0.71161', 'literals': '54999', 'train_s_to_epoch': '5.10', 'best_test_any_epoch': '0.74906', 'd': '6144'}

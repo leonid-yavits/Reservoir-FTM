@@ -1,0 +1,1 @@
+{'tag': 'F100r3_fer2013_edgehyb_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 693.9, 'best_val': '0.44564', 'epoch': '59', 'test_at_best_val': '0.45319', 'literals': '15720', 'train_s_to_epoch': '449.04', 'best_test_any_epoch': '0.46322', 'd': '10194'}

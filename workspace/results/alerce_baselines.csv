@@ -1,0 +1,4 @@
+tag,readout,param,val_acc,test_acc,test_macroF1,fit_s,d
+alerce_N1000,ridge_states,0.1,0.76832,0.76053,0.32658,2.1,1000
+alerce_N1000,ridge_bits,10,0.76731,0.76243,0.32612,9.8,3000
+alerce_N1000,logreg_bits,0.01,0.78765,0.78603,0.38397,163.6,3000

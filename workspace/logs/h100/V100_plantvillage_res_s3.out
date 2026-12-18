@@ -1,0 +1,1 @@
+{'tag': 'V100_plantvillage_res_s3', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 3, 'epochs': 100, 'best_val': 0.56318, 'epoch': 88, 'test_at_best_val': 0.55415, 'test_macroF1': 0.49124, 'train_s_to_epoch': 1562.3, 'literals': 291974, 'd': 4704, 'platform': 'CPU'}

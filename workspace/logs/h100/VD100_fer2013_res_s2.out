@@ -1,0 +1,1 @@
+{'tag': 'VD100_fer2013_res_s2', 'model': 'vanilla', 'clauses': 200, 'T': 50, 's': 10.0, 'seed': 2, 'epochs': 100, 'best_val': 0.39477, 'epoch': 59, 'test_at_best_val': 0.39649, 'test_macroF1': 0.32899, 'train_s_to_epoch': 1239.9, 'literals': 32944, 'd': 4704, 'platform': 'CPU'}

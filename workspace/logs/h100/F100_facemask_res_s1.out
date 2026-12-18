@@ -1,0 +1,1 @@
+{'tag': 'F100_facemask_res_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 7.4, 'best_val': '0.93578', 'epoch': '33', 'test_at_best_val': '0.96088', 'literals': '5911', 'train_s_to_epoch': '3.04', 'best_test_any_epoch': '0.96944', 'd': '4704'}

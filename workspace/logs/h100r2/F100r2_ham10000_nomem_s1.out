@@ -1,0 +1,1 @@
+{'tag': 'F100r2_ham10000_nomem_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 16.5, 'best_val': '0.77500', 'epoch': '25', 'test_at_best_val': '0.72372', 'literals': '24968', 'train_s_to_epoch': '6.59', 'best_test_any_epoch': '0.72873', 'd': '4704'}

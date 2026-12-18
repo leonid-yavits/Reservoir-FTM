@@ -1,0 +1,1 @@
+{'tag': 'F100_brainmri_res_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 15.8, 'best_val': '0.96497', 'epoch': '48', 'test_at_best_val': '0.96339', 'literals': '12013', 'train_s_to_epoch': '8.86', 'best_test_any_epoch': '0.97025', 'd': '4704'}

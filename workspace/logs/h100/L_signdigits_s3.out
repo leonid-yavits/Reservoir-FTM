@@ -1,0 +1,9 @@
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:253: LinAlgWarning: Ill-conditioned matrix (rcond=1.34415e-08): result may not be accurate.
+  dual_coef = linalg.solve(K, y, assume_a="pos", overwrite_a=False)
+{'tag': 'L_signdigits_s3', 'readout': 'ridge_states', 'param': 100, 'val_acc': 0.90303, 'test_acc': 0.90465, 'test_macroF1': 0.90348, 'fit_s': 0.1, 'd': 1568}
+{'tag': 'L_signdigits_s3', 'readout': 'ridge_bits', 'param': 1000, 'val_acc': 0.87273, 'test_acc': 0.88998, 'test_macroF1': 0.88866, 'fit_s': 0.2, 'd': 4704}
+{'tag': 'L_signdigits_s3', 'readout': 'logreg_bits', 'param': 0.1, 'val_acc': 0.88485, 'test_acc': 0.89487, 'test_macroF1': 0.89505, 'fit_s': 2.9, 'd': 4704}
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:253: LinAlgWarning: Ill-conditioned matrix (rcond=1.89602e-09): result may not be accurate.
+  dual_coef = linalg.solve(K, y, assume_a="pos", overwrite_a=False)
+{'tag': 'L_signdigits_s3', 'readout': 'ridge_states', 'param': 0.01, 'val_acc': 0.60606, 'test_acc': 0.66015, 'test_macroF1': 0.67242, 'fit_s': 0.1, 'd': 1568, 'converged': 1}
+{'tag': 'L_signdigits_s3', 'readout': 'logreg_bits', 'param': 0.001, 'val_acc': 0.8, 'test_acc': 0.86064, 'test_macroF1': 0.8604, 'fit_s': 3.7, 'd': 4704, 'converged': 1}

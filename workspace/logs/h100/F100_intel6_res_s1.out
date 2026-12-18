@@ -1,0 +1,1 @@
+{'tag': 'F100_intel6_res_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 100.1, 'best_val': '0.67569', 'epoch': '89', 'test_at_best_val': '0.66000', 'literals': '15805', 'train_s_to_epoch': '85.71', 'best_test_any_epoch': '0.67333', 'd': '4704'}

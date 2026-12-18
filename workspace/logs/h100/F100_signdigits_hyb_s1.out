@@ -1,0 +1,1 @@
+{'tag': 'F100_signdigits_hyb_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 22.5, 'best_val': '0.90303', 'epoch': '75', 'test_at_best_val': '0.90220', 'literals': '31791', 'train_s_to_epoch': '17.45', 'best_test_any_epoch': '0.90954', 'd': '10848'}

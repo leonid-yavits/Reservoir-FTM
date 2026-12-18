@@ -1,0 +1,4 @@
+tag,readout,param,val_acc,test_acc,test_macroF1,fit_s,d
+plantvillage_F32k5p4L3,ridge_states,0.1,0.68953,0.69638,0.55739,1.4,1568
+plantvillage_F32k5p4L3,ridge_bits,100,0.7855,0.77344,0.66493,9.7,4704
+plantvillage_F32k5p4L3,logreg_bits,0.1,0.8603,0.85934,0.81269,125.0,4704

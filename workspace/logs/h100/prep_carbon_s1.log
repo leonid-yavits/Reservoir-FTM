@@ -1,0 +1,1 @@
+{"ds": "carbon", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 1, "reservoir_s": 3.4336190223693848, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}

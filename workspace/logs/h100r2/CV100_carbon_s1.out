@@ -1,0 +1,1 @@
+{'tag': 'CV100_carbon_s1', 'model': 'conv_coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'patch': 10, 'seed': 1, 'epochs': 100, 'best_val': 0.73333, 'epoch': 51, 'test_at_best_val': 0.71667, 'test_macroF1': 0.71689, 'train_s_to_epoch': 784.3, 'platform': 'CPU'}

@@ -1,0 +1,2 @@
+epoch,val_acc,test_acc,train_s
+1,0.67733,0.67670,32.2

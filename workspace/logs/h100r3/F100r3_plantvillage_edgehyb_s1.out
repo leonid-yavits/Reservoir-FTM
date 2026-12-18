@@ -1,0 +1,1 @@
+{'tag': 'F100r3_plantvillage_edgehyb_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 820.6, 'best_val': '0.83452', 'epoch': '99', 'test_at_best_val': '0.82791', 'literals': '120486', 'train_s_to_epoch': '784.23', 'best_test_any_epoch': '0.83077', 'd': '10194'}

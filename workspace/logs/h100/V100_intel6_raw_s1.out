@@ -1,0 +1,1 @@
+{'tag': 'V100_intel6_raw_s1', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 1, 'epochs': 100, 'best_val': 0.54811, 'epoch': 32, 'test_at_best_val': 0.52333, 'test_macroF1': 0.51829, 'train_s_to_epoch': 171.1, 'literals': 30818, 'd': 6144, 'platform': 'CPU'}

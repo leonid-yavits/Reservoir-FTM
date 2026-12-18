@@ -1,0 +1,31 @@
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:216: LinAlgWarning: Ill-conditioned matrix (rcond=3.44939e-09): result may not be accurate.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:216: LinAlgWarning: Ill-conditioned matrix (rcond=2.7002e-08): result may not be accurate.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'L_pavements_s1', 'readout': 'ridge_states', 'param': 10, 'val_acc': 0.495, 'test_acc': 0.477, 'test_macroF1': 0.45471, 'fit_s': 0.1, 'd': 1568}
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:253: LinAlgWarning: Ill-conditioned matrix (rcond=1.1494e-08): result may not be accurate.
+  dual_coef = linalg.solve(K, y, assume_a="pos", overwrite_a=False)
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:253: LinAlgWarning: Ill-conditioned matrix (rcond=5.79554e-08): result may not be accurate.
+  dual_coef = linalg.solve(K, y, assume_a="pos", overwrite_a=False)
+{'tag': 'L_pavements_s1', 'readout': 'ridge_bits', 'param': 1000, 'val_acc': 0.57, 'test_acc': 0.515, 'test_macroF1': 0.50133, 'fit_s': 0.3, 'd': 4704}
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:469: ConvergenceWarning: lbfgs failed to converge (status=1):
+STOP: TOTAL NO. of ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:469: ConvergenceWarning: lbfgs failed to converge (status=1):
+STOP: TOTAL NO. of ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+{'tag': 'L_pavements_s1', 'readout': 'logreg_bits', 'param': 0.01, 'val_acc': 0.5975, 'test_acc': 0.539, 'test_macroF1': 0.53435, 'fit_s': 4.4, 'd': 4704}
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:216: LinAlgWarning: Ill-conditioned matrix (rcond=8.28637e-10): result may not be accurate.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'L_pavements_s1', 'readout': 'ridge_states', 'param': 0.01, 'val_acc': 0.42, 'test_acc': 0.416, 'test_macroF1': 0.4151, 'fit_s': 0.1, 'd': 1568, 'converged': 1}
+{'tag': 'L_pavements_s1', 'readout': 'logreg_bits', 'param': 0.001, 'val_acc': 0.5725, 'test_acc': 0.514, 'test_macroF1': 0.49841, 'fit_s': 2.8, 'd': 4704, 'converged': 1}

@@ -1,0 +1,1 @@
+{'tag': 'V100_brainmri_raw_s2', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 2, 'epochs': 100, 'best_val': 0.7303, 'epoch': 62, 'test_at_best_val': 0.67353, 'test_macroF1': 0.66838, 'train_s_to_epoch': 111.2, 'literals': 228186, 'd': 6144, 'platform': 'CPU'}

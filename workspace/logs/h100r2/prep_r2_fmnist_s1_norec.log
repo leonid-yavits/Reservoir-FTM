@@ -1,0 +1,1 @@
+{'ds': 'fmnist', 'variant': 'norec', 'seed': 1, 'rho': 0.0, 'leak': 0.3, 'reservoir_s': 97.37939453125, 'W_in': 800, 'W_nnz': 0, 'b': 32}

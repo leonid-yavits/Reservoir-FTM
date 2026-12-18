@@ -1,0 +1,1 @@
+{'tag': 'CV100_gtsrb_s1', 'model': 'conv_coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'patch': 10, 'seed': 1, 'epochs': 100, 'best_val': 0.70448, 'epoch': 53, 'test_at_best_val': 0.47709, 'test_macroF1': 0.37272, 'train_s_to_epoch': 15814.6, 'platform': 'CPU'}

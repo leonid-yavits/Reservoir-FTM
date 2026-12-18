@@ -1,0 +1,1 @@
+{'tag': 'F100r2_signdigits_norec_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 9.7, 'best_val': '0.90303', 'epoch': '74', 'test_at_best_val': '0.89487', 'literals': '29620', 'train_s_to_epoch': '6.35', 'best_test_any_epoch': '0.90954', 'd': '4704'}

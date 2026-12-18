@@ -1,0 +1,1 @@
+{'tag': 'C100_weather_raw_s3', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 3, 'epochs': 100, 'best_val': 0.86667, 'epoch': 84, 'test_at_best_val': 0.86607, 'test_macroF1': 0.85754, 'train_s_to_epoch': 134.4, 'literals': 37090, 'd': 6144, 'platform': 'CPU'}

@@ -1,0 +1,1 @@
+{'tag': 'F100r3_malaria_edgehyb_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 219.0, 'best_val': '0.83394', 'epoch': '33', 'test_at_best_val': '0.83345', 'literals': '5009', 'train_s_to_epoch': '78.41', 'best_test_any_epoch': '0.83491', 'd': '10194'}

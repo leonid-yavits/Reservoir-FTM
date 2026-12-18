@@ -1,0 +1,1 @@
+{'tag': 'V100_mtile_res_s2', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 2, 'epochs': 100, 'best_val': 0.72897, 'epoch': 35, 'test_at_best_val': 0.68165, 'test_macroF1': 0.51735, 'train_s_to_epoch': 11.5, 'literals': 31039, 'd': 4704, 'platform': 'CPU'}

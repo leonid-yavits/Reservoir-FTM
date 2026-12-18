@@ -1,0 +1,1 @@
+{'tag': 'C100_ham10000_raw_s3', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 3, 'epochs': 100, 'best_val': 0.745, 'epoch': 50, 'test_at_best_val': 0.6957, 'test_macroF1': 0.31726, 'train_s_to_epoch': 679.5, 'literals': 126992, 'd': 6144, 'platform': 'CPU'}

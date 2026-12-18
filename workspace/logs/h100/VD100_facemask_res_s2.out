@@ -1,0 +1,1 @@
+{'tag': 'VD100_facemask_res_s2', 'model': 'vanilla', 'clauses': 200, 'T': 50, 's': 10.0, 'seed': 2, 'epochs': 100, 'best_val': 0.87768, 'epoch': 74, 'test_at_best_val': 0.89731, 'test_macroF1': 0.89646, 'train_s_to_epoch': 81.4, 'literals': 27589, 'd': 4704, 'platform': 'CPU'}

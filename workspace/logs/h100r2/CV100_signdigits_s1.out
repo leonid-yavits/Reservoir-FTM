@@ -1,0 +1,1 @@
+{'tag': 'CV100_signdigits_s1', 'model': 'conv_coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'patch': 10, 'seed': 1, 'epochs': 100, 'best_val': 0.90909, 'epoch': 98, 'test_at_best_val': 0.87775, 'test_macroF1': 0.87652, 'train_s_to_epoch': 1336.0, 'platform': 'CPU'}

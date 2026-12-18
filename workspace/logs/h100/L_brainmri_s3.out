@@ -1,0 +1,15 @@
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:216: LinAlgWarning: Ill-conditioned matrix (rcond=1.11063e-08): result may not be accurate.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:216: LinAlgWarning: Ill-conditioned matrix (rcond=5.11976e-08): result may not be accurate.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'L_brainmri_s3', 'readout': 'ridge_states', 'param': 1, 'val_acc': 0.90893, 'test_acc': 0.92906, 'test_macroF1': 0.92459, 'fit_s': 0.2, 'd': 1568}
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:216: LinAlgWarning: Ill-conditioned matrix (rcond=1.84794e-08): result may not be accurate.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:216: LinAlgWarning: Ill-conditioned matrix (rcond=5.25376e-08): result may not be accurate.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'L_brainmri_s3', 'readout': 'ridge_bits', 'param': 100, 'val_acc': 0.90718, 'test_acc': 0.93364, 'test_macroF1': 0.9286, 'fit_s': 2.3, 'd': 4704}
+{'tag': 'L_brainmri_s3', 'readout': 'logreg_bits', 'param': 1, 'val_acc': 0.92995, 'test_acc': 0.93745, 'test_macroF1': 0.93248, 'fit_s': 15.2, 'd': 4704}
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:216: LinAlgWarning: Ill-conditioned matrix (rcond=7.24635e-09): result may not be accurate.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'L_brainmri_s3', 'readout': 'ridge_states', 'param': 0.01, 'val_acc': 0.89667, 'test_acc': 0.91915, 'test_macroF1': 0.91369, 'fit_s': 0.4, 'd': 1568, 'converged': 1}
+{'tag': 'L_brainmri_s3', 'readout': 'logreg_bits', 'param': 0.001, 'val_acc': 0.87916, 'test_acc': 0.83066, 'test_macroF1': 0.81934, 'fit_s': 22.5, 'd': 4704, 'converged': 1}

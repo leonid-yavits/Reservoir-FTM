@@ -1,0 +1,2 @@
+{'tag': 'tprobe_fm_raw_T50', 'model': 'vanilla', 'clauses': 200, 'T': 50, 's': 10.0, 'seed': 1, 'epochs': 4, 'best_val': np.float64(0.7365), 'epoch': 4, 'test_at_best_val': np.float64(0.7305), 'test_macroF1': 0.73359, 'train_s_to_epoch': 123.9, 'd': 3136}
+{'tag': 'tprobe_fm_raw_T200', 'model': 'vanilla', 'clauses': 200, 'T': 200, 's': 10.0, 'seed': 1, 'epochs': 4, 'best_val': np.float64(0.66583), 'epoch': 1, 'test_at_best_val': np.float64(0.6654), 'test_macroF1': 0.67657, 'train_s_to_epoch': 66.6, 'd': 3136}

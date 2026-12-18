@@ -1,0 +1,1 @@
+{'tag': 'F100r3_fmnist_edgehyb_s1', 'cfg': 'c200', 'seed': 1, 'epochs': 100, 'wall_s': 452.1, 'best_val': '0.92050', 'epoch': '92', 'test_at_best_val': '0.91340', 'literals': '50722', 'train_s_to_epoch': '409.29', 'best_test_any_epoch': '0.91570', 'd': '4150'}

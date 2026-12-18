@@ -1,0 +1,66 @@
+This is BibTeX, Version 0.99d (TeX Live 2023/Debian)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+The style file: elsarticle-num.bst
+Database file #1: references.bib
+Warning--empty pages in banbury2021mlperftiny
+Warning--empty pages in zhang2026convergence
+Warning--empty pages in seraj2022bandit
+Warning--empty pages in tarasyuk2024multilayer
+Warning--empty pages in qi2023fedtm
+Warning--empty pages in qi2025fedtmos
+Warning--can't use both volume and number fields in yadav2021absa
+Warning--empty pages in bakar2022hotmobile
+Warning--empty pages in ghazal2024yflash
+Warning--empty pages in rahman2025tunable
+Warning--can't use both volume and number fields in sharma2023dropclause
+Warning--empty pages in saxe2011random
+Warning--empty pages in lin2020mcunet
+Warning--empty pages in buckman2018thermometer
+Warning--empty year in fptmcode
+Warning--empty year in tmu
+Warning--empty year in deb2020facemask
+Warning--empty pages in parkhi2012pets
+Warning--empty year in nickparvar2021brain
+You've used 142 entries,
+            2952 wiz_defined-function locations,
+            1474 strings with 37667 characters,
+and the built_in function-call counts, 49807 in all, are:
+= -- 4642
+> -- 2026
+< -- 39
++ -- 770
+- -- 628
+* -- 3840
+:= -- 6731
+add.period$ -- 242
+call.type$ -- 142
+change.case$ -- 145
+chr.to.int$ -- 0
+cite$ -- 161
+duplicate$ -- 1482
+empty$ -- 5357
+format.name$ -- 752
+if$ -- 12707
+int.to.chr$ -- 0
+int.to.str$ -- 142
+missing$ -- 134
+newline$ -- 534
+num.names$ -- 142
+pop$ -- 879
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 0
+skip$ -- 3297
+stack$ -- 0
+substring$ -- 2527
+swap$ -- 558
+text.length$ -- 39
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 0
+warning$ -- 19
+while$ -- 344
+width$ -- 145
+write$ -- 1382
+(There were 19 warnings)

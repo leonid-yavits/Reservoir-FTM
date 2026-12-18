@@ -1,0 +1,1 @@
+{'tag': 'V100_gtsrb_raw_s2', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 2, 'epochs': 100, 'best_val': 0.50047, 'epoch': 77, 'test_at_best_val': 0.29246, 'test_macroF1': 0.22272, 'train_s_to_epoch': 1320.3, 'literals': 2037337, 'd': 6144, 'platform': 'CPU'}

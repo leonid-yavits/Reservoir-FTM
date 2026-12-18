@@ -1,0 +1,1 @@
+{'tag': 'F100r2_fmnist_norec_s1', 'cfg': 'c200', 'seed': 1, 'epochs': 100, 'wall_s': 218.6, 'best_val': '0.91200', 'epoch': '98', 'test_at_best_val': '0.89940', 'literals': '50167', 'train_s_to_epoch': '206.71', 'best_test_any_epoch': '0.90560', 'd': '3456'}

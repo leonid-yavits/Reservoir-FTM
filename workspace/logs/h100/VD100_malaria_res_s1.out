@@ -1,0 +1,1 @@
+{'tag': 'VD100_malaria_res_s1', 'model': 'vanilla', 'clauses': 200, 'T': 50, 's': 10.0, 'seed': 1, 'epochs': 100, 'best_val': 0.74637, 'epoch': 75, 'test_at_best_val': 0.74274, 'test_macroF1': 0.73929, 'train_s_to_epoch': 806.6, 'literals': 87745, 'd': 4704, 'platform': 'CPU'}

@@ -1,0 +1,1 @@
+{'tag': 'F100r3_signdigits_edge_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 16.4, 'best_val': '0.80000', 'epoch': '65', 'test_at_best_val': '0.81418', 'literals': '29748', 'train_s_to_epoch': '11.33', 'best_test_any_epoch': '0.83863', 'd': '4050'}

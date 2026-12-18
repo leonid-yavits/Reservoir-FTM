@@ -1,0 +1,1 @@
+{'tag': 'F100r3_fruits360_edgehyb_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 1794.2, 'best_val': '1.00000', 'epoch': '7', 'test_at_best_val': '0.91220', 'literals': '439971', 'train_s_to_epoch': '449.49', 'best_test_any_epoch': '0.93935', 'd': '10194'}

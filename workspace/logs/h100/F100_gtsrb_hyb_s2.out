@@ -1,0 +1,1 @@
+{'tag': 'F100_gtsrb_hyb_s2', 'cfg': 'c100', 'seed': 2, 'epochs': 100, 'wall_s': 185.7, 'best_val': '0.99467', 'epoch': '96', 'test_at_best_val': '0.83018', 'literals': '122795', 'train_s_to_epoch': '165.55', 'best_test_any_epoch': '0.83388', 'd': '10848'}

@@ -1,0 +1,60 @@
+                                                                                       December 12, 2026
+
+
+
+
+Editor in Chief
+Knowledge-Based Systems
+
+
+
+
+Dear Editor,
+
+We submit the manuscript Reservoir Fuzzy-Pattern Tsetlin Machine for Memory Ecient Image Classi-
+cation for consideration as a full length research article in Knowledge-Based Systems. The manuscript
+reaches the journal through the Elsevier transfer service.
+
+Tsetlin machines learn classication rules in propositional logic. Their inference consists of logic opera-
+tions and counting, and their models are sparse. The manuscript presents the Reservoir Fuzzy-Pattern
+Tsetlin Machine (RvFTM) for image classication. A xed, untrained echo state reservoir reads each
+image column by column and maps it to a feature vector. A thermometer code converts the features
+to bits, and a Fuzzy-Pattern Tsetlin Machine learns logic rules over them. One reservoir conguration
+serves all tasks, and only the logic readout is trained.
+
+The main results are as follows.
+
+
+    RvFTM is evaluated on 20 public image datasets from domains such as crop disease, remote
+      sensing, medical imaging, industrial inspection and trac signs.
+
+    Compared with ve baseline Tsetlin machines on the same pixel and reservoir encodings, all trained
+      for the same number of epochs, RvFTM or its hybrid variant is the most accurate on 18 of the 20
+      datasets.
+
+    The reservoir raises the accuracy of the Fuzzy-Pattern Tsetlin Machine on thermometer coded
+      pixels by 7.3% on average.
+
+    It is 1.41% more accurate than logistic regression on the same reservoir bits on average, while its
+      readout stores literal indices and no real valued weights.
+
+
+The work ts the scope of the journal in machine learning methods and logic based, knowledge ori-
+ented classiers.   The training and evaluation code is publicly available at      https://github.com/
+leonid-yavits/Reservoir-FTM.
+The manuscript is original. It has not been published and is not under consideration for publication
+elsewhere. The authors have no competing interests to declare. This research did not receive any specic
+grant from funding agencies. A supplementary material le and highlights accompany the manuscript.
+
+
+Sincerely,
+
+
+
+
+Prof. Leonid Yavits
+Faculty of Engineering
+EnICS Labs, Bar-Ilan University
+Ramat Gan, Israel
+leonid.yavits@biu.ac.il
+

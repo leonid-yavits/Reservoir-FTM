@@ -1,0 +1,1 @@
+{'tag': 'F100_plantvillage_res_s3', 'cfg': 'c100', 'seed': 3, 'epochs': 100, 'wall_s': 217.6, 'best_val': '0.89505', 'epoch': '52', 'test_at_best_val': '0.89133', 'literals': '111124', 'train_s_to_epoch': '127.56', 'best_test_any_epoch': '0.89455', 'd': '4704'}

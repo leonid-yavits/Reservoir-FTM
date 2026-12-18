@@ -1,0 +1,4 @@
+tag,readout,param,val_acc,test_acc,test_macroF1,fit_s,d
+fruits360_F32k5p4L3,ridge_states,0.1,0.99468,0.87831,0.86991,2.3,1568
+fruits360_F32k5p4L3,ridge_bits,0.1,1.0,0.94385,0.94022,15.4,4704
+fruits360_F32k5p4L3,logreg_bits,0.01,1.0,0.9472,0.94363,108.9,4704

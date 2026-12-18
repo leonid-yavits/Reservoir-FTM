@@ -1,0 +1,1 @@
+{'tag': 'CV100_crack_s1', 'model': 'conv_coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'patch': 10, 'seed': 1, 'epochs': 100, 'best_val': 0.98375, 'epoch': 34, 'test_at_best_val': 0.97825, 'test_macroF1': 0.97824, 'train_s_to_epoch': 13399.4, 'platform': 'CPU'}

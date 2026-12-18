@@ -1,0 +1,1 @@
+{'tag': 'V100_pets_res_s3', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 3, 'epochs': 100, 'best_val': 0.13536, 'epoch': 82, 'test_at_best_val': 0.11442, 'test_macroF1': 0.10992, 'train_s_to_epoch': 189.5, 'literals': 85336, 'd': 4704, 'platform': 'CPU'}

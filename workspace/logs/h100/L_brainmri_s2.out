@@ -1,0 +1,15 @@
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:216: LinAlgWarning: Ill-conditioned matrix (rcond=1.37181e-08): result may not be accurate.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:216: LinAlgWarning: Ill-conditioned matrix (rcond=5.2162e-08): result may not be accurate.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'L_brainmri_s2', 'readout': 'ridge_states', 'param': 1, 'val_acc': 0.90543, 'test_acc': 0.9283, 'test_macroF1': 0.92396, 'fit_s': 0.2, 'd': 1568}
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:216: LinAlgWarning: Ill-conditioned matrix (rcond=1.99679e-08): result may not be accurate.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:216: LinAlgWarning: Ill-conditioned matrix (rcond=5.44635e-08): result may not be accurate.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'L_brainmri_s2', 'readout': 'ridge_bits', 'param': 100, 'val_acc': 0.9282, 'test_acc': 0.92982, 'test_macroF1': 0.92422, 'fit_s': 2.4, 'd': 4704}
+{'tag': 'L_brainmri_s2', 'readout': 'logreg_bits', 'param': 0.1, 'val_acc': 0.9387, 'test_acc': 0.93745, 'test_macroF1': 0.93249, 'fit_s': 17.9, 'd': 4704}
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:216: LinAlgWarning: Ill-conditioned matrix (rcond=9.84336e-09): result may not be accurate.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'L_brainmri_s2', 'readout': 'ridge_states', 'param': 0.01, 'val_acc': 0.90018, 'test_acc': 0.9222, 'test_macroF1': 0.91761, 'fit_s': 0.2, 'd': 1568, 'converged': 1}
+{'tag': 'L_brainmri_s2', 'readout': 'logreg_bits', 'param': 0.001, 'val_acc': 0.87916, 'test_acc': 0.83295, 'test_macroF1': 0.82166, 'fit_s': 19.4, 'd': 4704, 'converged': 1}

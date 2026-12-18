@@ -1,0 +1,1 @@
+{'tag': 'F100r3_pavements_edgehyb_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 69.5, 'best_val': '0.58750', 'epoch': '30', 'test_at_best_val': '0.51900', 'literals': '26320', 'train_s_to_epoch': '38.65', 'best_test_any_epoch': '0.53000', 'd': '10194'}

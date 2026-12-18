@@ -1,0 +1,157 @@
+{'tag': 'eurosat_res_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 175.8, 'best_val': '0.70602', 'epoch': '12', 'test_at_best_val': '0.70463', 'literals': '24402', 'train_s_to_epoch': '108.97', 'best_test_any_epoch': '0.71130', 'd': '4704'}
+{'tag': 'eurosat_hyb_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 295.3, 'best_val': '0.74954', 'epoch': '10', 'test_at_best_val': '0.73093', 'literals': '25272', 'train_s_to_epoch': '186.59', 'best_test_any_epoch': '0.74222', 'd': '10848'}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 2.0471455641768443e-09.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.0014704621141846e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 8.405586271464927e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'eurosat_F32k5p4L3', 'readout': 'ridge_states', 'param': 1, 'val_acc': 0.55185, 'test_acc': 0.55407, 'test_macroF1': 0.54386, 'fit_s': 0.9, 'd': 1568}
+{'tag': 'eurosat_F32k5p4L3', 'readout': 'ridge_bits', 'param': 1000, 'val_acc': 0.63796, 'test_acc': 0.64685, 'test_macroF1': 0.63909, 'fit_s': 7.1, 'd': 4704}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+{'tag': 'eurosat_F32k5p4L3', 'readout': 'logreg_bits', 'param': 0.01, 'val_acc': 0.67037, 'test_acc': 0.67907, 'test_macroF1': 0.67348, 'fit_s': 48.5, 'd': 4704}
+{'tag': 'malaria_raw_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 136.2, 'best_val': '0.72505', 'epoch': '14', 'test_at_best_val': '0.71716', 'literals': '4590', 'train_s_to_epoch': '98.08', 'best_test_any_epoch': '0.72515', 'd': '6144'}
+{'tag': 'malaria_res_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 105.7, 'best_val': '0.81942', 'epoch': '14', 'test_at_best_val': '0.82221', 'literals': '4680', 'train_s_to_epoch': '74.26', 'best_test_any_epoch': '0.82257', 'd': '4704'}
+{'tag': 'malaria_hyb_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 206.5, 'best_val': '0.82668', 'epoch': '14', 'test_at_best_val': '0.82003', 'literals': '4845', 'train_s_to_epoch': '146.49', 'best_test_any_epoch': '0.82130', 'd': '10848'}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.2283338790552989e-09.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 9.674477219334676e-09.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 9.351703766924402e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'malaria_F32k5p4L3', 'readout': 'ridge_states', 'param': 0.1, 'val_acc': 0.79401, 'test_acc': 0.78828, 'test_macroF1': 0.78756, 'fit_s': 0.9, 'd': 1568}
+{'tag': 'malaria_F32k5p4L3', 'readout': 'ridge_bits', 'param': 1000, 'val_acc': 0.79401, 'test_acc': 0.78483, 'test_macroF1': 0.78479, 'fit_s': 6.8, 'd': 4704}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+{'tag': 'malaria_F32k5p4L3', 'readout': 'logreg_bits', 'param': 0.01, 'val_acc': 0.79038, 'test_acc': 0.78393, 'test_macroF1': 0.78385, 'fit_s': 17.5, 'd': 4704}
+{'tag': 'fer2013_raw_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 304.2, 'best_val': '0.37282', 'epoch': '15', 'test_at_best_val': '0.39217', 'literals': '15067', 'train_s_to_epoch': '265.07', 'best_test_any_epoch': '0.39217', 'd': '6144'}
+{'tag': 'fer2013_res_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 275.4, 'best_val': '0.41847', 'epoch': '11', 'test_at_best_val': '0.43188', 'literals': '14825', 'train_s_to_epoch': '183.98', 'best_test_any_epoch': '0.44400', 'd': '4704'}
+{'tag': 'fer2013_hyb_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 549.0, 'best_val': '0.42544', 'epoch': '14', 'test_at_best_val': '0.44483', 'literals': '14974', 'train_s_to_epoch': '456.47', 'best_test_any_epoch': '0.45333', 'd': '10848'}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 7.727315676220314e-09.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 3.905686796201735e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'fer2013_F32k5p4L3', 'readout': 'ridge_states', 'param': 0.1, 'val_acc': 0.41045, 'test_acc': 0.44009, 'test_macroF1': 0.35171, 'fit_s': 1.3, 'd': 1568}
+{'tag': 'fer2013_F32k5p4L3', 'readout': 'ridge_bits', 'param': 1000, 'val_acc': 0.41603, 'test_acc': 0.43285, 'test_macroF1': 0.36493, 'fit_s': 9.0, 'd': 4704}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+{'tag': 'fer2013_F32k5p4L3', 'readout': 'logreg_bits', 'param': 0.01, 'val_acc': 0.42056, 'test_acc': 0.42338, 'test_macroF1': 0.39499, 'fit_s': 70.8, 'd': 4704}
+{'tag': 'crack_raw_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 88.3, 'best_val': '0.97000', 'epoch': '12', 'test_at_best_val': '0.96213', 'literals': '10741', 'train_s_to_epoch': '40.37', 'best_test_any_epoch': '0.96275', 'd': '6144'}
+{'tag': 'crack_res_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 61.1, 'best_val': '0.97969', 'epoch': '8', 'test_at_best_val': '0.97662', 'literals': '6036', 'train_s_to_epoch': '18.80', 'best_test_any_epoch': '0.97825', 'd': '4704'}
+{'tag': 'crack_hyb_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 134.4, 'best_val': '0.98500', 'epoch': '14', 'test_at_best_val': '0.98350', 'literals': '7429', 'train_s_to_epoch': '47.56', 'best_test_any_epoch': '0.98425', 'd': '10848'}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.2885011280161507e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.9779600179958834e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'crack_F32k5p4L3', 'readout': 'ridge_states', 'param': 0.1, 'val_acc': 0.95406, 'test_acc': 0.95312, 'test_macroF1': 0.95304, 'fit_s': 1.3, 'd': 1568}
+{'tag': 'crack_F32k5p4L3', 'readout': 'ridge_bits', 'param': 100, 'val_acc': 0.96, 'test_acc': 0.95825, 'test_macroF1': 0.95825, 'fit_s': 9.7, 'd': 4704}
+{'tag': 'crack_F32k5p4L3', 'readout': 'logreg_bits', 'param': 0.01, 'val_acc': 0.96031, 'test_acc': 0.95975, 'test_macroF1': 0.95975, 'fit_s': 10.7, 'd': 4704}
+{'tag': 'gtsrb_raw_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 456.8, 'best_val': '0.77844', 'epoch': '15', 'test_at_best_val': '0.55487', 'literals': '108785', 'train_s_to_epoch': '406.64', 'best_test_any_epoch': '0.56996', 'd': '6144'}
+{'tag': 'gtsrb_res_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 320.0, 'best_val': '0.99091', 'epoch': '14', 'test_at_best_val': '0.88450', 'literals': '122863', 'train_s_to_epoch': '269.66', 'best_test_any_epoch': '0.88532', 'd': '4704'}
+{'tag': 'gtsrb_hyb_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 576.1, 'best_val': '0.99060', 'epoch': '15', 'test_at_best_val': '0.86502', 'literals': '124269', 'train_s_to_epoch': '489.86', 'best_test_any_epoch': '0.86735', 'd': '10848'}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.1299099433870197e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.8830739634267957e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 9.539602530139746e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'gtsrb_F32k5p4L3', 'readout': 'ridge_states', 'param': 1, 'val_acc': 0.91194, 'test_acc': 0.82936, 'test_macroF1': 0.72483, 'fit_s': 1.5, 'd': 1568}
+{'tag': 'gtsrb_F32k5p4L3', 'readout': 'ridge_bits', 'param': 0.1, 'val_acc': 0.98026, 'test_acc': 0.84925, 'test_macroF1': 0.7611, 'fit_s': 15.6, 'd': 4704}
+{'tag': 'gtsrb_F32k5p4L3', 'readout': 'logreg_bits', 'param': 0.1, 'val_acc': 0.98778, 'test_acc': 0.86475, 'test_macroF1': 0.75095, 'fit_s': 95.5, 'd': 4704}
+{'tag': 'weather_raw', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 5, 'best_val': np.float64(0.77778), 'epoch': 4, 'test_at_best_val': np.float64(0.78125), 'test_macroF1': 0.75855, 'train_s_to_epoch': 30.6, 'd': 6144}
+{'tag': 'weather_res', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 5, 'best_val': np.float64(0.83333), 'epoch': 4, 'test_at_best_val': np.float64(0.83929), 'test_macroF1': 0.81286, 'train_s_to_epoch': 20.9, 'd': 4704}
+{'tag': 'carbon_raw', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 5, 'best_val': np.float64(0.51667), 'epoch': 2, 'test_at_best_val': np.float64(0.48333), 'test_macroF1': 0.48122, 'train_s_to_epoch': 27.5, 'd': 6144}
+{'tag': 'carbon_res', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 5, 'best_val': np.float64(0.48333), 'epoch': 5, 'test_at_best_val': np.float64(0.53667), 'test_macroF1': 0.53151, 'train_s_to_epoch': 47.4, 'd': 4704}
+{'tag': 'mtile_raw', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 5, 'best_val': np.float64(0.71028), 'epoch': 1, 'test_at_best_val': np.float64(0.71161), 'test_macroF1': 0.13858, 'train_s_to_epoch': 12.5, 'd': 6144}
+{'tag': 'mtile_res', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 5, 'best_val': np.float64(0.71028), 'epoch': 1, 'test_at_best_val': np.float64(0.71161), 'test_macroF1': 0.13858, 'train_s_to_epoch': 9.2, 'd': 4704}
+{'tag': 'signdigits_raw', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 5, 'best_val': np.float64(0.63636), 'epoch': 5, 'test_at_best_val': np.float64(0.61125), 'test_macroF1': 0.60713, 'train_s_to_epoch': 88.1, 'd': 6144}
+{'tag': 'signdigits_res', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 5, 'best_val': np.float64(0.73939), 'epoch': 5, 'test_at_best_val': np.float64(0.76284), 'test_macroF1': 0.76189, 'train_s_to_epoch': 59.1, 'd': 4704}
+{'tag': 'facemask_raw', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 5, 'best_val': np.float64(0.88991), 'epoch': 4, 'test_at_best_val': np.float64(0.91443), 'test_macroF1': 0.91379, 'train_s_to_epoch': 73.6, 'd': 6144}
+{'tag': 'facemask_res', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 5, 'best_val': np.float64(0.91437), 'epoch': 5, 'test_at_best_val': np.float64(0.94377), 'test_macroF1': 0.94354, 'train_s_to_epoch': 50.9, 'd': 4704}
+{'tag': 'pavements_raw', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 5, 'best_val': np.float64(0.4275), 'epoch': 5, 'test_at_best_val': np.float64(0.368), 'test_macroF1': 0.34876, 'train_s_to_epoch': 198.8, 'd': 6144}
+{'tag': 'pavements_res', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 5, 'best_val': np.float64(0.515), 'epoch': 4, 'test_at_best_val': np.float64(0.486), 'test_macroF1': 0.46995, 'train_s_to_epoch': 103.1, 'd': 4704}
+{'tag': 'ham10000_raw', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 5, 'best_val': np.float64(0.7), 'epoch': 1, 'test_at_best_val': np.float64(0.67568), 'test_macroF1': 0.14753, 'train_s_to_epoch': 38.9, 'd': 6144}
+{'tag': 'ham10000_res', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 5, 'best_val': np.float64(0.7175), 'epoch': 4, 'test_at_best_val': np.float64(0.68869), 'test_macroF1': 0.17229, 'train_s_to_epoch': 78.1, 'd': 4704}
+{'tag': 'pets_raw', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 5, 'best_val': np.float64(0.11168), 'epoch': 5, 'test_at_best_val': np.float64(0.09885), 'test_macroF1': 0.08, 'train_s_to_epoch': 383.5, 'd': 6144}
+{'tag': 'pets_res', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 5, 'best_val': np.float64(0.10321), 'epoch': 4, 'test_at_best_val': np.float64(0.08869), 'test_macroF1': 0.07533, 'train_s_to_epoch': 203.7, 'd': 4704}
+{'tag': 'brainmri_raw', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 5, 'best_val': np.float64(0.80911), 'epoch': 5, 'test_at_best_val': np.float64(0.76278), 'test_macroF1': 0.74737, 'train_s_to_epoch': 162.0, 'd': 6144}
+{'tag': 'brainmri_res', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 5, 'best_val': np.float64(0.87916), 'epoch': 5, 'test_at_best_val': np.float64(0.84363), 'test_macroF1': 0.83022, 'train_s_to_epoch': 104.6, 'd': 4704}
+{'tag': 'animals6_raw', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 5, 'best_val': np.float64(0.51827), 'epoch': 4, 'test_at_best_val': np.float64(0.49214), 'test_macroF1': 0.38909, 'train_s_to_epoch': 461.3, 'd': 6144}
+{'tag': 'animals6_res', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 5, 'best_val': np.float64(0.54213), 'epoch': 4, 'test_at_best_val': np.float64(0.50027), 'test_macroF1': 0.40745, 'train_s_to_epoch': 364.9, 'd': 4704}
+{'tag': 'cub200_raw', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 5, 'best_val': np.float64(0.02076), 'epoch': 5, 'test_at_best_val': np.float64(0.02037), 'test_macroF1': 0.00737, 'train_s_to_epoch': 538.3, 'd': 6144}
+{'tag': 'cub200_res', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 5, 'best_val': np.float64(0.01954), 'epoch': 5, 'test_at_best_val': np.float64(0.02363), 'test_macroF1': 0.00869, 'train_s_to_epoch': 433.6, 'd': 4704}
+{'tag': 'intel6_raw', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 5, 'best_val': np.float64(0.60299), 'epoch': 5, 'test_at_best_val': np.float64(0.589), 'test_macroF1': 0.58291, 'train_s_to_epoch': 544.6, 'd': 6144}
+{'tag': 'intel6_res', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 5, 'best_val': np.float64(0.62937), 'epoch': 5, 'test_at_best_val': np.float64(0.625), 'test_macroF1': 0.62485, 'train_s_to_epoch': 390.3, 'd': 4704}
+{'tag': 'eurosat_raw', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 5, 'best_val': np.float64(0.45741), 'epoch': 4, 'test_at_best_val': np.float64(0.4513), 'test_macroF1': 0.43707, 'train_s_to_epoch': 697.1, 'd': 6144}
+{'tag': 'eurosat_res', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 5, 'best_val': np.float64(0.65139), 'epoch': 5, 'test_at_best_val': np.float64(0.64611), 'test_macroF1': 0.63773, 'train_s_to_epoch': 518.9, 'd': 4704}
+{'tag': 'malaria_raw', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 5, 'best_val': np.float64(0.77677), 'epoch': 5, 'test_at_best_val': np.float64(0.76905), 'test_macroF1': 0.7687, 'train_s_to_epoch': 930.0, 'd': 6144}
+{'tag': 'malaria_res', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 5, 'best_val': np.float64(0.83394), 'epoch': 4, 'test_at_best_val': np.float64(0.82402), 'test_macroF1': 0.8237, 'train_s_to_epoch': 477.2, 'd': 4704}
+{'tag': 'fer2013_raw', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 5, 'best_val': np.float64(0.35192), 'epoch': 4, 'test_at_best_val': np.float64(0.37113), 'test_macroF1': 0.28538, 'train_s_to_epoch': 1111.0, 'd': 6144}
+{'tag': 'fruits360_res', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 5, 'best_val': np.float64(0.93101), 'epoch': 5, 'test_at_best_val': np.float64(0.77935), 'test_macroF1': 0.77148, 'train_s_to_epoch': 1363.2, 'd': 4704}

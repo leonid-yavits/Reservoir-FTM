@@ -1,0 +1,1 @@
+{'tag': 'C100_pavements_res_s3', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 3, 'epochs': 100, 'best_val': 0.6025, 'epoch': 57, 'test_at_best_val': 0.514, 'test_macroF1': 0.50636, 'train_s_to_epoch': 816.8, 'literals': 54277, 'd': 4704, 'platform': 'CPU'}

@@ -1,0 +1,1 @@
+{'tag': 'F100r3_eurosat_edgehyb_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 396.7, 'best_val': '0.67593', 'epoch': '42', 'test_at_best_val': '0.64241', 'literals': '26861', 'train_s_to_epoch': '185.57', 'best_test_any_epoch': '0.65944', 'd': '10194'}

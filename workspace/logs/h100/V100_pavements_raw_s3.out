@@ -1,0 +1,1 @@
+{'tag': 'V100_pavements_raw_s3', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 3, 'epochs': 100, 'best_val': 0.4175, 'epoch': 35, 'test_at_best_val': 0.374, 'test_macroF1': 0.37192, 'train_s_to_epoch': 53.2, 'literals': 405954, 'd': 6144, 'platform': 'CPU'}

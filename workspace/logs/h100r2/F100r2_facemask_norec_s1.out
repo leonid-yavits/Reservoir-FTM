@@ -1,0 +1,1 @@
+{'tag': 'F100r2_facemask_norec_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 5.6, 'best_val': '0.93578', 'epoch': '58', 'test_at_best_val': '0.95599', 'literals': '6123', 'train_s_to_epoch': '2.31', 'best_test_any_epoch': '0.96210', 'd': '4704'}

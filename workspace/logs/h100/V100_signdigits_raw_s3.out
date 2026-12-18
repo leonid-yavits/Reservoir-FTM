@@ -1,0 +1,1 @@
+{'tag': 'V100_signdigits_raw_s3', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 3, 'epochs': 100, 'best_val': 0.59394, 'epoch': 13, 'test_at_best_val': 0.55257, 'test_macroF1': 0.55676, 'train_s_to_epoch': 10.3, 'literals': 63559, 'd': 6144, 'platform': 'CPU'}

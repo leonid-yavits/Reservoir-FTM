@@ -1,0 +1,5 @@
+{'tag': 'L_plantvillage_s1', 'readout': 'ridge_states', 'param': 0.1, 'val_acc': 0.76571, 'test_acc': 0.75998, 'test_macroF1': 0.6403, 'fit_s': 0.6, 'd': 1568}
+{'tag': 'L_plantvillage_s1', 'readout': 'ridge_bits', 'param': 100, 'val_acc': 0.79425, 'test_acc': 0.7904, 'test_macroF1': 0.69659, 'fit_s': 3.0, 'd': 4704}
+{'tag': 'L_plantvillage_s1', 'readout': 'logreg_bits', 'param': 0.1, 'val_acc': 0.86951, 'test_acc': 0.86708, 'test_macroF1': 0.82854, 'fit_s': 98.2, 'd': 4704}
+{'tag': 'L_plantvillage_s1', 'readout': 'ridge_states', 'param': 0.01, 'val_acc': 0.76571, 'test_acc': 0.76007, 'test_macroF1': 0.64051, 'fit_s': 0.5, 'd': 1568, 'converged': 1}
+{'tag': 'L_plantvillage_s1', 'readout': 'logreg_bits', 'param': 0.001, 'val_acc': 0.81197, 'test_acc': 0.80975, 'test_macroF1': 0.72968, 'fit_s': 28.5, 'd': 4704, 'converged': 1}

@@ -1,0 +1,1 @@
+{'tag': 'CV100_weather_s1', 'model': 'conv_coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'patch': 10, 'seed': 1, 'epochs': 100, 'best_val': 0.92222, 'epoch': 67, 'test_at_best_val': 0.87054, 'test_macroF1': 0.85807, 'train_s_to_epoch': 538.4, 'platform': 'CPU'}

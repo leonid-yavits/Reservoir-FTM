@@ -1,0 +1,1 @@
+{'tag': 'F100_fer2013_raw_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 471.2, 'best_val': '0.38850', 'epoch': '95', 'test_at_best_val': '0.40708', 'literals': '15429', 'train_s_to_epoch': '435.52', 'best_test_any_epoch': '0.41293', 'd': '6144'}

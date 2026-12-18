@@ -1,0 +1,1 @@
+{'tag': 'VD100_weather_res_s3', 'model': 'vanilla', 'clauses': 200, 'T': 50, 's': 10.0, 'seed': 3, 'epochs': 100, 'best_val': 0.85556, 'epoch': 62, 'test_at_best_val': 0.74554, 'test_macroF1': 0.73047, 'train_s_to_epoch': 33.6, 'literals': 56222, 'd': 4704, 'platform': 'CPU'}

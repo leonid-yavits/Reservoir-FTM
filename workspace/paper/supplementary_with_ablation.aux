@@ -1,0 +1,66 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{xiao2017fmnist}
+\citation{muresan2018fruits}
+\citation{intel2018scenes}
+\citation{nickparvar2021brain}
+\citation{goodfellow2013fer}
+\citation{wah2011cub}
+\citation{stallkamp2012gtsrb}
+\citation{deb2020facemask}
+\citation{vestena2024pavements}
+\citation{silenzi2023carbon}
+\citation{tschandl2018ham}
+\citation{huang2020mtile}
+\citation{ozgenel2019crack}
+\citation{rajaraman2018malaria}
+\citation{ajayi2018weather}
+\@writefile{toc}{\contentsline {section}{\numberline {S1}Datasets}{1}{section.1}\protected@file@percent }
+\newlabel{sec:s-data}{{S1}{1}{Datasets}{section.1}{}}
+\bibstyle{elsarticle-num}
+\bibdata{references}
+\bibcite{xiao2017fmnist}{{1}{}{{}}{{}}}
+\@writefile{toc}{\contentsline {section}{\numberline {S2}Hyperparameters}{2}{section.2}\protected@file@percent }
+\newlabel{sec:s-hyper}{{S2}{2}{Hyperparameters}{section.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S1}{\ignorespaces Settings. Exceptions for individual datasets are stated in the table.}}{2}{table.1}\protected@file@percent }
+\newlabel{tab:s-hyper}{{S1}{2}{Settings. Exceptions for individual datasets are stated in the table}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {S3}Macro-F1}{2}{section.3}\protected@file@percent }
+\newlabel{sec:s-f1}{{S3}{2}{Macro-F1}{section.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {S4}Input width and included literals}{2}{section.4}\protected@file@percent }
+\newlabel{sec:s-lit}{{S4}{2}{Input width and included literals}{section.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {S5}Reservoir configuration on Fashion-MNIST}{2}{section.5}\protected@file@percent }
+\newlabel{sec:s-sweep}{{S5}{2}{Reservoir configuration on Fashion-MNIST}{section.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {S6}Training and reservoir time}{2}{section.6}\protected@file@percent }
+\newlabel{sec:s-time}{{S6}{2}{Training and reservoir time}{section.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {S7}Optional ablation: reservoir without the tanh nonlinearity}{2}{section.7}\protected@file@percent }
+\newlabel{sec:s-ablation}{{S7}{2}{Optional ablation: reservoir without the tanh nonlinearity}{section.7}{}}
+\bibcite{muresan2018fruits}{{2}{}{{}}{{}}}
+\bibcite{intel2018scenes}{{3}{}{{}}{{}}}
+\bibcite{nickparvar2021brain}{{4}{}{{}}{{}}}
+\bibcite{goodfellow2013fer}{{5}{}{{}}{{}}}
+\@writefile{lot}{\contentsline {table}{\numberline {S2}{\ignorespaces Regularization selected on the validation split.}}{3}{table.2}\protected@file@percent }
+\newlabel{tab:s-reg}{{S2}{3}{Regularization selected on the validation split}{table.2}{}}
+\bibcite{wah2011cub}{{6}{}{{}}{{}}}
+\bibcite{stallkamp2012gtsrb}{{7}{}{{}}{{}}}
+\bibcite{deb2020facemask}{{8}{}{{}}{{}}}
+\bibcite{vestena2024pavements}{{9}{}{{}}{{}}}
+\@writefile{lot}{\contentsline {table}{\numberline {S3}{\ignorespaces Test macro-F1 (\%). Bold marks the best model of each dataset. On Fashion-MNIST, the macro-F1 of the FPTM, RvFTM and RvFTM-H comes from a repeated run with the same settings, whose test accuracy is 88.59\%, 89.71\% and 90.34\%.}}{4}{table.3}\protected@file@percent }
+\newlabel{tab:s-f1}{{S3}{4}{Test macro-F1 (\%). Bold marks the best model of each dataset. On Fashion-MNIST, the macro-F1 of the FPTM, RvFTM and RvFTM-H comes from a repeated run with the same settings, whose test accuracy is 88.59\%, 89.71\% and 90.34\%}{table.3}{}}
+\bibcite{silenzi2023carbon}{{10}{}{{}}{{}}}
+\bibcite{tschandl2018ham}{{11}{}{{}}{{}}}
+\bibcite{huang2020mtile}{{12}{}{{}}{{}}}
+\@writefile{lot}{\contentsline {table}{\numberline {S4}{\ignorespaces Included literals of the trained FPTM models and input width in bits. The last column divides the RvFTM literals by the $nK$ clauses.}}{5}{table.4}\protected@file@percent }
+\newlabel{tab:s-lit}{{S4}{5}{Included literals of the trained FPTM models and input width in bits. The last column divides the RvFTM literals by the $nK$ clauses}{table.4}{}}
+\bibcite{ozgenel2019crack}{{13}{}{{}}{{}}}
+\bibcite{rajaraman2018malaria}{{14}{}{{}}{{}}}
+\bibcite{ajayi2018weather}{{15}{}{{}}{{}}}
+\@writefile{lot}{\contentsline {table}{\numberline {S5}{\ignorespaces RvFTM validation and test accuracy on Fashion-MNIST for several reservoir configurations, 200 clauses per class.}}{6}{table.5}\protected@file@percent }
+\newlabel{tab:s-sweep}{{S5}{6}{RvFTM validation and test accuracy on Fashion-MNIST for several reservoir configurations, 200 clauses per class}{table.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S6}{\ignorespaces Wall clock time on an Intel Xeon processor at 2.1~GHz with two cores. Reservoir: one pass over all images of a dataset, including the training, validation and test splits. FPTM and RvFTM: full run over all epochs, including data loading and the per epoch evaluation. LogReg$_\mathrm  {R}$: one fit with the selected regularization value. RvFTM inference: readout time per test image at the selected epoch, batches of 64 images, two threads.}}{6}{table.6}\protected@file@percent }
+\newlabel{tab:s-time}{{S6}{6}{Wall clock time on an Intel Xeon processor at 2.1~GHz with two cores. Reservoir: one pass over all images of a dataset, including the training, validation and test splits. FPTM and RvFTM: full run over all epochs, including data loading and the per epoch evaluation. LogReg$_\mathrm {R}$: one fit with the selected regularization value. RvFTM inference: readout time per test image at the selected epoch, batches of 64 images, two threads}{table.6}{}}
+\providecommand\NAT@force@numbers{}\NAT@force@numbers
+\@writefile{lot}{\contentsline {table}{\numberline {S7}{\ignorespaces Test accuracy (\%) with and without the tanh nonlinearity in the reservoir.}}{7}{table.7}\protected@file@percent }
+\newlabel{tab:s-abl}{{S7}{7}{Test accuracy (\%) with and without the tanh nonlinearity in the reservoir}{table.7}{}}
+\gdef \@abspage@last{7}

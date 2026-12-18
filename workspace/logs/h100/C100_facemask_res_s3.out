@@ -1,0 +1,1 @@
+{'tag': 'C100_facemask_res_s3', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 3, 'epochs': 100, 'best_val': 0.93578, 'epoch': 90, 'test_at_best_val': 0.94743, 'test_macroF1': 0.94724, 'train_s_to_epoch': 136.4, 'literals': 20453, 'd': 4704, 'platform': 'CPU'}

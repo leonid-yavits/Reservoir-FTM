@@ -1,0 +1,1 @@
+{'tag': 'C100_carbon_raw_s2', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 2, 'epochs': 100, 'best_val': 0.625, 'epoch': 79, 'test_at_best_val': 0.57667, 'test_macroF1': 0.57668, 'train_s_to_epoch': 304.6, 'literals': 87992, 'd': 6144, 'platform': 'CPU'}

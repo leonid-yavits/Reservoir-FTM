@@ -1,0 +1,1 @@
+{'tag': 'V100_ham10000_raw_s1', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 1, 'epochs': 100, 'best_val': 0.6125, 'epoch': 87, 'test_at_best_val': 0.58859, 'test_macroF1': 0.26148, 'train_s_to_epoch': 139.9, 'literals': 103036, 'd': 6144, 'platform': 'CPU'}

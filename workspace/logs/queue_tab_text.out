@@ -1,0 +1,134 @@
+{"N": 1000, "levels": 3, "seed": 1, "bits": {"raw": 1172, "res": 3000}}
+{'tag': 'alerce_raw_N1000', 'cfg': 'c200', 'seed': 1, 'epochs': 30, 'wall_s': 309.1, 'best_val': '0.93907', 'epoch': '16', 'test_at_best_val': '0.93769', 'literals': '110644', 'train_s_to_epoch': '145.39', 'best_test_any_epoch': '0.93939', 'd': '1172'}
+{'tag': 'alerce_res_N1000', 'cfg': 'c200', 'seed': 1, 'epochs': 30, 'wall_s': 756.7, 'best_val': '0.79605', 'epoch': '27', 'test_at_best_val': '0.79101', 'literals': '130411', 'train_s_to_epoch': '645.04', 'best_test_any_epoch': '0.79101', 'd': '3000'}
+{'tag': 'alerce_hyb_N1000', 'cfg': 'c200', 'seed': 1, 'epochs': 30, 'wall_s': 487.3, 'best_val': '0.93745', 'epoch': '17', 'test_at_best_val': '0.93709', 'literals': '228375', 'train_s_to_epoch': '262.80', 'best_test_any_epoch': '0.93753', 'd': '4172'}
+
+[418] signal 15: Terminated
+in expression starting at /home/claude/rvftm/src/run_fptm.jl:56
+unknown function (ip: 0x7f0a0ba98e2f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /usr/local/src/conda/julia-1.13.4/src/gc-stock.c:3744
+unknown function (ip: 0x7f0a0ba9cb63) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f0a0bb29e8b) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
++ at ./int.jl:87 [inlined]
+simd_index at ./simdloop.jl:54 [inlined]
+macro expansion at ./simdloop.jl:76 [inlined]
+check_clause at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:184
+#vote##2 at ./none (unknown line) [inlined]
+MappingRF at ./reduce.jl:98 [inlined]
+_foldl_impl at ./reduce.jl:60 [inlined]
+foldl_impl at ./reduce.jl:46 [inlined]
+mapfoldl_impl at ./reduce.jl:42 [inlined]
+#mapfoldl#271 at ./reduce.jl:173 [inlined]
+mapfoldl at ./reduce.jl:173 [inlined]
+#mapreduce#275 at ./reduce.jl:306 [inlined]
+mapreduce at ./reduce.jl:306 [inlined]
+#sum#278 at ./reduce.jl:535 [inlined]
+sum at ./reduce.jl:535 [inlined]
+#sum#279 at ./reduce.jl:564 [inlined]
+sum at ./reduce.jl:564 [inlined]
+vote at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:196
+feedback! at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:249
+#train!#50 at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:423
+train! at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:413 [inlined]
+macro expansion at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:435 [inlined]
+#55 at ./threadingconstructs.jl:291
+#53 at ./threadingconstructs.jl:258
+unknown function (ip: 0x7f09f7d1d573) at (unknown file)
+_threads_call at ./threadingconstructs.jl:180
+#threading_run##0 at ./threadingconstructs.jl:190
+jfptr_YY.threading_runYY.YY.0_12413.1 at /opt/jl/lib/julia/sys.so (unknown line)
+jl_apply at /usr/local/src/conda/julia-1.13.4/src/julia.h:2319 [inlined]
+start_task at /usr/local/src/conda/julia-1.13.4/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
++ at ./int.jl:87 [inlined]
+simd_index at ./simdloop.jl:54 [inlined]
+macro expansion at ./simdloop.jl:76 [inlined]
+check_clause at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:184
+#vote##0 at ./none (unknown line) [inlined]
+MappingRF at ./reduce.jl:98 [inlined]
+_foldl_impl at ./reduce.jl:60 [inlined]
+foldl_impl at ./reduce.jl:46 [inlined]
+mapfoldl_impl at ./reduce.jl:42 [inlined]
+#mapfoldl#271 at ./reduce.jl:173 [inlined]
+mapfoldl at ./reduce.jl:173 [inlined]
+#mapreduce#275 at ./reduce.jl:306 [inlined]
+mapreduce at ./reduce.jl:306 [inlined]
+#sum#278 at ./reduce.jl:535 [inlined]
+sum at ./reduce.jl:535 [inlined]
+#sum#279 at ./reduce.jl:564 [inlined]
+sum at ./reduce.jl:564 [inlined]
+vote at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:195
+feedback! at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:249
+#train!#50 at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:423
+train! at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:413 [inlined]
+macro expansion at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:435 [inlined]
+#55 at ./threadingconstructs.jl:291
+#53 at ./threadingconstructs.jl:258
+unknown function (ip: 0x7f09f7d1d573) at (unknown file)
+_threads_call at ./threadingconstructs.jl:180
+#threading_run##0 at ./threadingconstructs.jl:190
+jfptr_YY.threading_runYY.YY.0_12413.1 at /opt/jl/lib/julia/sys.so (unknown line)
+jl_apply at /usr/local/src/conda/julia-1.13.4/src/julia.h:2319 [inlined]
+start_task at /usr/local/src/conda/julia-1.13.4/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f0a0ba98e2f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /usr/local/src/conda/julia-1.13.4/src/scheduler.c:630
+wait at ./task.jl:1297
+#wait#392 at ./condition.jl:141
+wait at ./condition.jl:136 [inlined]
+_wait at ./task.jl:312
+threading_run at ./threadingconstructs.jl:204
+macro expansion at ./threadingconstructs.jl:228 [inlined]
+#train!#51 at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:434
+train! at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:429 [inlined]
+macro expansion at ./timing.jl:463 [inlined]
+#main##0 at /home/claude/rvftm/src/run_fptm.jl:40
+#open#324 at ./io.jl:429 [inlined]
+open at ./io.jl:426 [inlined]
+main at /home/claude/rvftm/src/run_fptm.jl:37
+unknown function (ip: 0x7f09f7d0f63f) at (unknown file)
+jl_apply at /usr/local/src/conda/julia-1.13.4/src/julia.h:2319 [inlined]
+do_call at /usr/local/src/conda/julia-1.13.4/src/interpreter.c:123
+eval_value at /usr/local/src/conda/julia-1.13.4/src/interpreter.c:243
+eval_stmt_value at /usr/local/src/conda/julia-1.13.4/src/interpreter.c:194 [inlined]
+eval_body at /usr/local/src/conda/julia-1.13.4/src/interpreter.c:693
+jl_interpret_toplevel_thunk at /usr/local/src/conda/julia-1.13.4/src/interpreter.c:884
+jl_toplevel_eval_flex at /usr/local/src/conda/julia-1.13.4/src/toplevel.c:742
+jl_eval_toplevel_stmts at /usr/local/src/conda/julia-1.13.4/src/toplevel.c:585
+jl_toplevel_eval_flex at /usr/local/src/conda/julia-1.13.4/src/toplevel.c:683
+ijl_toplevel_eval at /usr/local/src/conda/julia-1.13.4/src/toplevel.c:754
+ijl_toplevel_eval_in at /usr/local/src/conda/julia-1.13.4/src/toplevel.c:799
+eval at ./boot.jl:489
+include_string at ./loading.jl:3091
+_include at ./loading.jl:3151
+include at ./Base.jl:309
+exec_options at ./client.jl:344
+_start at ./client.jl:577
+jfptr__start_52264.1 at /opt/jl/lib/julia/sys.so (unknown line)
+jl_apply at /usr/local/src/conda/julia-1.13.4/src/julia.h:2319 [inlined]
+true_main at /usr/local/src/conda/julia-1.13.4/src/jlapi.c:985
+jl_repl_entrypoint at /usr/local/src/conda/julia-1.13.4/src/jlapi.c:1152
+main at /home/conda/feedstock_root/build_artifacts/julia_1794710522159/work/cli/loader_exe.c:58
+unknown function (ip: 0x7f0a0ba2a1c9) at /lib/x86_64-linux-gnu/libc.so.6
+__libc_start_main at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+_start at /opt/jl/bin/julia (unknown line)
+unknown function (ip: (nil)) at (unknown file)
+Allocations: 1068265516 (Pool: 1068265382; Big: 134); GC: 2193
+Traceback (most recent call last):
+  File "/home/claude/rvftm/src/fptm_run.py", line 25, in <module>
+    run(sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5], sys.argv[6])
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/rvftm/src/fptm_run.py", line 13, in run
+    subprocess.run(['/opt/jl/bin/julia', '-t', '2', os.path.join(ROOT, 'src', 'run_fptm.jl'), datadir, *map(str, c),
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    str(epochs), str(seed), log, str(incl)], check=True)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/opt/jl/bin/julia', '-t', '2', '/home/claude/rvftm/src/../src/run_fptm.jl', 'work/alerce_N1000/raw', '512', '32', '200', '16', '8', '30', '1', '/home/claude/rvftm/src/../logs/alerce_raw_N1000_c512_s1.csv', '200']' died with <Signals.SIGTERM: 15>.

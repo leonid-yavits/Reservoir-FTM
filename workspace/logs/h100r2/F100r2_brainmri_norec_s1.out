@@ -1,0 +1,1 @@
+{'tag': 'F100r2_brainmri_norec_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 13.8, 'best_val': '0.96322', 'epoch': '38', 'test_at_best_val': '0.95652', 'literals': '11791', 'train_s_to_epoch': '7.18', 'best_test_any_epoch': '0.96644', 'd': '4704'}

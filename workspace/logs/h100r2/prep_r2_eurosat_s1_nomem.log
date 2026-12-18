@@ -1,0 +1,1 @@
+{'ds': 'eurosat', 'variant': 'nomem', 'seed': 1, 'rho': 0.0, 'leak': 1.0, 'reservoir_s': 16.979750394821167, 'W_in': 2400, 'W_nnz': 0, 'b': 32}

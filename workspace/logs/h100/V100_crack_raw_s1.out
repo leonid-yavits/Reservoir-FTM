@@ -1,0 +1,1 @@
+{'tag': 'V100_crack_raw_s1', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 1, 'epochs': 100, 'best_val': 0.83531, 'epoch': 65, 'test_at_best_val': 0.82875, 'test_macroF1': 0.82816, 'train_s_to_epoch': 551.3, 'literals': 118697, 'd': 6144, 'platform': 'CPU'}

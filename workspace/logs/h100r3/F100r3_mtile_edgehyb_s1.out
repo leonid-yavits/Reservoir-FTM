@@ -1,0 +1,1 @@
+{'tag': 'F100r3_mtile_edgehyb_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 22.4, 'best_val': '0.92523', 'epoch': '71', 'test_at_best_val': '0.95880', 'literals': '24739', 'train_s_to_epoch': '14.47', 'best_test_any_epoch': '0.96629', 'd': '10194'}

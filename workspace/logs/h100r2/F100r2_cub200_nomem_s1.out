@@ -1,0 +1,1 @@
+{'tag': 'F100r2_cub200_nomem_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 315.1, 'best_val': '0.05006', 'epoch': '21', 'test_at_best_val': '0.03586', 'literals': '2638379', 'train_s_to_epoch': '150.54', 'best_test_any_epoch': '0.04401', 'd': '4704'}

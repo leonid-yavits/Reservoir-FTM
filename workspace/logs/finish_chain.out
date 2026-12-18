@@ -1,0 +1,3 @@
+{'tag': 'fruits360_raw', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 1, 'epochs': 8, 'best_val': np.float64(0.83439), 'epoch': 7, 'test_at_best_val': np.float64(0.45068), 'test_macroF1': 0.47284, 'train_s_to_epoch': 298.6, 'd': 6144}
+{'tag': 'fruits360_res', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 1, 'epochs': 8, 'best_val': np.float64(0.84798), 'epoch': 8, 'test_at_best_val': np.float64(0.40078), 'test_macroF1': 0.4465, 'train_s_to_epoch': 248.4, 'd': 4704}
+{'tag': 'fruits360_raw', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 5, 'best_val': np.float64(0.91446), 'epoch': 5, 'test_at_best_val': np.float64(0.72117), 'test_macroF1': 0.71487, 'train_s_to_epoch': 1747.4, 'd': 6144}

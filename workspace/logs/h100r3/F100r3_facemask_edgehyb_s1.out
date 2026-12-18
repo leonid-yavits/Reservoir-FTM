@@ -1,0 +1,1 @@
+{'tag': 'F100r3_facemask_edgehyb_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 15.6, 'best_val': '0.92049', 'epoch': '87', 'test_at_best_val': '0.95232', 'literals': '6214', 'train_s_to_epoch': '9.17', 'best_test_any_epoch': '0.95721', 'd': '10194'}

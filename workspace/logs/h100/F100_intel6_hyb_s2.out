@@ -1,0 +1,1 @@
+{'tag': 'F100_intel6_hyb_s2', 'cfg': 'c100', 'seed': 2, 'epochs': 100, 'wall_s': 125.0, 'best_val': '0.70848', 'epoch': '77', 'test_at_best_val': '0.67600', 'literals': '16646', 'train_s_to_epoch': '97.73', 'best_test_any_epoch': '0.68833', 'd': '10848'}

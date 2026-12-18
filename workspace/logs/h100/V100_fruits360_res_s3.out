@@ -1,0 +1,1 @@
+{'tag': 'V100_fruits360_res_s3', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 3, 'epochs': 100, 'best_val': 0.8663, 'epoch': 6, 'test_at_best_val': 0.43239, 'test_macroF1': 0.47709, 'train_s_to_epoch': 197.7, 'literals': 1894932, 'd': 4704, 'platform': 'CPU'}

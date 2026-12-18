@@ -1,0 +1,1 @@
+{'tag': 'F100_ham10000_raw_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 34.9, 'best_val': '0.74500', 'epoch': '80', 'test_at_best_val': '0.68368', 'literals': '19455', 'train_s_to_epoch': '26.67', 'best_test_any_epoch': '0.70470', 'd': '6144'}

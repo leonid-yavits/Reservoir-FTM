@@ -1,0 +1,1 @@
+{'tag': 'C100_plantvillage_raw_s1', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 100, 'best_val': 0.61174, 'epoch': 15, 'test_at_best_val': 0.60466, 'test_macroF1': 0.48845, 'train_s_to_epoch': 2737.2, 'literals': 116526, 'd': 6144, 'platform': 'CPU'}

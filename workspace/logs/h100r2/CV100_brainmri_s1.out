@@ -1,0 +1,1 @@
+{'tag': 'CV100_brainmri_s1', 'model': 'conv_coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'patch': 10, 'seed': 1, 'epochs': 100, 'best_val': 0.89667, 'epoch': 74, 'test_at_best_val': 0.90313, 'test_macroF1': 0.89649, 'train_s_to_epoch': 3159.3, 'platform': 'CPU'}

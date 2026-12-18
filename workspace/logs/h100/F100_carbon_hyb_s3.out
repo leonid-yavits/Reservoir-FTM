@@ -1,0 +1,1 @@
+{'tag': 'F100_carbon_hyb_s3', 'cfg': 'c100', 'seed': 3, 'epochs': 100, 'wall_s': 10.8, 'best_val': '0.69167', 'epoch': '52', 'test_at_best_val': '0.63667', 'literals': '8920', 'train_s_to_epoch': '6.20', 'best_test_any_epoch': '0.65333', 'd': '10848'}

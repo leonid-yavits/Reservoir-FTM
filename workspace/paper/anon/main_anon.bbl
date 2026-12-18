@@ -1,0 +1,882 @@
+\begin{thebibliography}{100}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{banbury2021mlperftiny}
+C.~Banbury, V.~J. Reddi, P.~Torelli, N.~Jeffries, C.~Kiraly, J.~Holleman,
+  P.~Montino, D.~Kanter, P.~Warden, D.~Pau, et~al., {MLPerf} {Tiny} benchmark,
+  in: Proceedings of the Neural Information Processing Systems Track on
+  Datasets and Benchmarks, Vol.~1, 2021.
+
+\bibitem{hubara2016bnn}
+I.~Hubara, M.~Courbariaux, D.~Soudry, R.~El-Yaniv, Y.~Bengio, Binarized neural
+  networks, in: Advances in Neural Information Processing Systems 29 (NIPS),
+  2016, pp. 4107--4115.
+
+\bibitem{rastegari2016xnornet}
+M.~Rastegari, V.~Ordonez, J.~Redmon, A.~Farhadi, {XNOR-Net}: {ImageNet}
+  classification using binary convolutional neural networks, in: European
+  Conference on Computer Vision (ECCV), Vol. 9908 of Lecture Notes in Computer
+  Science, Springer, 2016, pp. 525--542.
+\newblock \href {https://doi.org/10.1007/978-3-319-46493-0_32}
+  {\path{doi:10.1007/978-3-319-46493-0_32}}.
+
+\bibitem{chang2018hybrid}
+J.~Chang, V.~Sitzmann, X.~Dun, W.~Heidrich, G.~Wetzstein, Hybrid
+  optical-electronic convolutional neural networks with optimized diffractive
+  optics for image classification, Scientific Reports 8 (2018) 12324.
+\newblock \href {https://doi.org/10.1038/s41598-018-30619-y}
+  {\path{doi:10.1038/s41598-018-30619-y}}.
+
+\bibitem{mengu2020hybrid}
+D.~Mengu, Y.~Luo, Y.~Rivenson, A.~Ozcan, Analysis of diffractive optical neural
+  networks and their integration with electronic neural networks, IEEE Journal
+  of Selected Topics in Quantum Electronics 26~(1) (2020) 3700114.
+\newblock \href {https://doi.org/10.1109/JSTQE.2019.2921376}
+  {\path{doi:10.1109/JSTQE.2019.2921376}}.
+
+\bibitem{granmo2018tm}
+O.-C. Granmo, The {Tsetlin} machine: A game theoretic bandit driven approach to
+  optimal pattern recognition with propositional logic, arXiv preprint
+  arXiv:1804.01508 (2018).
+\newblock \href {https://doi.org/10.48550/arXiv.1804.01508}
+  {\path{doi:10.48550/arXiv.1804.01508}}.
+
+\bibitem{tsetlin1961behavior}
+M.~L. Tsetlin, On the behavior of finite automata in random media, Avtomatika i
+  Telemekhanika 22~(10) (1961).
+
+\bibitem{narendra1989learning}
+K.~S. Narendra, M.~A.~L. Thathachar, Learning Automata: An Introduction,
+  Prentice Hall, Englewood Cliffs, NJ, 1989.
+
+\bibitem{berge2019text}
+G.~T. Berge, O.-C. Granmo, T.~O. Tveit, M.~Goodwin, L.~Jiao, B.~V. Matheussen,
+  Using the {Tsetlin} machine to learn human-interpretable rules for
+  high-accuracy text categorization with medical applications, IEEE Access 7
+  (2019) 115134--115146.
+\newblock \href {https://doi.org/10.1109/ACCESS.2019.2935416}
+  {\path{doi:10.1109/ACCESS.2019.2935416}}.
+
+\bibitem{blakely2021closedform}
+C.~D. Blakely, O.-C. Granmo, Closed-form expressions for global and local
+  interpretation of {Tsetlin} machines, in: Advances and Trends in Artificial
+  Intelligence. Artificial Intelligence Practices (IEA/AIE 2021), Vol. 12798 of
+  Lecture Notes in Computer Science, Springer, 2021, pp. 158--172.
+\newblock \href {https://doi.org/10.1007/978-3-030-79457-6_14}
+  {\path{doi:10.1007/978-3-030-79457-6_14}}.
+
+\bibitem{wheeldon2020tmhw}
+A.~Wheeldon, R.~Shafik, T.~Rahman, J.~Lei, A.~Yakovlev, O.-C. Granmo, Learning
+  automata based energy-efficient {AI} hardware design for {IoT} applications,
+  Philosophical Transactions of the Royal Society A 378~(2182) (2020) 20190593.
+\newblock \href {https://doi.org/10.1098/rsta.2019.0593}
+  {\path{doi:10.1098/rsta.2019.0593}}.
+
+\bibitem{lei2020arithmetic}
+J.~Lei, A.~Wheeldon, R.~Shafik, A.~Yakovlev, O.-C. Granmo, From arithmetic to
+  logic based {AI}: a comparative analysis of neural networks and {Tsetlin}
+  machine, in: 27th IEEE International Conference on Electronics, Circuits and
+  Systems (ICECS), 2020, pp. 1--4.
+\newblock \href {https://doi.org/10.1109/ICECS49266.2020.9294877}
+  {\path{doi:10.1109/ICECS49266.2020.9294877}}.
+
+\bibitem{maheshwari2023redress}
+S.~Maheshwari, T.~Rahman, R.~Shafik, A.~Yakovlev, A.~Rafiev, L.~Jiao, O.-C.
+  Granmo, {REDRESS}: generating compressed models for edge inference using
+  {Tsetlin} machines, IEEE Transactions on Pattern Analysis and Machine
+  Intelligence 45~(9) (2023) 11152--11168.
+\newblock \href {https://doi.org/10.1109/TPAMI.2023.3268415}
+  {\path{doi:10.1109/TPAMI.2023.3268415}}.
+
+\bibitem{tunheim2025asic}
+S.~A. Tunheim, Y.~Zheng, L.~Jiao, R.~Shafik, A.~Yakovlev, O.-C. Granmo, An
+  all-digital 8.6-{nJ}/frame 65-nm {Tsetlin} machine image classification
+  accelerator, IEEE Transactions on Circuits and Systems I: Regular Papers
+  73~(2) (2026) 1107--1120.
+\newblock \href {https://doi.org/10.1109/TCSI.2025.3586698}
+  {\path{doi:10.1109/TCSI.2025.3586698}}.
+
+\bibitem{granmo2019ctm}
+O.-C. Granmo, S.~Glimsdal, L.~Jiao, M.~Goodwin, C.~W. Omlin, G.~T. Berge, The
+  convolutional {Tsetlin} machine, arXiv preprint arXiv:1905.09688 (2019).
+\newblock \href {https://doi.org/10.48550/arXiv.1905.09688}
+  {\path{doi:10.48550/arXiv.1905.09688}}.
+
+\bibitem{glimsdal2021cotm}
+S.~Glimsdal, O.-C. Granmo, Coalesced multi-output {Tsetlin} machines with
+  clause sharing, arXiv preprint arXiv:2108.07594 (2021).
+\newblock \href {https://doi.org/10.48550/arXiv.2108.07594}
+  {\path{doi:10.48550/arXiv.2108.07594}}.
+
+\bibitem{granmo2023composites}
+O.-C. Granmo, {TMComposites}: Plug-and-play collaboration between specialized
+  {Tsetlin} machines, arXiv preprint arXiv:2309.04801 (2023).
+\newblock \href {https://doi.org/10.48550/arXiv.2309.04801}
+  {\path{doi:10.48550/arXiv.2309.04801}}.
+
+\bibitem{hnilov2025fptm}
+A.~Hnilov, Fuzzy-pattern {Tsetlin} machine, arXiv preprint arXiv:2508.08350
+  (2025).
+\newblock \href {https://doi.org/10.48550/arXiv.2508.08350}
+  {\path{doi:10.48550/arXiv.2508.08350}}.
+
+\bibitem{granmo2025graphtm}
+O.-C. Granmo, Y.~Abdelwahab, P.-A. Andersen, K.~A.~K. Borgersen, P.~F.~A.
+  Clarke, K.~Dumbre, Y.~Gr{\o}nnings{\ae}ter, V.~Halenka, R.~Helin, L.~Jiao,
+  A.~Khalid, R.~Omslandseter, R.~Saha, M.~Shende, X.~Zhang, The {Tsetlin}
+  machine goes deep: logical learning and reasoning with graphs, arXiv preprint
+  arXiv:2507.14874 (2025).
+
+\bibitem{jaeger2001esn}
+H.~Jaeger, The ``echo state'' approach to analysing and training recurrent
+  neural networks, GMD Report 148, German National Research Center for
+  Information Technology (2001).
+
+\bibitem{maass2002lsm}
+W.~Maass, T.~Natschl{\"a}ger, H.~Markram, Real-time computing without stable
+  states: A new framework for neural computation based on perturbations, Neural
+  Computation 14~(11) (2002) 2531--2560.
+\newblock \href {https://doi.org/10.1162/089976602760407955}
+  {\path{doi:10.1162/089976602760407955}}.
+
+\bibitem{lukosevicius2009rc}
+M.~Luko{\v{s}}evi{\v{c}}ius, H.~Jaeger, Reservoir computing approaches to
+  recurrent neural network training, Computer Science Review 3~(3) (2009)
+  127--149.
+\newblock \href {https://doi.org/10.1016/j.cosrev.2009.03.005}
+  {\path{doi:10.1016/j.cosrev.2009.03.005}}.
+
+\bibitem{tanaka2019physical}
+G.~Tanaka, T.~Yamane, J.~B. H{\'e}roux, R.~Nakane, N.~Kanazawa, S.~Takeda,
+  H.~Numata, D.~Nakano, A.~Hirose, Recent advances in physical reservoir
+  computing: A review, Neural Networks 115 (2019) 100--123.
+\newblock \href {https://doi.org/10.1016/j.neunet.2019.03.005}
+  {\path{doi:10.1016/j.neunet.2019.03.005}}.
+
+\bibitem{appeltant2011single}
+L.~Appeltant, M.~C. Soriano, G.~Van~der Sande, J.~Danckaert, S.~Massar,
+  J.~Dambre, B.~Schrauwen, C.~R. Mirasso, I.~Fischer, Information processing
+  using a single dynamical node as complex system, Nature Communications 2
+  (2011) 468.
+\newblock \href {https://doi.org/10.1038/ncomms1476}
+  {\path{doi:10.1038/ncomms1476}}.
+
+\bibitem{vandoorne2014photonic}
+K.~Vandoorne, P.~Mechet, T.~Van~Vaerenbergh, M.~Fiers, G.~Morthier,
+  D.~Verstraeten, B.~Schrauwen, J.~Dambre, P.~Bienstman, Experimental
+  demonstration of reservoir computing on a silicon photonics chip, Nature
+  Communications 5 (2014) 3541.
+\newblock \href {https://doi.org/10.1038/ncomms4541}
+  {\path{doi:10.1038/ncomms4541}}.
+
+\bibitem{wetzstein2020inference}
+G.~Wetzstein, A.~Ozcan, S.~Gigan, S.~Fan, D.~Englund, M.~Solja{\v{c}}i{\'c},
+  C.~Denz, D.~A.~B. Miller, D.~Psaltis, Inference in artificial intelligence
+  with deep optics and photonics, Nature 588~(7836) (2020) 39--47.
+\newblock \href {https://doi.org/10.1038/s41586-020-2973-6}
+  {\path{doi:10.1038/s41586-020-2973-6}}.
+
+\bibitem{tsetlin1963finite}
+M.~L. Tsetlin, Finite automata and models of simple forms of behaviour, Russian
+  Mathematical Surveys 18~(4) (1963) 1--27.
+\newblock \href {https://doi.org/10.1070/RM1963v018n04ABEH001139}
+  {\path{doi:10.1070/RM1963v018n04ABEH001139}}.
+
+\bibitem{zhang2022identity}
+X.~Zhang, L.~Jiao, O.-C. Granmo, M.~Goodwin, On the convergence of {Tsetlin}
+  machines for the {IDENTITY}- and {NOT} operators, IEEE Transactions on
+  Pattern Analysis and Machine Intelligence 44~(10) (2022) 6345--6359.
+\newblock \href {https://doi.org/10.1109/TPAMI.2021.3085591}
+  {\path{doi:10.1109/TPAMI.2021.3085591}}.
+
+\bibitem{jiao2023xor}
+L.~Jiao, X.~Zhang, O.-C. Granmo, K.~D. Abeyrathna, On the convergence of
+  {Tsetlin} machines for the {XOR} operator, IEEE Transactions on Pattern
+  Analysis and Machine Intelligence 45~(5) (2023) 6072--6085.
+
+\bibitem{zhang2026convergence}
+X.~Zhang, L.~Jiao, O.-C. Granmo, Convergence analysis of {Tsetlin} machines
+  under noise-free and noisy training conditions: from 2 bits to $k$ bits, in:
+  International Conference on Learning Representations (ICLR), 2026.
+
+\bibitem{rudin2026tripod}
+Y.~Rudin, M.~Yemini, O.~Keren, A.~Fish, {TRIPOD}: three-action learning
+  automaton for {Tsetlin} machine learning, International Journal of Systems
+  Science, in press (2026).
+\newblock \href {https://doi.org/10.1080/00207721.2026.2674268}
+  {\path{doi:10.1080/00207721.2026.2674268}}.
+
+\bibitem{elmisadr2025asymmetric}
+N.~Elmisadr, M.-B. Belaid, A.~Yazidi, Stochastic and deterministic processes in
+  asymmetric {Tsetlin} machine, Frontiers in Artificial Intelligence 8 (2025)
+  1377944.
+\newblock \href {https://doi.org/10.3389/frai.2025.1377944}
+  {\path{doi:10.3389/frai.2025.1377944}}.
+
+\bibitem{helin2025uncertainty}
+R.~Helin, O.-C. Granmo, M.~K. Shende, L.~Jiao, V.~I. Zadorozhny, K.~G. Dumbre,
+  R.~Shafik, A.~Yakovlev, Uncertainty quantification in the {Tsetlin} machine,
+  arXiv preprint arXiv:2507.04175 (2025).
+
+\bibitem{kundu2026review}
+S.~Kundu, S.~S. Patkar, S.~M. Mishra, G.~Trivedi, F.~Merchant, A comprehensive
+  review of {Tsetlin} machines: concepts, applications, analysis, and the
+  future, IEEE Internet of Things Journal 13~(10) (2026) 20105--20127.
+\newblock \href {https://doi.org/10.1109/JIOT.2026.3665145}
+  {\path{doi:10.1109/JIOT.2026.3665145}}.
+
+\bibitem{abeyrathna2020regression}
+K.~D. Abeyrathna, O.-C. Granmo, X.~Zhang, L.~Jiao, M.~Goodwin, The regression
+  {Tsetlin} machine: a novel approach to interpretable nonlinear regression,
+  Philosophical Transactions of the Royal Society A 378~(2164) (2020) 20190165.
+\newblock \href {https://doi.org/10.1098/rsta.2019.0165}
+  {\path{doi:10.1098/rsta.2019.0165}}.
+
+\bibitem{abeyrathna2021weighted}
+K.~D. Abeyrathna, O.-C. Granmo, M.~Goodwin, Extending the {Tsetlin} machine
+  with integer-weighted clauses for increased interpretability, IEEE Access 9
+  (2021) 8233--8248.
+\newblock \href {https://doi.org/10.1109/ACCESS.2021.3049569}
+  {\path{doi:10.1109/ACCESS.2021.3049569}}.
+
+\bibitem{saha2022relational}
+R.~Saha, O.-C. Granmo, V.~I. Zadorozhny, M.~Goodwin, A relational {Tsetlin}
+  machine with applications to natural language understanding, Journal of
+  Intelligent Information Systems 59~(1) (2022) 121--148.
+\newblock \href {https://doi.org/10.1007/s10844-021-00682-5}
+  {\path{doi:10.1007/s10844-021-00682-5}}.
+
+\bibitem{abeyrathna2021parallel}
+K.~D. Abeyrathna, B.~Bhattarai, M.~Goodwin, S.~R. Gorji, O.-C. Granmo, L.~Jiao,
+  R.~Saha, R.~K. Yadav, Massively parallel and asynchronous {Tsetlin} machine
+  architecture supporting almost constant-time scaling, in: Proceedings of the
+  38th International Conference on Machine Learning (ICML), Vol. 139 of PMLR,
+  2021, pp. 10--20.
+
+\bibitem{gorji2020indexing}
+S.~R. Gorji, O.-C. Granmo, S.~Glimsdal, J.~Edwards, M.~Goodwin, Increasing the
+  inference and learning speed of {Tsetlin} machines with clause indexing, in:
+  International Conference on Industrial, Engineering and Other Applications of
+  Applied Intelligent Systems (IEA/AIE), 2020, pp. 695--708.
+
+\bibitem{bhattarai2023contracting}
+B.~Bhattarai, O.-C. Granmo, L.~Jiao, P.-A. Andersen, S.~A. Tunheim, R.~Shafik,
+  A.~Yakovlev, Contracting {Tsetlin} machine with absorbing automata, arXiv
+  preprint arXiv:2310.11481 (2023).
+
+\bibitem{ostby2024sparse}
+S.~{\O}stby, T.~M. Brambo, S.~Glimsdal, The sparse {Tsetlin} machine: sparse
+  representation with active literals, arXiv preprint arXiv:2405.02375 (2024).
+
+\bibitem{abeyrathna2021ssl}
+K.~D. Abeyrathna, O.-C. Granmo, M.~Goodwin, Adaptive sparse representation of
+  continuous input for {Tsetlin} machines based on stochastic searching on the
+  line, Electronics 10~(17) (2021) 2107.
+\newblock \href {https://doi.org/10.3390/electronics10172107}
+  {\path{doi:10.3390/electronics10172107}}.
+
+\bibitem{seraj2022bandit}
+R.~Seraj, J.~Sharma, O.-C. Granmo, {Tsetlin} machine for solving contextual
+  bandit problems, in: Advances in Neural Information Processing Systems
+  (NeurIPS), Vol.~35, 2022.
+
+\bibitem{abouzeid2022labelcritic}
+A.~Abouzeid, O.-C. Granmo, M.~Goodwin, C.~Webersik, Label-critic {Tsetlin}
+  machine: a novel self-supervised learning scheme for interpretable
+  clustering, in: International Symposium on the Tsetlin Machine (ISTM), 2022,
+  pp. 41--48.
+
+\bibitem{tarasyuk2024multilayer}
+O.~Tarasyuk, A.~Gorbenko, A.~Yakovlev, R.~Shafik, Multi-layer {Tsetlin}
+  machine: architecture and performance evaluation, in: International Symposium
+  on the Tsetlin Machine (ISTM), 2024.
+\newblock \href {https://doi.org/10.1109/ISTM62799.2024.10931518}
+  {\path{doi:10.1109/ISTM62799.2024.10931518}}.
+
+\bibitem{qi2023fedtm}
+S.~H.~S. Qi, J.~Chauhan, G.~V. Merrett, J.~Hare, {FedTM}: Memory and
+  communication efficient federated learning with {Tsetlin} machine, in:
+  International Symposium on the Tsetlin Machine (ISTM), 2023.
+
+\bibitem{qi2025fedtmos}
+S.~H.~S. Qi, J.~Chauhan, G.~V. Merrett, J.~Hare, {FedTMOS}: Efficient one-shot
+  federated learning with {Tsetlin} machine, in: International Conference on
+  Learning Representations (ICLR), 2025.
+
+\bibitem{rudin2026ensemble}
+Y.~Rudin, O.~Keren, M.~Yemini, A.~Fish, Autonomous collaborative learning among
+  an ensemble of {Tsetlin} machines with consensus-based inference, arXiv
+  preprint arXiv:2607.20124 (2026).
+
+\bibitem{abeyrathna2023csc}
+K.~D. Abeyrathna, A.~A.~O. Abouzeid, B.~Bhattarai, C.~Giri, S.~Glimsdal, O.-C.
+  Granmo, L.~Jiao, R.~Saha, J.~Sharma, S.~A. Tunheim, X.~Zhang, Building
+  concise logical patterns by constraining {Tsetlin} machine clause size, in:
+  Proceedings of the Thirty-Second International Joint Conference on Artificial
+  Intelligence (IJCAI), 2023, pp. 3395--3403.
+\newblock \href {https://doi.org/10.24963/ijcai.2023/378}
+  {\path{doi:10.24963/ijcai.2023/378}}.
+
+\bibitem{yadav2021absa}
+R.~K. Yadav, L.~Jiao, O.-C. Granmo, M.~Goodwin, Human-level interpretable
+  learning for aspect-based sentiment analysis, in: Proceedings of the AAAI
+  Conference on Artificial Intelligence, Vol.~35, 2021, pp. 14203--14212.
+\newblock \href {https://doi.org/10.1609/aaai.v35i16.17671}
+  {\path{doi:10.1609/aaai.v35i16.17671}}.
+
+\bibitem{bhattarai2022convtexttm}
+B.~Bhattarai, O.-C. Granmo, L.~Jiao, {ConvTextTM}: An explainable convolutional
+  {Tsetlin} machine framework for text classification, in: Language Resources
+  and Evaluation Conference (LREC), 2022, pp. 3761--3770.
+
+\bibitem{bhattarai2024embedding}
+B.~Bhattarai, O.-C. Granmo, L.~Jiao, R.~Yadav, J.~Sharma, {Tsetlin} machine
+  embedding: representing words using logical expressions, in: Findings of the
+  Association for Computational Linguistics: EACL 2024, 2024, pp. 1512--1522.
+\newblock \href {https://doi.org/10.18653/v1/2024.findings-eacl.103}
+  {\path{doi:10.18653/v1/2024.findings-eacl.103}}.
+
+\bibitem{bhattarai2022novelty}
+B.~Bhattarai, O.-C. Granmo, L.~Jiao, Word-level human interpretable scoring
+  mechanism for novel text detection using {Tsetlin} machines, Applied
+  Intelligence 52 (2022) 17465--17489.
+\newblock \href {https://doi.org/10.1007/s10489-022-03281-1}
+  {\path{doi:10.1007/s10489-022-03281-1}}.
+
+\bibitem{lei2021kws}
+J.~Lei, T.~Rahman, R.~Shafik, A.~Wheeldon, A.~Yakovlev, O.-C. Granmo,
+  F.~Kawsar, A.~Mathur, Low-power audio keyword spotting using {Tsetlin}
+  machines, Journal of Low Power Electronics and Applications 11~(2) (2021) 18.
+\newblock \href {https://doi.org/10.3390/jlpea11020018}
+  {\path{doi:10.3390/jlpea11020018}}.
+
+\bibitem{shafik2020explainability}
+R.~Shafik, A.~Wheeldon, A.~Yakovlev, Explainability and dependability analysis
+  of learning automata based {AI} hardware, in: IEEE 26th International
+  Symposium on On-Line Testing and Robust System Design (IOLTS), 2020, pp.
+  1--4.
+\newblock \href {https://doi.org/10.1109/IOLTS50870.2020.9159725}
+  {\path{doi:10.1109/IOLTS50870.2020.9159725}}.
+
+\bibitem{wheeldon2021selftimed}
+A.~Wheeldon, A.~Yakovlev, R.~Shafik, Self-timed reinforcement learning using
+  {Tsetlin} machine, in: 27th IEEE International Symposium on Asynchronous
+  Circuits and Systems (ASYNC), 2021, pp. 40--47.
+\newblock \href {https://doi.org/10.1109/ASYNC48570.2021.00014}
+  {\path{doi:10.1109/ASYNC48570.2021.00014}}.
+
+\bibitem{wheeldon2021async}
+A.~Wheeldon, A.~Yakovlev, R.~Shafik, J.~Morris, Low-latency asynchronous logic
+  design for inference at the edge, in: Design, Automation and Test in Europe
+  Conference (DATE), 2021, pp. 370--373.
+\newblock \href {https://doi.org/10.23919/DATE51398.2021.9474126}
+  {\path{doi:10.23919/DATE51398.2021.9474126}}.
+
+\bibitem{bakar2022hotmobile}
+A.~Bakar, T.~Rahman, A.~Montanari, J.~Lei, R.~Shafik, F.~Kawsar, Logic-based
+  intelligence for batteryless sensors, in: International Workshop on Mobile
+  Computing Systems and Applications (HotMobile), 2022.
+\newblock \href {https://doi.org/10.1145/3508396.3512870}
+  {\path{doi:10.1145/3508396.3512870}}.
+
+\bibitem{bakar2022sensys}
+A.~Bakar, T.~Rahman, R.~Shafik, F.~Kawsar, A.~Montanari, Adaptive intelligence
+  for batteryless sensors using software-accelerated {Tsetlin} machines, in:
+  ACM Conference on Embedded Networked Sensor Systems (SenSys), 2022, pp.
+  236--249.
+\newblock \href {https://doi.org/10.1145/3560905.3568512}
+  {\path{doi:10.1145/3560905.3568512}}.
+
+\bibitem{ghazal2023imbue}
+O.~Ghazal, S.~Singh, T.~Rahman, S.~Yu, Y.~Zheng, D.~Balsamo, S.~Patkar,
+  F.~Merchant, F.~Xia, A.~Yakovlev, R.~Shafik, {IMBUE}: in-memory
+  boolean-to-current inference architecture for {Tsetlin} machines, in:
+  IEEE/ACM International Symposium on Low Power Electronics and Design
+  (ISLPED), 2023, pp. 1--6.
+\newblock \href {https://doi.org/10.1109/ISLPED58423.2023.10244315}
+  {\path{doi:10.1109/ISLPED58423.2023.10244315}}.
+
+\bibitem{ghazal2024yflash}
+O.~Ghazal, T.~Lan, S.~Ojukwu, K.~Krishnamurthy, A.~Yakovlev, R.~Shafik,
+  In-memory learning automata architecture using {Y-Flash} cell, in:
+  International Symposium on the Tsetlin Machine (ISTM), 2024.
+
+\bibitem{ghazal2025impact}
+O.~Ghazal, W.~Wang, S.~Kvatinsky, F.~Merchant, A.~Yakovlev, R.~Shafik,
+  {IMPACT}: In-memory computing architecture based on {Y-Flash} technology for
+  coalesced {Tsetlin} machine inference, Philosophical Transactions of the
+  Royal Society A (2025).
+\newblock \href {https://doi.org/10.1098/rsta.2023.0393}
+  {\path{doi:10.1098/rsta.2023.0393}}.
+
+\bibitem{shrot2026aptm}
+H.~Shrot, Y.~Rudin, A.~Fish, L.~Yavits, {AP(TM)}: Associative processor based
+  {Tsetlin} machine, Expert Systems with Applications (2026).
+
+\bibitem{tunheim2023ctmfpga}
+S.~A. Tunheim, L.~Jiao, R.~Shafik, A.~Yakovlev, O.-C. Granmo, Convolutional
+  {Tsetlin} machine-based training and inference accelerator for 2-{D} pattern
+  classification, Microprocessors and Microsystems 103 (2023) 104949.
+\newblock \href {https://doi.org/10.1016/j.micpro.2023.104949}
+  {\path{doi:10.1016/j.micpro.2023.104949}}.
+
+\bibitem{tunheim2024fpga}
+S.~A. Tunheim, L.~Jiao, R.~Shafik, A.~Yakovlev, O.-C. Granmo, {Tsetlin}
+  machine-based image classification {FPGA} accelerator with on-device
+  training, IEEE Transactions on Circuits and Systems I: Regular Papers 72~(2)
+  (2025) 830--843.
+\newblock \href {https://doi.org/10.1109/TCSI.2024.3519191}
+  {\path{doi:10.1109/TCSI.2024.3519191}}.
+
+\bibitem{prescott2023online}
+S.~Prescott, A.~Wheeldon, R.~Shafik, T.~Rahman, A.~Yakovlev, O.-C. Granmo, An
+  {FPGA} architecture for online learning using the {Tsetlin} machine, arXiv
+  preprint arXiv:2306.01027 (2023).
+
+\bibitem{mao2025dtm}
+G.~Mao, T.~Rahman, S.~Maheshwari, B.~Pattison, Z.~Shao, R.~Shafik, A.~Yakovlev,
+  Dynamic {Tsetlin} machine accelerators for on-chip training using {FPGAs},
+  IEEE Transactions on Circuits and Systems I: Regular Papers 72~(11) (2025)
+  6962--6975.
+\newblock \href {https://doi.org/10.1109/TCSI.2025.3564875}
+  {\path{doi:10.1109/TCSI.2025.3564875}}.
+
+\bibitem{rahman2025tunable}
+T.~Rahman, G.~Mao, B.~Pattison, S.~Maheshwari, M.~Sartori, A.~Wheeldon,
+  R.~Shafik, A.~Yakovlev, Runtime tunable {Tsetlin} machines for edge inference
+  on {eFPGAs}, in: IEEE Sensors Applications Symposium (SAS), 2025.
+\newblock \href {https://doi.org/10.1109/SAS65169.2025.11105163}
+  {\path{doi:10.1109/SAS65169.2025.11105163}}.
+
+\bibitem{rudin2024fsm}
+Y.~Rudin, O.~Keren, M.~Yemini, A.~Fish, Hardware implementation of an adaptive
+  finite state machine utilizing {Tsetlin} machine, in: International Symposium
+  on the Tsetlin Machine (ISTM), 2024, pp. 1--8.
+
+\bibitem{cheng2024supertsetlin}
+R.~Cheng, D.~Vasudevan, C.~Kirst, {Super-Tsetlin}: Superconducting {Tsetlin}
+  machines, IEEE Transactions on Applied Superconductivity 34~(3) (2024) 1--12.
+
+\bibitem{lan2025timedomain}
+T.~Lan, R.~Shafik, A.~Yakovlev, Event-driven digital-time-domain inference
+  architectures for {Tsetlin} machines, arXiv preprint arXiv:2511.09527 (2025).
+
+\bibitem{duan2026wisard}
+S.~Duan, M.~L.~L. Sartori, R.~Shafik, A.~Yakovlev, {TsetlinWiSARD}: On-chip
+  training of weightless neural networks using {Tsetlin} automata on {FPGAs},
+  arXiv preprint arXiv:2603.24186 (2026).
+
+\bibitem{sharma2023dropclause}
+J.~Sharma, R.~K. Yadav, O.-C. Granmo, L.~Jiao, Drop clause: Enhancing
+  performance, robustness and pattern recognition capabilities of the {Tsetlin}
+  machine, in: Proceedings of the AAAI Conference on Artificial Intelligence,
+  Vol.~37, 2023.
+\newblock \href {https://doi.org/10.1609/aaai.v37i11.26588}
+  {\path{doi:10.1609/aaai.v37i11.26588}}.
+
+\bibitem{gronningsaeter2024toolbox}
+Y.~Gr{\o}nnings{\ae}ter, H.~S. Sm{\o}rvik, O.-C. Granmo, An optimized toolbox
+  for advanced image processing with {Tsetlin} machine composites, in:
+  International Symposium on the Tsetlin Machine (ISTM), 2024, pp. 1--8.
+\newblock \href {https://doi.org/10.1109/ISTM62799.2024.10931429}
+  {\path{doi:10.1109/ISTM62799.2024.10931429}}.
+
+\bibitem{rafayelyan2020optical}
+M.~Rafayelyan, J.~Dong, Y.~Tan, F.~Krzakala, S.~Gigan, Large-scale optical
+  reservoir computing for spatiotemporal chaotic systems prediction, Physical
+  Review X 10~(4) (2020) 041037.
+\newblock \href {https://doi.org/10.1103/PhysRevX.10.041037}
+  {\path{doi:10.1103/PhysRevX.10.041037}}.
+
+\bibitem{larger2012photonic}
+L.~Larger, M.~C. Soriano, D.~Brunner, L.~Appeltant, J.~M. Gutierrez,
+  L.~Pesquera, C.~R. Mirasso, I.~Fischer, Photonic information processing
+  beyond {Turing}: an optoelectronic implementation of reservoir computing,
+  Optics Express 20~(3) (2012) 3241--3249.
+\newblock \href {https://doi.org/10.1364/OE.20.003241}
+  {\path{doi:10.1364/OE.20.003241}}.
+
+\bibitem{paquot2012optoelectronic}
+Y.~Paquot, F.~Duport, A.~Smerieri, J.~Dambre, B.~Schrauwen, M.~Haelterman,
+  S.~Massar, Optoelectronic reservoir computing, Scientific Reports 2 (2012)
+  287.
+\newblock \href {https://doi.org/10.1038/srep00287}
+  {\path{doi:10.1038/srep00287}}.
+
+\bibitem{duport2012alloptical}
+F.~Duport, B.~Schneider, A.~Smerieri, M.~Haelterman, S.~Massar, All-optical
+  reservoir computing, Optics Express 20~(20) (2012) 22783--22795.
+\newblock \href {https://doi.org/10.1364/OE.20.022783}
+  {\path{doi:10.1364/OE.20.022783}}.
+
+\bibitem{gallicchio2017deep}
+C.~Gallicchio, A.~Micheli, L.~Pedrelli, Deep reservoir computing: a critical
+  experimental analysis, Neurocomputing 268 (2017) 87--99.
+\newblock \href {https://doi.org/10.1016/j.neucom.2016.12.089}
+  {\path{doi:10.1016/j.neucom.2016.12.089}}.
+
+\bibitem{gal_design2018}
+C.~Gallicchio, A.~Micheli, L.~Pedrelli, Design of deep echo state networks,
+  Neural Networks 108 (2018) 33--47.
+\newblock \href {https://doi.org/10.1016/j.neunet.2018.08.002}
+  {\path{doi:10.1016/j.neunet.2018.08.002}}.
+
+\bibitem{gal_esp2017}
+C.~Gallicchio, A.~Micheli, Echo state property of deep reservoir computing
+  networks, Cognitive Computation 9~(3) (2017) 337--350.
+\newblock \href {https://doi.org/10.1007/s12559-017-9461-9}
+  {\path{doi:10.1007/s12559-017-9461-9}}.
+
+\bibitem{gal_lyapunov2018}
+C.~Gallicchio, A.~Micheli, L.~Silvestri, Local {Lyapunov} exponents of deep
+  echo state networks, Neurocomputing 298 (2018) 34--45.
+\newblock \href {https://doi.org/10.1016/j.neucom.2017.11.073}
+  {\path{doi:10.1016/j.neucom.2017.11.073}}.
+
+\bibitem{gal_richness2023}
+C.~Gallicchio, A.~Micheli, Architectural richness in deep reservoir computing,
+  Neural Computing and Applications 35~(34) (2023) 24525--24542.
+\newblock \href {https://doi.org/10.1007/s00521-021-06760-7}
+  {\path{doi:10.1007/s00521-021-06760-7}}.
+
+\bibitem{gal_markov2011}
+C.~Gallicchio, A.~Micheli, Architectural and {Markovian} factors of echo state
+  networks, Neural Networks 24~(5) (2011) 440--456.
+\newblock \href {https://doi.org/10.1016/j.neunet.2011.02.002}
+  {\path{doi:10.1016/j.neunet.2011.02.002}}.
+
+\bibitem{gal_eos2025}
+A.~Ceni, C.~Gallicchio, Edge of stability echo state network, IEEE Transactions
+  on Neural Networks and Learning Systems 36~(4) (2025) 7555--7564.
+\newblock \href {https://doi.org/10.1109/TNNLS.2024.3400045}
+  {\path{doi:10.1109/TNNLS.2024.3400045}}.
+
+\bibitem{gal_euler2024}
+C.~Gallicchio, Euler state networks: Non-dissipative reservoir computing,
+  Neurocomputing 579 (2024) 127411.
+\newblock \href {https://doi.org/10.1016/j.neucom.2024.127411}
+  {\path{doi:10.1016/j.neucom.2024.127411}}.
+
+\bibitem{gal_resesn2024}
+A.~Ceni, C.~Gallicchio, Residual echo state networks: Residual recurrent neural
+  networks with stable dynamics and fast learning, Neurocomputing 597 (2024)
+  127966.
+\newblock \href {https://doi.org/10.1016/j.neucom.2024.127966}
+  {\path{doi:10.1016/j.neucom.2024.127966}}.
+
+\bibitem{gal_tree2013}
+C.~Gallicchio, A.~Micheli, Tree echo state networks, Neurocomputing 101 (2013)
+  319--337.
+\newblock \href {https://doi.org/10.1016/j.neucom.2012.08.017}
+  {\path{doi:10.1016/j.neucom.2012.08.017}}.
+
+\bibitem{gal_trees2019}
+C.~Gallicchio, A.~Micheli, Deep reservoir neural networks for trees,
+  Information Sciences 480 (2019) 174--193.
+\newblock \href {https://doi.org/10.1016/j.ins.2018.12.052}
+  {\path{doi:10.1016/j.ins.2018.12.052}}.
+
+\bibitem{gal_pyramidal2022}
+F.~M. Bianchi, C.~Gallicchio, A.~Micheli, Pyramidal reservoir graph neural
+  network, Neurocomputing 470 (2022) 389--404.
+\newblock \href {https://doi.org/10.1016/j.neucom.2021.04.131}
+  {\path{doi:10.1016/j.neucom.2021.04.131}}.
+
+\bibitem{gal_har2016}
+F.~Palumbo, C.~Gallicchio, R.~Pucci, A.~Micheli, Human activity recognition
+  using multisensor data fusion based on reservoir computing, Journal of
+  Ambient Intelligence and Smart Environments 8~(2) (2016) 87--107.
+\newblock \href {https://doi.org/10.3233/AIS-160372}
+  {\path{doi:10.3233/AIS-160372}}.
+
+\bibitem{gal_aal2014}
+D.~Bacciu, P.~Barsocchi, S.~Chessa, C.~Gallicchio, A.~Micheli, An experimental
+  characterization of reservoir computing in ambient assisted living
+  applications, Neural Computing and Applications 24~(6) (2014) 1451--1464.
+\newblock \href {https://doi.org/10.1007/s00521-013-1364-4}
+  {\path{doi:10.1007/s00521-013-1364-4}}.
+
+\bibitem{gal_industrial2026}
+J.~R. Rodr{\'{\i}}guez-Ossorio, C.~Gallicchio, A.~Mor{\'{a}}n,
+  I.~D{\'{\i}}az~Blanco, J.~J. Fuertes, M.~Dom{\'{\i}}nguez, Embedded deep
+  reservoir computing for modelling complex industrial systems, Integrated
+  Computer-Aided Engineering 33~(1) (2026) 55--71.
+\newblock \href {https://doi.org/10.1177/10692509251376129}
+  {\path{doi:10.1177/10692509251376129}}.
+
+\bibitem{gal_fedcont2023}
+V.~De~Caro, C.~Gallicchio, D.~Bacciu, Continual adaptation of federated
+  reservoirs in pervasive environments, Neurocomputing 556 (2023) 126638.
+\newblock \href {https://doi.org/10.1016/j.neucom.2023.126638}
+  {\path{doi:10.1016/j.neucom.2023.126638}}.
+
+\bibitem{gal_echobay2020}
+L.~Cerina, M.~D. Santambrogio, G.~Franco, C.~Gallicchio, A.~Micheli, {EchoBay}:
+  Design and optimization of echo state networks under memory and time
+  constraints, ACM Transactions on Architecture and Code Optimization 17~(3)
+  (2020) 22:1--22:24.
+\newblock \href {https://doi.org/10.1145/3404993} {\path{doi:10.1145/3404993}}.
+
+\bibitem{gal_hwdeep2026}
+C.~Gallicchio, M.~C. Soriano, Hardware friendly deep reservoir computing,
+  Neural Networks 193 (2026) 108079.
+\newblock \href {https://doi.org/10.1016/j.neunet.2025.108079}
+  {\path{doi:10.1016/j.neunet.2025.108079}}.
+
+\bibitem{gal_esgnn2023}
+S.~Wang, Y.~Li, D.~Wang, W.~Zhang, X.~Chen, D.~Dong, S.~Wang, X.~Zhang, P.~Lin,
+  C.~Gallicchio, X.~Xu, Q.~Liu, K.-T. Cheng, Z.~Wang, D.~Shang, M.~Liu, Echo
+  state graph neural networks with analogue random resistive memory arrays,
+  Nature Machine Intelligence 5~(2) (2023) 104--113.
+\newblock \href {https://doi.org/10.1038/s42256-023-00609-5}
+  {\path{doi:10.1038/s42256-023-00609-5}}.
+
+\bibitem{gauthier2021ngrc}
+D.~J. Gauthier, E.~Bollt, A.~Griffith, W.~A.~S. Barbosa, Next generation
+  reservoir computing, Nature Communications 12 (2021) 5564.
+\newblock \href {https://doi.org/10.1038/s41467-021-25801-2}
+  {\path{doi:10.1038/s41467-021-25801-2}}.
+
+\bibitem{shen2017deep}
+Y.~Shen, N.~C. Harris, S.~Skirlo, M.~Prabhu, T.~Baehr-Jones, M.~Hochberg,
+  X.~Sun, S.~Zhao, H.~Larochelle, D.~Englund, M.~Solja{\v{c}}i{\'c}, Deep
+  learning with coherent nanophotonic circuits, Nature Photonics 11~(7) (2017)
+  441--446.
+\newblock \href {https://doi.org/10.1038/nphoton.2017.93}
+  {\path{doi:10.1038/nphoton.2017.93}}.
+
+\bibitem{lin2018diffractive}
+X.~Lin, Y.~Rivenson, N.~T. Yardimci, M.~Veli, Y.~Luo, M.~Jarrahi, A.~Ozcan,
+  All-optical machine learning using diffractive deep neural networks, Science
+  361~(6406) (2018) 1004--1008.
+\newblock \href {https://doi.org/10.1126/science.aat8084}
+  {\path{doi:10.1126/science.aat8084}}.
+
+\bibitem{tong2018cnnrc}
+Z.~Tong, G.~Tanaka, Reservoir computing with untrained convolutional neural
+  networks for image recognition, in: Proceedings of the 24th International
+  Conference on Pattern Recognition (ICPR), 2018, pp. 1289--1294.
+
+\bibitem{lopezortiz2024mresn}
+E.~J. L{\'o}pez-Ortiz, M.~Perea-Trigo, L.~M. Soria-Morillo, J.~A.
+  {\'A}lvarez-Garc{\'i}a, J.~J. Vegas-Olmos, Energy-efficient edge and cloud
+  image classification with multi-reservoir echo state network and data
+  processing units, Sensors 24~(11) (2024) 3640.
+\newblock \href {https://doi.org/10.3390/s24113640}
+  {\path{doi:10.3390/s24113640}}.
+
+\bibitem{dempster2020rocket}
+A.~Dempster, F.~Petitjean, G.~I. Webb, {ROCKET}: exceptionally fast and
+  accurate time series classification using random convolutional kernels, Data
+  Mining and Knowledge Discovery 34~(5) (2020) 1454--1495.
+\newblock \href {https://doi.org/10.1007/s10618-020-00701-z}
+  {\path{doi:10.1007/s10618-020-00701-z}}.
+
+\bibitem{jarrett2009best}
+K.~Jarrett, K.~Kavukcuoglu, M.~Ranzato, Y.~LeCun, What is the best multi-stage
+  architecture for object recognition?, in: IEEE 12th International Conference
+  on Computer Vision (ICCV), 2009, pp. 2146--2153.
+\newblock \href {https://doi.org/10.1109/ICCV.2009.5459469}
+  {\path{doi:10.1109/ICCV.2009.5459469}}.
+
+\bibitem{coates2011analysis}
+A.~Coates, A.~Y. Ng, H.~Lee, An analysis of single-layer networks in
+  unsupervised feature learning, in: Proceedings of the Fourteenth
+  International Conference on Artificial Intelligence and Statistics (AISTATS),
+  Vol.~15 of PMLR, 2011, pp. 215--223.
+
+\bibitem{rahimi2007random}
+A.~Rahimi, B.~Recht, Random features for large-scale kernel machines, in:
+  Advances in Neural Information Processing Systems 20 (NIPS), 2007, pp.
+  1177--1184.
+
+\bibitem{saade2016random}
+A.~Saade, F.~Caltagirone, I.~Carron, L.~Daudet, A.~Dr{\'e}meau, S.~Gigan,
+  F.~Krzakala, Random projections through multiple optical scattering:
+  approximating kernels at the speed of light, in: IEEE International
+  Conference on Acoustics, Speech and Signal Processing (ICASSP), 2016, pp.
+  6215--6219.
+\newblock \href {https://doi.org/10.1109/ICASSP.2016.7472872}
+  {\path{doi:10.1109/ICASSP.2016.7472872}}.
+
+\bibitem{huang2006elm}
+G.-B. Huang, Q.-Y. Zhu, C.-K. Siew, Extreme learning machine: Theory and
+  applications, Neurocomputing 70~(1--3) (2006) 489--501.
+\newblock \href {https://doi.org/10.1016/j.neucom.2005.12.126}
+  {\path{doi:10.1016/j.neucom.2005.12.126}}.
+
+\bibitem{gal_rescnn2026}
+M.~Pinna, A.~Ceni, C.~Gallicchio, Randomized residual convolutional neural
+  networks, Computers and Electrical Engineering 139 (2026) 111363.
+\newblock \href {https://doi.org/10.1016/j.compeleceng.2026.111363}
+  {\path{doi:10.1016/j.compeleceng.2026.111363}}.
+
+\bibitem{saxe2011random}
+A.~M. Saxe, P.~W. Koh, Z.~Chen, M.~Bhand, B.~Suresh, A.~Y. Ng, On random
+  weights and unsupervised feature learning, in: Proceedings of the 28th
+  International Conference on Machine Learning (ICML), 2011.
+
+\bibitem{lin2020mcunet}
+J.~Lin, W.-M. Chen, Y.~Lin, J.~Cohn, C.~Gan, S.~Han, {MCUNet}: tiny deep
+  learning on {IoT} devices, in: Advances in Neural Information Processing
+  Systems 33 (NeurIPS), 2020.
+
+\bibitem{buckman2018thermometer}
+J.~Buckman, A.~Roy, C.~Raffel, I.~Goodfellow, Thermometer encoding: One hot way
+  to resist adversarial examples, in: International Conference on Learning
+  Representations (ICLR), 2018.
+
+\bibitem{tmu}
+{Centre for Artificial Intelligence Research (CAIR)}, {TMU}: {Tsetlin} machine
+  unified, \url{https://github.com/cair/tmu}, version 0.7.1, accessed December
+  2026.
+
+\bibitem{xiao2017fmnist}
+H.~Xiao, K.~Rasul, R.~Vollgraf, {Fashion-MNIST}: a novel image dataset for
+  benchmarking machine learning algorithms, arXiv preprint arXiv:1708.07747
+  (2017).
+\newblock \href {https://doi.org/10.48550/arXiv.1708.07747}
+  {\path{doi:10.48550/arXiv.1708.07747}}.
+
+\bibitem{hughes2015plantvillage}
+D.~P. Hughes, M.~Salath{\'e}, An open access repository of images on plant
+  health to enable the development of mobile disease diagnostics, arXiv
+  preprint arXiv:1511.08060 (2015).
+\newblock \href {https://doi.org/10.48550/arXiv.1511.08060}
+  {\path{doi:10.48550/arXiv.1511.08060}}.
+
+\bibitem{muresan2018fruits}
+H.~Mure{\c{s}}an, M.~Oltean, Fruit recognition from images using deep learning,
+  Acta Universitatis Sapientiae, Informatica 10~(1) (2018) 26--42.
+\newblock \href {https://doi.org/10.2478/ausi-2018-0002}
+  {\path{doi:10.2478/ausi-2018-0002}}.
+
+\bibitem{huang2020mtile}
+Y.~Huang, C.~Qiu, K.~Yuan, Surface defect saliency of magnetic tile, The Visual
+  Computer 36~(1) (2020) 85--96.
+\newblock \href {https://doi.org/10.1007/s00371-018-1588-5}
+  {\path{doi:10.1007/s00371-018-1588-5}}.
+
+\bibitem{mavi2020signdigits}
+A.~Mavi, A new dataset and proposed convolutional neural network architecture
+  for classification of {American} sign language digits, arXiv preprint
+  arXiv:2011.08927 (2020).
+\newblock \href {https://doi.org/10.48550/arXiv.2011.08927}
+  {\path{doi:10.48550/arXiv.2011.08927}}.
+
+\bibitem{deb2020facemask}
+C.~Deb, Face mask detection, GitHub repository,
+  \url{https://github.com/chandrikadeb7/Face-Mask-Detection}, accessed December
+  2026.
+
+\bibitem{vestena2024pavements}
+K.~de~Moraes~Vestena, S.~P. Camboim, M.~A. Brovelli, D.~R. dos Santos,
+  Investigating the performance of open-vocabulary classification algorithms
+  for pathway and surface material detection in urban environments, ISPRS
+  International Journal of Geo-Information 13~(12) (2024) 422.
+\newblock \href {https://doi.org/10.3390/ijgi13120422}
+  {\path{doi:10.3390/ijgi13120422}}.
+
+\bibitem{parkhi2012pets}
+O.~M. Parkhi, A.~Vedaldi, A.~Zisserman, C.~V. Jawahar, Cats and dogs, in: IEEE
+  Conference on Computer Vision and Pattern Recognition (CVPR), 2012.
+
+\bibitem{wah2011cub}
+C.~Wah, S.~Branson, P.~Welinder, P.~Perona, S.~Belongie, The {Caltech-UCSD}
+  birds-200-2011 dataset, Tech. Rep. CNS-TR-2011-001, California Institute of
+  Technology (2011).
+
+\bibitem{silenzi2023carbon}
+A.~Silenzi, V.~Castorani, S.~Tomassini, N.~Falcionelli, P.~Contardo, A.~Bonci,
+  A.~F. Dragoni, P.~Sernani, Quality control of carbon look components via
+  surface defect classification with deep neural networks, Sensors 23~(17)
+  (2023) 7607.
+\newblock \href {https://doi.org/10.3390/s23177607}
+  {\path{doi:10.3390/s23177607}}.
+
+\bibitem{nickparvar2021brain}
+M.~Nickparvar, Brain tumor {MRI} dataset, Kaggle,
+  \url{https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset},
+  accessed December 2026.
+
+\bibitem{intel2018scenes}
+{Intel}, Intel image classification (natural scenes), Kaggle,
+  \url{https://www.kaggle.com/datasets/puneet6060/intel-image-classification}
+  (2018).
+
+\bibitem{helber2019eurosat}
+P.~Helber, B.~Bischke, A.~Dengel, D.~Borth, {EuroSAT}: A novel dataset and deep
+  learning benchmark for land use and land cover classification, IEEE Journal
+  of Selected Topics in Applied Earth Observations and Remote Sensing 12~(7)
+  (2019) 2217--2226.
+\newblock \href {https://doi.org/10.1109/JSTARS.2019.2918242}
+  {\path{doi:10.1109/JSTARS.2019.2918242}}.
+
+\bibitem{rajaraman2018malaria}
+S.~Rajaraman, S.~K. Antani, M.~Poostchi, K.~Silamut, M.~A. Hossain, R.~J.
+  Maude, S.~Jaeger, G.~R. Thoma, Pre-trained convolutional neural networks as
+  feature extractors toward improved malaria parasite detection in thin blood
+  smear images, PeerJ 6 (2018) e4568.
+\newblock \href {https://doi.org/10.7717/peerj.4568}
+  {\path{doi:10.7717/peerj.4568}}.
+
+\bibitem{ozgenel2019crack}
+{\c{C}}.~F. {\"O}zgenel, Concrete crack images for classification, Mendeley
+  Data, V2 (2019).
+\newblock \href {https://doi.org/10.17632/5y9wdsg2zt.2}
+  {\path{doi:10.17632/5y9wdsg2zt.2}}.
+
+\bibitem{stallkamp2012gtsrb}
+J.~Stallkamp, M.~Schlipsing, J.~Salmen, C.~Igel, Man vs. computer: Benchmarking
+  machine learning algorithms for traffic sign recognition, Neural Networks 32
+  (2012) 323--332.
+\newblock \href {https://doi.org/10.1016/j.neunet.2012.02.016}
+  {\path{doi:10.1016/j.neunet.2012.02.016}}.
+
+\bibitem{ajayi2018weather}
+G.~Ajayi, Multi-class weather dataset for image classification, Mendeley Data,
+  V1 (2018).
+\newblock \href {https://doi.org/10.17632/4drtyfjtfy.1}
+  {\path{doi:10.17632/4drtyfjtfy.1}}.
+
+\bibitem{tschandl2018ham}
+P.~Tschandl, C.~Rosendahl, H.~Kittler, The {HAM10000} dataset, a large
+  collection of multi-source dermatoscopic images of common pigmented skin
+  lesions, Scientific Data 5 (2018) 180161.
+\newblock \href {https://doi.org/10.1038/sdata.2018.161}
+  {\path{doi:10.1038/sdata.2018.161}}.
+
+\bibitem{goodfellow2013fer}
+I.~J. Goodfellow, D.~Erhan, P.~L. Carrier, A.~Courville, M.~Mirza, B.~Hamner,
+  W.~Cukierski, Y.~Tang, D.~Thaler, D.-H. Lee, et~al., Challenges in
+  representation learning: A report on three machine learning contests, in:
+  Neural Information Processing (ICONIP 2013), Vol. 8228 of Lecture Notes in
+  Computer Science, Springer, 2013, pp. 117--124.
+\newblock \href {https://doi.org/10.1007/978-3-642-42051-1_16}
+  {\path{doi:10.1007/978-3-642-42051-1_16}}.
+
+\bibitem{fptmcode}
+A.~Hnilov, {FuzzyPatternTM}: reference implementation of the fuzzy-pattern
+  {Tsetlin} machine, \url{https://github.com/BooBSD/FuzzyPatternTM}, accessed
+  December 2026.
+
+\bibitem{pedregosa2011sklearn}
+F.~Pedregosa, G.~Varoquaux, A.~Gramfort, V.~Michel, B.~Thirion, O.~Grisel,
+  M.~Blondel, P.~Prettenhofer, R.~Weiss, V.~Dubourg, J.~Vanderplas, A.~Passos,
+  D.~Cournapeau, M.~Brucher, M.~Perrot, {\'E}.~Duchesnay, Scikit-learn: Machine
+  learning in {Python}, Journal of Machine Learning Research 12 (2011)
+  2825--2830.
+
+\bibitem{wilcoxon1945}
+F.~Wilcoxon, Individual comparisons by ranking methods, Biometrics Bulletin
+  1~(6) (1945) 80--83.
+
+\bibitem{demsar2006}
+J.~Dem{\v{s}}ar, Statistical comparisons of classifiers over multiple data
+  sets, Journal of Machine Learning Research 7 (2006) 1--30.
+
+\end{thebibliography}

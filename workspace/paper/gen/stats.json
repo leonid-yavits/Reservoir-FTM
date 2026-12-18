@@ -1,0 +1,583 @@
+{
+ "RvFTM vs FPTM": {
+  "wins": 20,
+  "ties": 0,
+  "losses": 0,
+  "p": 1.9073486328125e-06,
+  "mean_diff": 7.138499999999998,
+  "median_diff": 4.6349999999999945
+ },
+ "RvFTM-H vs FPTM": {
+  "wins": 20,
+  "ties": 0,
+  "losses": 0,
+  "p": 1.9073486328125e-06,
+  "mean_diff": 8.104,
+  "median_diff": 5.454999999999995
+ },
+ "RvFTM vs TM": {
+  "wins": 20,
+  "ties": 0,
+  "losses": 0,
+  "p": 1.9073486328125e-06,
+  "mean_diff": 21.034,
+  "median_diff": 16.365000000000002
+ },
+ "RvFTM vs TM-res": {
+  "wins": 20,
+  "ties": 0,
+  "losses": 0,
+  "p": 1.9073486328125e-06,
+  "mean_diff": 16.0995,
+  "median_diff": 12.220000000000006
+ },
+ "RvFTM vs CoTM": {
+  "wins": 20,
+  "ties": 0,
+  "losses": 0,
+  "p": 1.9073486328125e-06,
+  "mean_diff": 9.4935,
+  "median_diff": 5.230000000000004
+ },
+ "RvFTM vs CoTM-res": {
+  "wins": 16,
+  "ties": 0,
+  "losses": 4,
+  "p": 0.0007076263427734375,
+  "mean_diff": 2.708500000000001,
+  "median_diff": 1.460000000000008
+ },
+ "RvFTM vs RC-ridge": {
+  "wins": 13,
+  "ties": 1,
+  "losses": 6,
+  "p": 0.01959328479398985,
+  "mean_diff": 2.5395000000000008,
+  "median_diff": 1.6700000000000017
+ },
+ "RvFTM vs LogReg-res": {
+  "wins": 14,
+  "ties": 0,
+  "losses": 6,
+  "p": 0.01923370361328125,
+  "mean_diff": 1.2325000000000035,
+  "median_diff": 1.485000000000003
+ },
+ "RvFTM-H vs RC-ridge": {
+  "wins": 15,
+  "ties": 0,
+  "losses": 5,
+  "p": 0.01923370361328125,
+  "mean_diff": 3.5050000000000012,
+  "median_diff": 2.0549999999999997
+ },
+ "RvFTM-H vs LogReg-res": {
+  "wins": 14,
+  "ties": 0,
+  "losses": 6,
+  "p": 0.00830841064453125,
+  "mean_diff": 2.198000000000004,
+  "median_diff": 1.690000000000012
+ },
+ "TM-res vs TM": {
+  "wins": 18,
+  "ties": 0,
+  "losses": 2,
+  "p": 4.76837158203125e-05,
+  "mean_diff": 4.934500000000001,
+  "median_diff": 3.3749999999999964
+ },
+ "CoTM-res vs CoTM": {
+  "wins": 19,
+  "ties": 0,
+  "losses": 1,
+  "p": 3.814697265625e-06,
+  "mean_diff": 6.784999999999999,
+  "median_diff": 2.835000000000001
+ },
+ "RvFTM vs LogReg ci95": [
+  0.2996283731826308,
+  2.165371626817376
+ ],
+ "RvFTM vs LogReg tost p": {
+  "1.5": 0.2777413726492702,
+  "2.0": 0.05065582369751685
+ },
+ "grid edge hits": {
+  "logreg_min": 5,
+  "ridge_min": 1
+ },
+ "val-selected uses H on": 15,
+ "val-selected mean": 73.544,
+ "sel vs FPTM": {
+  "wins": 20,
+  "ties": 0,
+  "losses": 0,
+  "p": 1.9073486328125e-06,
+  "mean_diff": 8.248499999999998,
+  "median_diff": 5.619999999999994
+ },
+ "sel vs RC-ridge": {
+  "wins": 15,
+  "ties": 0,
+  "losses": 5,
+  "p": 0.0072956085205078125,
+  "mean_diff": 3.6495000000000006,
+  "median_diff": 1.7949999999999946
+ },
+ "sel vs LogReg-res": {
+  "wins": 15,
+  "ties": 0,
+  "losses": 5,
+  "p": 0.0042209625244140625,
+  "mean_diff": 2.3425000000000034,
+  "median_diff": 1.70000000000001
+ },
+ "sel vs CoTM-res": {
+  "wins": 18,
+  "ties": 0,
+  "losses": 2,
+  "p": 0.0001399457931085244,
+  "mean_diff": 3.818500000000001,
+  "median_diff": 2.030000000000002
+ },
+ "sel vs TM-res": {
+  "wins": 20,
+  "ties": 0,
+  "losses": 0,
+  "p": 1.9073486328125e-06,
+  "mean_diff": 17.2095,
+  "median_diff": 13.849999999999994
+ },
+ "sel over best CoTM": 3.8095000000000008,
+ "sel over best TM": 17.087,
+ "friedman p": 7.099515043498932e-23,
+ "holm RvFTM": {
+  "FPTM": 1.33514404296875e-05,
+  "TM": 1.33514404296875e-05,
+  "TM-res": 1.33514404296875e-05,
+  "CoTM": 1.33514404296875e-05,
+  "CoTM-res": 0.0021228790283203125,
+  "LogReg-res": 0.0384674072265625,
+  "RC-ridge": 0.0384674072265625
+ },
+ "holm RvFTM-H": {
+  "FPTM": 1.33514404296875e-05,
+  "TM": 1.33514404296875e-05,
+  "TM-res": 1.33514404296875e-05,
+  "CoTM": 1.33514404296875e-05,
+  "CoTM-res": 0.000566304128685112,
+  "LogReg-res": 0.0166168212890625,
+  "RC-ridge": 0.01923370361328125
+ },
+ "f1 sets": 20,
+ "f1 mean19": {
+  "FPTM": 59.24727421361047,
+  "RvFTM": 69.25977999495208,
+  "RvFTM-H": 70.12258850325297,
+  "TM": 45.91038333333333,
+  "TM-res": 52.464216666666665,
+  "CoTM": 56.224233333333316,
+  "CoTM-res": 65.72646666666665,
+  "RC-ridge": 65.22871666666667,
+  "LogReg-res": 67.54756666666665
+ },
+ "f1 RvFTM vs LogReg": {
+  "wins": 15,
+  "ties": 0,
+  "losses": 5,
+  "p": 0.00830841064453125,
+  "mean_diff": 1.7122133282854235,
+  "median_diff": 1.7585681933928257
+ },
+ "f1 RvFTM vs FPTM": {
+  "wins": 20,
+  "ties": 0,
+  "losses": 0,
+  "p": 1.9073486328125e-06,
+  "mean_diff": 10.01250578134164,
+  "median_diff": 5.824312831774158
+ },
+ "f1 RvFTM vs CoTM-res": {
+  "wins": 17,
+  "ties": 0,
+  "losses": 3,
+  "p": 0.0002613067626953125,
+  "mean_diff": 3.5333133282854234,
+  "median_diff": 1.8910707385746512
+ },
+ "f1 RvFTM vs RC-ridge": {
+  "wins": 15,
+  "ties": 0,
+  "losses": 5,
+  "p": 0.00365447998046875,
+  "mean_diff": 4.0310633282854225,
+  "median_diff": 2.410878591231352
+ },
+ "time per epoch RvFTM/FPTM": {
+  "geomean": 0.7569890023648517,
+  "faster_on": 19
+ },
+ "largest RvFTM gains": [
+  "gtsrb",
+  "mtile",
+  "eurosat",
+  "pavements",
+  "plantvillage"
+ ],
+ "mtile majority baselines": {
+  "FPTM": [
+   71.41,
+   21.26477741400623
+  ],
+  "RvFTM": [
+   96.13000000000001,
+   92.48350902329105
+  ],
+  "RvFTM-H": [
+   93.26,
+   86.43610897757287
+  ],
+  "TM": [
+   69.04,
+   14.72766666666667
+  ],
+  "TM-res": [
+   70.66,
+   51.05833333333333
+  ],
+  "CoTM": [
+   72.16,
+   20.7
+  ],
+  "CoTM-res": [
+   93.63,
+   86.96600000000001
+  ],
+  "RC-ridge": [
+   96.5,
+   92.16533333333334
+  ],
+  "LogReg-res": [
+   94.76,
+   90.36233333333334
+  ]
+ },
+ "best TM model counts": {
+  "FPTM": 0,
+  "RvFTM": 4,
+  "RvFTM-H": 15,
+  "TM": 0,
+  "TM-res": 0,
+  "CoTM": 0,
+  "CoTM-res": 1
+ },
+ "overall best counts": {
+  "FPTM": 0,
+  "RvFTM": 2,
+  "RvFTM-H": 10,
+  "TM": 0,
+  "TM-res": 0,
+  "CoTM": 0,
+  "CoTM-res": 0,
+  "RC-ridge": 5,
+  "LogReg-res": 3
+ },
+ "mean acc": {
+  "FPTM": 65.29415000000002,
+  "RvFTM": 72.43373333333334,
+  "RvFTM-H": 73.3992,
+  "TM": 51.40043333333333,
+  "TM-res": 56.33403333333333,
+  "CoTM": 62.939866666666674,
+  "CoTM-res": 69.72501666666666,
+  "RC-ridge": 69.89473333333333,
+  "LogReg-res": 71.20091666666667
+ },
+ "mean rank": {
+  "FPTM": 5.725,
+  "RvFTM": 2.575,
+  "RvFTM-H": 1.9,
+  "TM": 8.85,
+  "TM-res": 7.75,
+  "CoTM": 6.7,
+  "CoTM-res": 4.4,
+  "RC-ridge": 3.95,
+  "LogReg-res": 3.15
+ },
+ "mean f1": {
+  "FPTM": 59.24727421361047,
+  "RvFTM": 69.25977999495208,
+  "RvFTM-H": 70.12258850325297,
+  "TM": 45.91038333333333,
+  "TM-res": 52.464216666666665,
+  "CoTM": 56.224233333333316,
+  "CoTM-res": 65.72646666666665,
+  "RC-ridge": 65.22871666666667,
+  "LogReg-res": 67.54756666666665
+ },
+ "mean rank f1": {
+  "FPTM": 5.575,
+  "RvFTM": 2.4,
+  "RvFTM-H": 1.75,
+  "TM": 8.85,
+  "TM-res": 7.5,
+  "CoTM": 6.825,
+  "CoTM-res": 4.4,
+  "RC-ridge": 4.35,
+  "LogReg-res": 3.35
+ },
+ "gain RvFTM over FPTM": {
+  "mean": 7.138499999999998,
+  "max": 25.239999999999995,
+  "max_ds": "gtsrb",
+  "min": 0.40000000000000036,
+  "positive": 20
+ },
+ "gain best Rv over FPTM": {
+  "mean": 8.353499999999997,
+  "max": 25.239999999999995
+ },
+ "best Rv over best CoTM": {
+  "mean": 3.9145000000000003,
+  "max": 15.599999999999994,
+  "max_ds": "plantvillage"
+ },
+ "best Rv over best vanilla TM": {
+  "mean": 17.192,
+  "max": 50.980000000000004,
+  "max_ds": "fruits360"
+ },
+ "median memory KB": {
+  "FPTM": 44.3193359375,
+  "RvFTM": 81.9150390625,
+  "RvFTM-H": 88.658203125,
+  "TM": 1050.0,
+  "TM-res": 843.78125,
+  "CoTM": 3050.78125,
+  "CoTM-res": 2387.53125,
+  "RC-ridge": 62.345703125,
+  "LogReg-res": 166.158203125
+ },
+ "geomean memory KB": {
+  "FPTM": 69.25574265171736,
+  "RvFTM": 119.50249332553008,
+  "RvFTM-H": 147.67806299373635,
+  "TM": 1468.4763663496383,
+  "TM-res": 1214.063652151925,
+  "CoTM": 3088.9929579430645,
+  "CoTM-res": 2486.3078465427193,
+  "RC-ridge": 91.46858072839925,
+  "LogReg-res": 239.53587681170262
+ },
+ "memory ratio TM-res / RvFTM (geomean)": 10.159316499319909,
+ "memory ratio CoTM-res / RvFTM (geomean)": 20.80548930280399,
+ "memory ratio LogReg / RvFTM (geomean)": 2.004442502795287,
+ "memory ratio LogReg / RvFTM range": [
+  1.2573467674223342,
+  2.9510935221828785
+ ],
+ "memory ratio RC-ridge / RvFTM (geomean)": 0.765411483752349,
+ "memory ratio TM-res / RvFTM range": [
+  5.201085318058486,
+  17.696424356036935
+ ],
+ "memory ratio CoTM-res / RvFTM range": [
+  1.7958138872514822,
+  47.65811965811966
+ ],
+ "RvFTM memory KB range": [
+  49.359375,
+  2166.94921875
+ ],
+ "reservoir KB (32x32x3)": 39.875,
+ "filters KB (32x32x3)": 21.5,
+ "thresholds KB (32x32x3)": 18.375,
+ "RvFTM fits within": {
+  "64": 4,
+  "128": 14,
+  "256": 16
+ },
+ "fmnist RvFTM c20 KB": 100.576171875,
+ "lit per clause RvFTM": {
+  "fmnist": 24.988,
+  "plantvillage": 29.945526315789472,
+  "fruits360": 37.192519083969465,
+  "mtile": 37.065,
+  "signdigits": 30.566,
+  "facemask": 29.6,
+  "pavements": 26.215,
+  "pets": 27.66891891891892,
+  "animals6": 25.4,
+  "cub200": 53.72673366834171,
+  "carbon": 28.133333333333333,
+  "brainmri": 30.1625,
+  "intel6": 26.155,
+  "eurosat": 25.429,
+  "malaria": 23.28,
+  "crack": 29.36,
+  "gtsrb": 27.747441860465116,
+  "weather": 30.5425,
+  "ham10000": 27.87142857142857,
+  "fer2013": 22.07857142857143
+ },
+ "train time RvFTM s median": 4.0065,
+ "infer us RvFTM median": 12.666666666666668,
+ "infer us RvFTM range": [
+  1.0,
+  2037.0823145884274
+ ],
+ "train time RvFTM s range": [
+  0.42200000000000004,
+  69.049
+ ],
+ "reservoir pass s max": 90.36019713878632,
+ "reservoir ms per image range": [
+  0.5299844741821289,
+  0.9997808933258058
+ ],
+ "reservoir dominates on": 19,
+ "cub RvFTM KB": 2166.94921875,
+ "multiseed datasets": 20,
+ "per seed best TM": [
+  18,
+  19,
+  19
+ ],
+ "per seed RvFTM gain": [
+  7.2534,
+  7.240100000000001,
+  6.925249999999999
+ ],
+ "RvFTM std median": 0.5360948049026992,
+ "multiseed RvFTM>FPTM": 20,
+ "multiseed bestRv>FPTM": 20,
+ "multiseed RvFTM std range": [
+  0.019139836293273253,
+  1.5462638843354024
+ ],
+ "multiseed paired runs": 60,
+ "multiseed per-dataset wilcoxon p": 1.9073486328125e-06,
+ "multiseed mean gain": 7.1395833333333325,
+ "multiseed gain below max std": [
+  "Oxford-IIIT Pet"
+ ],
+ "multiseed paired wilcoxon p": 3.1333026866219484e-11,
+ "multiseed paired RvFTM wins": 58,
+ "multiseed RvFTM vs LogReg": {
+  "wins": 14,
+  "mean_diff": 1.2328166666666678,
+  "p": 0.01923370361328125
+ },
+ "sparse geomean KB": {
+  "TM": 288.49917487237065,
+  "TM-res": 201.2770547002771,
+  "CoTM": 417.0326334305638,
+  "CoTM-res": 205.16825055870933,
+  "RvFTM": 119.50249332553008
+ },
+ "fit1M worst seed": 18,
+ "fit128 worst seed": 14,
+ "bc recount": {
+  "n": 20,
+  "best": 19,
+  "ties": 0
+ },
+ "RvFTM alone vs five baseline TMs": {
+  "wins": 16,
+  "ties": 0
+ },
+ "bc": {
+  "ratio_c8": 1.3059948877246779,
+  "smaller_c8": 6,
+  "n_v": 20,
+  "n_c": 20,
+  "ratio_v": 2.7403787622019085,
+  "ratio_c": 1.7168535464961536,
+  "ratio_v_range": [
+   1.0574152833036081,
+   10.627743792731199
+  ],
+  "ratio_c_range": [
+   0.7982528720713705,
+   2.6665197035544077
+  ],
+  "acc_gap_v": 14.063083333333335,
+  "acc_gap_c": 2.7089833333333333,
+  "wins_v": 20,
+  "wins_c": 16,
+  "ties_v": 0,
+  "ties_c": 0,
+  "losses_v": 0,
+  "losses_c": 4
+ },
+ "geomean memory KB int8": {
+  "FPTM": 69.25574265171736,
+  "RvFTM": 76.55669099907246,
+  "RvFTM-H": 96.50685638010408,
+  "TM": 1468.4763663496383,
+  "TM-res": 1162.5347052158472,
+  "CoTM": 2951.0510515690357,
+  "CoTM-res": 2321.7626245419247,
+  "RC-ridge": 22.86714518209979,
+  "LogReg-res": 59.88396920292565
+ },
+ "int8 LogReg smaller than RvFTM on": 19,
+ "int8 Ridge smaller than RvFTM on": 20,
+ "int8 RvFTM fits within": {
+  "64": 13,
+  "128": 15,
+  "256": 18
+ },
+ "int8 reservoir KB (32x32x3)": 9.96875,
+ "CoTM-res fit time / RvFTM training time": {
+  "n": 20,
+  "geomean": 6.09493657678678,
+  "range": [
+   1.149370122862361,
+   20.13455069678039
+  ]
+ },
+ "conv": {
+  "mean": 67.5055,
+  "R_gain": 4.930549999999998,
+  "R_wins": 16,
+  "R_p": 0.012079238891601562,
+  "H_gain": 5.999399999999999,
+  "H_wins": 17,
+  "H_p": 0.0042209625244140625,
+  "over_fptm": 2.3228499999999985,
+  "over_fptm_wins": 13,
+  "best_rv": 18,
+  "conv_better": [
+   "Carbon defects",
+   "Malaria cells"
+  ]
+ },
+ "edge": {
+  "mean": 67.16069999999999,
+  "hyb_mean": 71.38315,
+  "R_gain": 5.2753499999999995,
+  "R_wins": 17,
+  "R_p": 0.0014324188232421875,
+  "H_gain": 2.1217499999999996,
+  "H_wins": 14,
+  "H_p": 0.09730720520019531,
+  "over_fptm": 1.9780499999999974,
+  "over_fptm_wins": 9,
+  "edge_better": [
+   "Magnetic tile",
+   "Malaria cells",
+   "GTSRB"
+  ],
+  "R2_gain": 1.0528999999999988,
+  "R2_wins": 14,
+  "R2_p": 0.09099512294672399,
+  "hyb_best": [
+   "Fashion-MNIST",
+   "Intel scenes",
+   "Malaria cells",
+   "Weather"
+  ]
+ }
+}

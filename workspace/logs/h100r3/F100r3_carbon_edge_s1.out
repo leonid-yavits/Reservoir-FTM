@@ -1,0 +1,1 @@
+{'tag': 'F100r3_carbon_edge_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 12.7, 'best_val': '0.44167', 'epoch': '26', 'test_at_best_val': '0.44000', 'literals': '7947', 'train_s_to_epoch': '4.96', 'best_test_any_epoch': '0.52667', 'd': '4050'}

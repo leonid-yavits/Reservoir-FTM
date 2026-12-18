@@ -1,0 +1,1 @@
+{'tag': 'F100r3_cub200_edgehyb_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 1545.2, 'best_val': '0.04029', 'epoch': '58', 'test_at_best_val': '0.03178', 'literals': '679278', 'train_s_to_epoch': '1182.81', 'best_test_any_epoch': '0.03667', 'd': '10194'}

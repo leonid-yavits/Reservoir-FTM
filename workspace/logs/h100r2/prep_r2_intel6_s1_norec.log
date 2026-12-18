@@ -1,0 +1,1 @@
+{'ds': 'intel6', 'variant': 'norec', 'seed': 1, 'rho': 0.0, 'leak': 0.3, 'reservoir_s': 38.152480602264404, 'W_in': 2400, 'W_nnz': 0, 'b': 32}

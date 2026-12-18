@@ -1,0 +1,1 @@
+{'tag': 'F100_crack_raw_s2', 'cfg': 'c100', 'seed': 2, 'epochs': 100, 'wall_s': 53.6, 'best_val': '0.97375', 'epoch': '82', 'test_at_best_val': '0.96550', 'literals': '13056', 'train_s_to_epoch': '38.20', 'best_test_any_epoch': '0.96713', 'd': '6144'}

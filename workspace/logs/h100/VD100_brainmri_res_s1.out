@@ -1,0 +1,1 @@
+{'tag': 'VD100_brainmri_res_s1', 'model': 'vanilla', 'clauses': 200, 'T': 50, 's': 10.0, 'seed': 1, 'epochs': 100, 'best_val': 0.80736, 'epoch': 37, 'test_at_best_val': 0.74676, 'test_macroF1': 0.73534, 'train_s_to_epoch': 145.5, 'literals': 50619, 'd': 4704, 'platform': 'CPU'}

@@ -1,0 +1,18 @@
+Highlights
+   A fixed echo state reservoir feeds a Fuzzy-Pattern Tsetlin Machine
+
+   One fixed reservoir serves 20 datasets, and only the logic readout is
+    trained
+
+   Exceeds five baseline Tsetlin machines on 16 of 20 datasets
+
+   7.1% more accurate than the Fuzzy-Pattern Tsetlin Machine on pixel
+    bits
+
+   Readout memory follows the included literals, not the input width
+
+
+
+
+                                   1
+

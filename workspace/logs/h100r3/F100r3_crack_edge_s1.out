@@ -1,0 +1,1 @@
+{'tag': 'F100r3_crack_edge_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 92.9, 'best_val': '0.95437', 'epoch': '39', 'test_at_best_val': '0.94763', 'literals': '4371', 'train_s_to_epoch': '38.33', 'best_test_any_epoch': '0.95175', 'd': '4050'}

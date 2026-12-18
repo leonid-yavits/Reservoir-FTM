@@ -1,0 +1,1 @@
+{'tag': 'V100_fmnist_res_s1', 'model': 'vanilla', 'clauses': 200, 'T': 50, 's': 10.0, 'seed': 1, 'epochs': 100, 'best_val': 0.75917, 'epoch': 93, 'test_at_best_val': 0.7561, 'test_macroF1': 0.76233, 'train_s_to_epoch': 1865.8, 'literals': 488812, 'd': 3456, 'platform': 'CPU'}

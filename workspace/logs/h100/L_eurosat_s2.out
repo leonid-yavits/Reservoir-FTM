@@ -1,0 +1,35 @@
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:216: LinAlgWarning: Ill-conditioned matrix (rcond=1.55878e-08): result may not be accurate.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:216: LinAlgWarning: Ill-conditioned matrix (rcond=2.24125e-08): result may not be accurate.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'L_eurosat_s2', 'readout': 'ridge_states', 'param': 1, 'val_acc': 0.60787, 'test_acc': 0.59704, 'test_macroF1': 0.58627, 'fit_s': 1.1, 'd': 1568}
+{'tag': 'L_eurosat_s2', 'readout': 'ridge_bits', 'param': 1000, 'val_acc': 0.65972, 'test_acc': 0.65907, 'test_macroF1': 0.64862, 'fit_s': 6.7, 'd': 4704}
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:469: ConvergenceWarning: lbfgs failed to converge (status=1):
+STOP: TOTAL NO. of ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:469: ConvergenceWarning: lbfgs failed to converge (status=1):
+STOP: TOTAL NO. of ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:469: ConvergenceWarning: lbfgs failed to converge (status=1):
+STOP: TOTAL NO. of ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+{'tag': 'L_eurosat_s2', 'readout': 'logreg_bits', 'param': 0.01, 'val_acc': 0.68611, 'test_acc': 0.68926, 'test_macroF1': 0.68288, 'fit_s': 193.6, 'd': 4704}
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:216: LinAlgWarning: Ill-conditioned matrix (rcond=1.41765e-08): result may not be accurate.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'L_eurosat_s2', 'readout': 'ridge_states', 'param': 0.01, 'val_acc': 0.60324, 'test_acc': 0.595, 'test_macroF1': 0.58444, 'fit_s': 1.0, 'd': 1568, 'converged': 1}
+{'tag': 'L_eurosat_s2', 'readout': 'logreg_bits', 'param': 0.001, 'val_acc': 0.66852, 'test_acc': 0.67204, 'test_macroF1': 0.66456, 'fit_s': 157.9, 'd': 4704, 'converged': 0}

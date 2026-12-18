@@ -1,0 +1,1 @@
+{'tag': 'F100r3_weather_edge_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 11.6, 'best_val': '0.87778', 'epoch': '42', 'test_at_best_val': '0.83036', 'literals': '11352', 'train_s_to_epoch': '5.77', 'best_test_any_epoch': '0.83929', 'd': '4050'}

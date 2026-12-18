@@ -1,0 +1,490 @@
+{
+ "mem": {
+  "fmnist": {
+   "FPTM": 99022,
+   "RvFTM": 118490,
+   "RvFTM-H": 121584,
+   "TM": 1568000.0,
+   "TM-res": 1745152.0,
+   "CoTM": 1648000.0,
+   "CoTM-res": 1825152.0,
+   "RC-ridge": 49448,
+   "LogReg-res": 155432,
+   "_reservoir": 17152
+  },
+  "plantvillage": {
+   "FPTM": 214576,
+   "RvFTM": 246232,
+   "RvFTM-H": 255588,
+   "TM": 5836800.0,
+   "TM-res": 4497344.0,
+   "CoTM": 3376000.0,
+   "CoTM-res": 2684544.0,
+   "RC-ridge": 248216,
+   "LogReg-res": 743704,
+   "_reservoir": 28544
+  },
+  "fruits360": {
+   "FPTM": 896206,
+   "RvFTM": 861398,
+   "RvFTM-H": 1183138,
+   "TM": 20121600.0,
+   "TM-res": 15434144.0,
+   "CoTM": 4120000.0,
+   "CoTM-res": 3428544.0,
+   "RC-ridge": 831884,
+   "LogReg-res": 2493964,
+   "_reservoir": 28544
+  },
+  "mtile": {
+   "FPTM": 451860,
+   "RvFTM": 480492,
+   "RvFTM-H": 788232,
+   "TM": 921600.0,
+   "TM-res": 734144.0,
+   "CoTM": 3120000.0,
+   "CoTM-res": 2428544.0,
+   "RC-ridge": 47384,
+   "LogReg-res": 141464,
+   "_reservoir": 28544
+  },
+  "signdigits": {
+   "FPTM": 74656,
+   "RvFTM": 97274,
+   "RvFTM-H": 320066,
+   "TM": 1536000.0,
+   "TM-res": 1204544.0,
+   "CoTM": 3152000.0,
+   "CoTM-res": 2460544.0,
+   "RC-ridge": 72488,
+   "LogReg-res": 216744,
+   "_reservoir": 28544
+  },
+  "facemask": {
+   "FPTM": 11882,
+   "RvFTM": 40590,
+   "RvFTM-H": 40662,
+   "TM": 307200.0,
+   "TM-res": 263744.0,
+   "CoTM": 3088000.0,
+   "CoTM-res": 2396544.0,
+   "RC-ridge": 22280,
+   "LogReg-res": 66184,
+   "_reservoir": 28544
+  },
+  "pavements": {
+   "FPTM": 54768,
+   "RvFTM": 84910,
+   "RvFTM-H": 86166,
+   "TM": 1536000.0,
+   "TM-res": 1204544.0,
+   "CoTM": 3152000.0,
+   "CoTM-res": 2460544.0,
+   "RC-ridge": 72488,
+   "LogReg-res": 216744,
+   "_reservoir": 28544
+  },
+  "pets": {
+   "FPTM": 334304,
+   "RvFTM": 250692,
+   "RvFTM-H": 364572,
+   "TM": 5683200.0,
+   "TM-res": 4379744.0,
+   "CoTM": 3368000.0,
+   "CoTM-res": 2676544.0,
+   "RC-ridge": 241940,
+   "LogReg-res": 724884,
+   "_reservoir": 28544
+  },
+  "animals6": {
+   "FPTM": 29404,
+   "RvFTM": 57358,
+   "RvFTM-H": 58914,
+   "TM": 921600.0,
+   "TM-res": 734144.0,
+   "CoTM": 3120000.0,
+   "CoTM-res": 2428544.0,
+   "RC-ridge": 47384,
+   "LogReg-res": 141464,
+   "_reservoir": 28544
+  },
+  "cub200": {
+   "FPTM": 16312178,
+   "RvFTM": 10202606,
+   "RvFTM-H": 24631574,
+   "TM": 30566400.0,
+   "TM-res": 23430944.0,
+   "CoTM": 4664000.0,
+   "CoTM-res": 3972544.0,
+   "RC-ridge": 1258652,
+   "LogReg-res": 3773724,
+   "_reservoir": 28544
+  },
+  "carbon": {
+   "FPTM": 19050,
+   "RvFTM": 45404,
+   "RvFTM-H": 46152,
+   "TM": 460800.0,
+   "TM-res": 381344.0,
+   "CoTM": 3096000.0,
+   "CoTM-res": 2404544.0,
+   "RC-ridge": 28556,
+   "LogReg-res": 85004,
+   "_reservoir": 28544
+  },
+  "brainmri": {
+   "FPTM": 24392,
+   "RvFTM": 52270,
+   "RvFTM-H": 53238,
+   "TM": 614400.0,
+   "TM-res": 498944.0,
+   "CoTM": 3104000.0,
+   "CoTM-res": 2412544.0,
+   "RC-ridge": 34832,
+   "LogReg-res": 103824,
+   "_reservoir": 28544
+  },
+  "intel6": {
+   "FPTM": 29958,
+   "RvFTM": 58504,
+   "RvFTM-H": 59620,
+   "TM": 921600.0,
+   "TM-res": 734144.0,
+   "CoTM": 3120000.0,
+   "CoTM-res": 2428544.0,
+   "RC-ridge": 47384,
+   "LogReg-res": 141464,
+   "_reservoir": 28544
+  },
+  "eurosat": {
+   "FPTM": 48306,
+   "RvFTM": 79348,
+   "RvFTM-H": 81088,
+   "TM": 1536000.0,
+   "TM-res": 1204544.0,
+   "CoTM": 3152000.0,
+   "CoTM-res": 2460544.0,
+   "RC-ridge": 72488,
+   "LogReg-res": 216744,
+   "_reservoir": 28544
+  },
+  "malaria": {
+   "FPTM": 9580,
+   "RvFTM": 38304,
+   "RvFTM-H": 38634,
+   "TM": 307200.0,
+   "TM-res": 263744.0,
+   "CoTM": 3088000.0,
+   "CoTM-res": 2396544.0,
+   "RC-ridge": 22280,
+   "LogReg-res": 66184,
+   "_reservoir": 28544
+  },
+  "crack": {
+   "FPTM": 21882,
+   "RvFTM": 41016,
+   "RvFTM-H": 43802,
+   "TM": 307200.0,
+   "TM-res": 263744.0,
+   "CoTM": 3088000.0,
+   "CoTM-res": 2396544.0,
+   "RC-ridge": 22280,
+   "LogReg-res": 66184,
+   "_reservoir": 28544
+  },
+  "gtsrb": {
+   "FPTM": 226170,
+   "RvFTM": 282870,
+   "RvFTM-H": 285682,
+   "TM": 6604800.0,
+   "TM-res": 5085344.0,
+   "CoTM": 3416000.0,
+   "CoTM-res": 2724544.0,
+   "RC-ridge": 279596,
+   "LogReg-res": 837804,
+   "_reservoir": 28544
+  },
+  "weather": {
+   "FPTM": 30938,
+   "RvFTM": 56592,
+   "RvFTM-H": 64660,
+   "TM": 614400.0,
+   "TM-res": 498944.0,
+   "CoTM": 3104000.0,
+   "CoTM-res": 2412544.0,
+   "RC-ridge": 34832,
+   "LogReg-res": 103824,
+   "_reservoir": 28544
+  },
+  "ham10000": {
+   "FPTM": 202588,
+   "RvFTM": 148636,
+   "RvFTM-H": 412798,
+   "TM": 1075200.0,
+   "TM-res": 851744.0,
+   "CoTM": 3128000.0,
+   "CoTM-res": 2436544.0,
+   "RC-ridge": 53660,
+   "LogReg-res": 160284,
+   "_reservoir": 28544
+  },
+  "fer2013": {
+   "FPTM": 31534,
+   "RvFTM": 59594,
+   "RvFTM-H": 59892,
+   "TM": 1075200.0,
+   "TM-res": 851744.0,
+   "CoTM": 3128000.0,
+   "CoTM-res": 2436544.0,
+   "RC-ridge": 53660,
+   "LogReg-res": 160284,
+   "_reservoir": 28544
+  }
+ },
+ "bits": {
+  "fmnist": {
+   "raw": 3136,
+   "res": 3456,
+   "hyb": 6592,
+   "states": 1152
+  },
+  "plantvillage": {
+   "raw": 6144,
+   "res": 4704,
+   "hyb": 10848,
+   "states": 1568
+  },
+  "fruits360": {
+   "raw": 6144,
+   "res": 4704,
+   "hyb": 10848,
+   "states": 1568
+  },
+  "mtile": {
+   "raw": 6144,
+   "res": 4704,
+   "hyb": 10848,
+   "states": 1568
+  },
+  "signdigits": {
+   "raw": 6144,
+   "res": 4704,
+   "hyb": 10848,
+   "states": 1568
+  },
+  "facemask": {
+   "raw": 6144,
+   "res": 4704,
+   "hyb": 10848,
+   "states": 1568
+  },
+  "pavements": {
+   "raw": 6144,
+   "res": 4704,
+   "hyb": 10848,
+   "states": 1568
+  },
+  "pets": {
+   "raw": 6144,
+   "res": 4704,
+   "hyb": 10848,
+   "states": 1568
+  },
+  "animals6": {
+   "raw": 6144,
+   "res": 4704,
+   "hyb": 10848,
+   "states": 1568
+  },
+  "cub200": {
+   "raw": 6144,
+   "res": 4704,
+   "hyb": 10848,
+   "states": 1568
+  },
+  "carbon": {
+   "raw": 6144,
+   "res": 4704,
+   "hyb": 10848,
+   "states": 1568
+  },
+  "brainmri": {
+   "raw": 6144,
+   "res": 4704,
+   "hyb": 10848,
+   "states": 1568
+  },
+  "intel6": {
+   "raw": 6144,
+   "res": 4704,
+   "hyb": 10848,
+   "states": 1568
+  },
+  "eurosat": {
+   "raw": 6144,
+   "res": 4704,
+   "hyb": 10848,
+   "states": 1568
+  },
+  "malaria": {
+   "raw": 6144,
+   "res": 4704,
+   "hyb": 10848,
+   "states": 1568
+  },
+  "crack": {
+   "raw": 6144,
+   "res": 4704,
+   "hyb": 10848,
+   "states": 1568
+  },
+  "gtsrb": {
+   "raw": 6144,
+   "res": 4704,
+   "hyb": 10848,
+   "states": 1568
+  },
+  "weather": {
+   "raw": 6144,
+   "res": 4704,
+   "hyb": 10848,
+   "states": 1568
+  },
+  "ham10000": {
+   "raw": 6144,
+   "res": 4704,
+   "hyb": 10848,
+   "states": 1568
+  },
+  "fer2013": {
+   "raw": 6144,
+   "res": 4704,
+   "hyb": 10848,
+   "states": 1568
+  }
+ },
+ "ncls": {
+  "fmnist": 10,
+  "plantvillage": 38,
+  "fruits360": 131,
+  "mtile": 6,
+  "signdigits": 10,
+  "facemask": 2,
+  "pavements": 10,
+  "pets": 37,
+  "animals6": 6,
+  "cub200": 199,
+  "carbon": 3,
+  "brainmri": 4,
+  "intel6": 6,
+  "eurosat": 10,
+  "malaria": 2,
+  "crack": 2,
+  "gtsrb": 43,
+  "weather": 4,
+  "ham10000": 7,
+  "fer2013": 7
+ },
+ "lit": {
+  "plantvillage": {
+   "FPTM": 103488,
+   "RvFTM": 105044,
+   "RvFTM-H": 109722
+  },
+  "fruits360": {
+   "FPTM": 435003,
+   "RvFTM": 403327,
+   "RvFTM-H": 564197
+  },
+  "mtile": {
+   "FPTM": 225330,
+   "RvFTM": 225374,
+   "RvFTM-H": 379244
+  },
+  "signdigits": {
+   "FPTM": 36328,
+   "RvFTM": 33365,
+   "RvFTM-H": 144761
+  },
+  "facemask": {
+   "FPTM": 5741,
+   "RvFTM": 5823,
+   "RvFTM-H": 5859
+  },
+  "pavements": {
+   "FPTM": 26384,
+   "RvFTM": 27183,
+   "RvFTM-H": 27811
+  },
+  "pets": {
+   "FPTM": 163452,
+   "RvFTM": 107374,
+   "RvFTM-H": 164314
+  },
+  "animals6": {
+   "FPTM": 14102,
+   "RvFTM": 13807,
+   "RvFTM-H": 14585
+  },
+  "cub200": {
+   "FPTM": 8136189,
+   "RvFTM": 5067131,
+   "RvFTM-H": 12281615
+  },
+  "weather": {
+   "FPTM": 15069,
+   "RvFTM": 13624,
+   "RvFTM-H": 17658
+  },
+  "carbon": {
+   "FPTM": 9225,
+   "RvFTM": 8130,
+   "RvFTM-H": 8504
+  },
+  "ham10000": {
+   "FPTM": 100594,
+   "RvFTM": 59346,
+   "RvFTM-H": 191427
+  },
+  "brainmri": {
+   "FPTM": 11796,
+   "RvFTM": 11463,
+   "RvFTM-H": 11947
+  },
+  "intel6": {
+   "FPTM": 14379,
+   "RvFTM": 14380,
+   "RvFTM-H": 14938
+  },
+  "eurosat": {
+   "FPTM": 23153,
+   "RvFTM": 24402,
+   "RvFTM-H": 25272
+  },
+  "malaria": {
+   "FPTM": 4590,
+   "RvFTM": 4680,
+   "RvFTM-H": 4845
+  },
+  "fer2013": {
+   "FPTM": 15067,
+   "RvFTM": 14825,
+   "RvFTM-H": 14974
+  },
+  "crack": {
+   "FPTM": 10741,
+   "RvFTM": 6036,
+   "RvFTM-H": 7429
+  },
+  "gtsrb": {
+   "FPTM": 108785,
+   "RvFTM": 122863,
+   "RvFTM-H": 124269
+  },
+  "fmnist": {
+   "FPTM": 47511,
+   "RvFTM": 48669,
+   "RvFTM-H": 50216
+  }
+ }
+}

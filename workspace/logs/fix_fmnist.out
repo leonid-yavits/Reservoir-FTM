@@ -1,0 +1,2 @@
+{'tag': 'ETV_fmnist', 'model': 'vanilla', 'clauses': 200, 'T': 50, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.75233), 'epoch': 6, 'test_at_best_val': np.float64(0.7461), 'test_macroF1': 0.74812, 'train_s_to_epoch': 162.9, 'd': 3456, 'literals': 163269, 'K': 10}
+FIXDONE

@@ -1,0 +1,5 @@
+tag,readout,param,val_acc,test_acc,test_macroF1,fit_s,d
+fmnist_F32k5p4L3,ridge_states,0.1,0.8795,0.871,0.86904,2.3,1152
+fmnist_F32k5p4L3,ridge_bits,10,0.8805,0.8782,0.87686,7.4,3456
+fmnist_F32k5p4L3,logreg_bits,0.01,0.89217,0.8869,0.88615,90.1,3456
+fmnist_F32k5p4L3,mlp_states,1024,0.89217,0.8923,0.89289,698.2,1152

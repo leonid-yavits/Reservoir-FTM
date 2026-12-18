@@ -1,0 +1,1 @@
+{'tag': 'C100_cub200_res_s1', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 100, 'best_val': 0.04762, 'epoch': 41, 'test_at_best_val': 0.04075, 'test_macroF1': 0.03081, 'train_s_to_epoch': 2237.2, 'literals': 67602, 'd': 4704, 'platform': 'CPU'}

@@ -1,0 +1,5 @@
+{'tag': 'L_pets_s3', 'readout': 'ridge_states', 'param': 1000, 'val_acc': 0.1489, 'test_acc': 0.15504, 'test_macroF1': 0.14308, 'fit_s': 0.2, 'd': 1568}
+{'tag': 'L_pets_s3', 'readout': 'ridge_bits', 'param': 1000, 'val_acc': 0.15567, 'test_acc': 0.14218, 'test_macroF1': 0.13283, 'fit_s': 2.5, 'd': 4704}
+{'tag': 'L_pets_s3', 'readout': 'logreg_bits', 'param': 0.01, 'val_acc': 0.1692, 'test_acc': 0.15572, 'test_macroF1': 0.15148, 'fit_s': 20.8, 'd': 4704}
+{'tag': 'L_pets_s3', 'readout': 'ridge_states', 'param': 0.01, 'val_acc': 0.1269, 'test_acc': 0.12187, 'test_macroF1': 0.11966, 'fit_s': 0.3, 'd': 1568, 'converged': 1}
+{'tag': 'L_pets_s3', 'readout': 'logreg_bits', 'param': 0.001, 'val_acc': 0.15736, 'test_acc': 0.14421, 'test_macroF1': 0.13394, 'fit_s': 21.8, 'd': 4704, 'converged': 1}

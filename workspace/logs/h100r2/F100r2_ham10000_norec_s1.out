@@ -1,0 +1,1 @@
+{'tag': 'F100r2_ham10000_norec_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 17.5, 'best_val': '0.78000', 'epoch': '100', 'test_at_best_val': '0.71872', 'literals': '19646', 'train_s_to_epoch': '14.06', 'best_test_any_epoch': '0.73473', 'd': '4704'}

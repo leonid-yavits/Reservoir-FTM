@@ -1,0 +1,5 @@
+tag,model,clauses,T,s,seed,epochs,best_val,epoch,test_at_best_val,test_macroF1,train_s_to_epoch,d
+tprobe_fm_raw_T50,vanilla,200,50,10.0,1,4,0.7365,4,0.7305,0.73359,123.9,3136
+tprobe_fm_raw_T500,coalesced,2000,500,10.0,1,3,0.85583,3,0.8483,0.84507,392.5,3136
+tprobe_fm_raw_T200,vanilla,200,200,10.0,1,4,0.66583,1,0.6654,0.67657,66.6,3136
+tprobe_fm_raw_T2000,coalesced,2000,2000,10.0,1,3,0.85817,3,0.8478,0.84597,291.0,3136

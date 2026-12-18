@@ -1,0 +1,1 @@
+{'tag': 'F100_animals6_raw_s3', 'cfg': 'c100', 'seed': 3, 'epochs': 100, 'wall_s': 103.8, 'best_val': '0.60328', 'epoch': '84', 'test_at_best_val': '0.56043', 'literals': '15212', 'train_s_to_epoch': '85.09', 'best_test_any_epoch': '0.58103', 'd': '6144'}

@@ -1,0 +1,1 @@
+{'tag': 'F100r3_carbon_edgehyb_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 18.4, 'best_val': '0.56667', 'epoch': '51', 'test_at_best_val': '0.55333', 'literals': '8653', 'train_s_to_epoch': '10.90', 'best_test_any_epoch': '0.60000', 'd': '10194'}

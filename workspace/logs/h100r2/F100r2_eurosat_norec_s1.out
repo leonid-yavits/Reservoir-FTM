@@ -1,0 +1,1 @@
+{'tag': 'F100r2_eurosat_norec_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 145.4, 'best_val': '0.73333', 'epoch': '56', 'test_at_best_val': '0.70667', 'literals': '25427', 'train_s_to_epoch': '88.57', 'best_test_any_epoch': '0.71778', 'd': '4704'}

@@ -1,0 +1,4 @@
+tag,model,clauses,T,s,seed,epochs,best_val,epoch,test_at_best_val,test_macroF1,train_s_to_epoch,d
+bench_fm_raw,vanilla,200,100,10.0,1,1,0.67733,1,0.6767,0.68499,32.2,3136
+bench_fm_raw,vanilla,200,100,10.0,1,1,0.67733,1,0.6767,0.68499,32.2,3136
+bench_fm_raw,coalesced,2000,1000,10.0,1,2,0.85683,2,0.8497,0.8474,187.2,3136

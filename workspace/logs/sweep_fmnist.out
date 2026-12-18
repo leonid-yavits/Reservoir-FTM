@@ -1,0 +1,87 @@
+{"ds": "fmnist", "F": 16, "k": 3, "pool": 4, "levels": 3, "seed": 1, "reservoir_s": 5.600805997848511, "bits": {"raw": 3136, "res": 1728}}
+{'tag': 'fmnist_res_F16k3p4L3', 'cfg': 'c200', 'seed': 1, 'epochs': 15, 'wall_s': 168.4, 'best_val': '0.89100', 'epoch': '12', 'test_at_best_val': '0.87980', 'literals': '46144', 'train_s_to_epoch': '132.47', 'best_test_any_epoch': '0.88270', 'd': '1728'}
+{"ds": "fmnist", "F": 32, "k": 3, "pool": 4, "levels": 3, "seed": 1, "reservoir_s": 11.833245754241943, "bits": {"raw": 3136, "res": 3456}}
+{'tag': 'fmnist_res_F32k3p4L3', 'cfg': 'c200', 'seed': 1, 'epochs': 15, 'wall_s': 144.5, 'best_val': '0.89217', 'epoch': '14', 'test_at_best_val': '0.88170', 'literals': '48356', 'train_s_to_epoch': '118.04', 'best_test_any_epoch': '0.88620', 'd': '3456'}
+{"ds": "fmnist", "F": 32, "k": 5, "pool": 4, "levels": 3, "seed": 1, "reservoir_s": 13.447004318237305, "bits": {"raw": 3136, "res": 3456}}
+{'tag': 'fmnist_res_F32k5p4L3', 'cfg': 'c200', 'seed': 1, 'epochs': 15, 'wall_s': 135.7, 'best_val': '0.90750', 'epoch': '13', 'test_at_best_val': '0.90020', 'literals': '48669', 'train_s_to_epoch': '102.90', 'best_test_any_epoch': '0.90070', 'd': '3456'}
+{"ds": "fmnist", "F": 64, "k": 5, "pool": 6, "levels": 3, "seed": 1, "reservoir_s": 19.075334548950195, "bits": {"raw": 3136, "res": 3072}}
+{'tag': 'fmnist_res_F64k5p6L3', 'cfg': 'c200', 'seed': 1, 'epochs': 15, 'wall_s': 139.0, 'best_val': '0.89167', 'epoch': '14', 'test_at_best_val': '0.88430', 'literals': '47159', 'train_s_to_epoch': '114.56', 'best_test_any_epoch': '0.88870', 'd': '3072'}
+tart_task at /usr/local/src/conda/julia-1.13.4/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+_growend! at ./array.jl:1204 [inlined]
+_push! at ./array.jl:1348 [inlined]
+push! at ./array.jl:1345 [inlined]
+grow_to! at ./array.jl:927
+grow_to! at ./array.jl:905
+collect at ./array.jl:825 [inlined]
+feedback! at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:288
+#train!#50 at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:423
+train! at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:413 [inlined]
+macro expansion at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:435 [inlined]
+#55 at ./threadingconstructs.jl:291
+#53 at ./threadingconstructs.jl:258
+unknown function (ip: 0x7f8be7d1bb43) at (unknown file)
+_threads_call at ./threadingconstructs.jl:180
+#threading_run##0 at ./threadingconstructs.jl:190
+jfptr_YY.threading_runYY.YY.0_12413.1 at /opt/jl/lib/julia/sys.so (unknown line)
+jl_apply at /usr/local/src/conda/julia-1.13.4/src/julia.h:2319 [inlined]
+start_task at /usr/local/src/conda/julia-1.13.4/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f8bfba98e2f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /usr/local/src/conda/julia-1.13.4/src/scheduler.c:630
+wait at ./task.jl:1297
+#wait#392 at ./condition.jl:141
+wait at ./condition.jl:136 [inlined]
+_wait at ./task.jl:312
+threading_run at ./threadingconstructs.jl:204
+macro expansion at ./threadingconstructs.jl:228 [inlined]
+#train!#51 at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:434
+train! at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:429 [inlined]
+macro expansion at ./timing.jl:463 [inlined]
+#main##0 at /home/claude/rvftm/src/run_fptm.jl:40
+#open#324 at ./io.jl:429 [inlined]
+open at ./io.jl:426 [inlined]
+main at /home/claude/rvftm/src/run_fptm.jl:37
+unknown function (ip: 0x7f8be7d0d53f) at (unknown file)
+jl_apply at /usr/local/src/conda/julia-1.13.4/src/julia.h:2319 [inlined]
+do_call at /usr/local/src/conda/julia-1.13.4/src/interpreter.c:123
+eval_value at /usr/local/src/conda/julia-1.13.4/src/interpreter.c:243
+eval_stmt_value at /usr/local/src/conda/julia-1.13.4/src/interpreter.c:194 [inlined]
+eval_body at /usr/local/src/conda/julia-1.13.4/src/interpreter.c:693
+jl_interpret_toplevel_thunk at /usr/local/src/conda/julia-1.13.4/src/interpreter.c:884
+jl_toplevel_eval_flex at /usr/local/src/conda/julia-1.13.4/src/toplevel.c:742
+jl_eval_toplevel_stmts at /usr/local/src/conda/julia-1.13.4/src/toplevel.c:585
+jl_toplevel_eval_flex at /usr/local/src/conda/julia-1.13.4/src/toplevel.c:683
+ijl_toplevel_eval at /usr/local/src/conda/julia-1.13.4/src/toplevel.c:754
+ijl_toplevel_eval_in at /usr/local/src/conda/julia-1.13.4/src/toplevel.c:799
+eval at ./boot.jl:489
+include_string at ./loading.jl:3091
+_include at ./loading.jl:3151
+include at ./Base.jl:309
+exec_options at ./client.jl:344
+_start at ./client.jl:577
+jfptr__start_52264.1 at /opt/jl/lib/julia/sys.so (unknown line)
+jl_apply at /usr/local/src/conda/julia-1.13.4/src/julia.h:2319 [inlined]
+true_main at /usr/local/src/conda/julia-1.13.4/src/jlapi.c:985
+jl_repl_entrypoint at /usr/local/src/conda/julia-1.13.4/src/jlapi.c:1152
+main at /home/conda/feedstock_root/build_artifacts/julia_1794710522159/work/cli/loader_exe.c:58
+unknown function (ip: 0x7f8bfba2a1c9) at /lib/x86_64-linux-gnu/libc.so.6
+__libc_start_main at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+_start at /opt/jl/bin/julia (unknown line)
+unknown function (ip: (nil)) at (unknown file)
+Allocations: 1973996515 (Pool: 1973996442; Big: 73); GC: 2325
+Traceback (most recent call last):
+  File "/home/claude/rvftm/src/fptm_run.py", line 25, in <module>
+    run(sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5], sys.argv[6])
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/rvftm/src/fptm_run.py", line 13, in run
+    subprocess.run(['/opt/jl/bin/julia', '-t', '2', os.path.join(ROOT, 'src', 'run_fptm.jl'), datadir, *map(str, c),
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    str(epochs), str(seed), log, str(incl)], check=True)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/opt/jl/bin/julia', '-t', '2', '/home/claude/rvftm/src/../src/run_fptm.jl', 'work/fmnist_F32k3p2/res', '200', '20', '200', '16', '8', '15', '1', '/home/claude/rvftm/src/../logs/fmnist_res_F32k3p2_c200_s1.csv', '200']' died with <Signals.SIGTERM: 15>.

@@ -1,0 +1,1 @@
+{'ds': 'brainmri', 'variant': 'norec', 'seed': 1, 'rho': 0.0, 'leak': 0.3, 'reservoir_s': 5.192753553390503, 'W_in': 2400, 'W_nnz': 0, 'b': 32}

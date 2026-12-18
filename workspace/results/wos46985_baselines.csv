@@ -1,0 +1,4 @@
+tag,readout,param,val_acc,test_acc,test_macroF1,fit_s,d
+wos46985_esn300,ridge_states,100,0.44252,0.4461,0.39525,0.6,900
+wos46985_esn300,ridge_bits,1000,0.33821,0.3566,0.30822,3.2,2700
+wos46985_esn300,logreg_bits,0.01,0.37946,0.38268,0.36616,108.9,2700

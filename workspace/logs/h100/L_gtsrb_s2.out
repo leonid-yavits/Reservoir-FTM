@@ -1,0 +1,5 @@
+{'tag': 'L_gtsrb_s2', 'readout': 'ridge_states', 'param': 0.1, 'val_acc': 0.94641, 'test_acc': 0.87311, 'test_macroF1': 0.78296, 'fit_s': 2.2, 'd': 1568}
+{'tag': 'L_gtsrb_s2', 'readout': 'ridge_bits', 'param': 0.1, 'val_acc': 0.97524, 'test_acc': 0.8192, 'test_macroF1': 0.72162, 'fit_s': 11.1, 'd': 4704}
+{'tag': 'L_gtsrb_s2', 'readout': 'logreg_bits', 'param': 0.1, 'val_acc': 0.98966, 'test_acc': 0.83608, 'test_macroF1': 0.72367, 'fit_s': 244.8, 'd': 4704}
+{'tag': 'L_gtsrb_s2', 'readout': 'ridge_states', 'param': 0.01, 'val_acc': 0.94704, 'test_acc': 0.87325, 'test_macroF1': 0.78301, 'fit_s': 1.6, 'd': 1568, 'converged': 1}
+{'tag': 'L_gtsrb_s2', 'readout': 'logreg_bits', 'param': 0.001, 'val_acc': 0.94955, 'test_acc': 0.7882, 'test_macroF1': 0.64722, 'fit_s': 107.9, 'd': 4704, 'converged': 1}

@@ -1,0 +1,1 @@
+{'tag': 'F100_eurosat_res_s2', 'cfg': 'c100', 'seed': 2, 'epochs': 100, 'wall_s': 121.4, 'best_val': '0.72778', 'epoch': '58', 'test_at_best_val': '0.70426', 'literals': '25309', 'train_s_to_epoch': '75.90', 'best_test_any_epoch': '0.71481', 'd': '4704'}

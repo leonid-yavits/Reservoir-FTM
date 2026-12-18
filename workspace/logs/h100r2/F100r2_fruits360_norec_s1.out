@@ -1,0 +1,1 @@
+{'tag': 'F100r2_fruits360_norec_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 864.5, 'best_val': '1.00000', 'epoch': '5', 'test_at_best_val': '0.93054', 'literals': '462716', 'train_s_to_epoch': '106.22', 'best_test_any_epoch': '0.95852', 'd': '4704'}

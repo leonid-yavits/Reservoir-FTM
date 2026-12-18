@@ -1,0 +1,1 @@
+{'tag': 'F100r2_animals6_norec_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 98.0, 'best_val': '0.63535', 'epoch': '81', 'test_at_best_val': '0.61626', 'literals': '15061', 'train_s_to_epoch': '78.39', 'best_test_any_epoch': '0.62005', 'd': '4704'}

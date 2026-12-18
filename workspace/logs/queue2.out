@@ -1,0 +1,46 @@
+{'tag': 'wos11967_raw_esn300', 'cfg': 'wos100', 'seed': 1, 'epochs': 30, 'wall_s': 245.2, 'best_val': '0.85789', 'epoch': '29', 'test_at_best_val': '0.85750', 'literals': '614450', 'train_s_to_epoch': '221.58', 'best_test_any_epoch': '0.85750', 'd': '10000'}
+{'tag': 'wos11967_res_esn300', 'cfg': 'wos100', 'seed': 1, 'epochs': 30, 'wall_s': 131.8, 'best_val': '0.41902', 'epoch': '28', 'test_at_best_val': '0.41747', 'literals': '203465', 'train_s_to_epoch': '119.45', 'best_test_any_epoch': '0.41830', 'd': '2700'}
+{'tag': 'wos11967_hyb_esn300', 'cfg': 'wos100', 'seed': 1, 'epochs': 30, 'wall_s': 298.2, 'best_val': '0.84744', 'epoch': '28', 'test_at_best_val': '0.83702', 'literals': '340164', 'train_s_to_epoch': '268.91', 'best_test_any_epoch': '0.83870', 'd': '12700'}
+{'tag': 'wos11967_esn300', 'readout': 'ridge_states', 'param': 1000, 'val_acc': 0.57158, 'test_acc': 0.57041, 'test_macroF1': 0.55154, 'fit_s': 0.1, 'd': 900}
+{'tag': 'wos11967_esn300', 'readout': 'ridge_bits', 'param': 1000, 'val_acc': 0.49634, 'test_acc': 0.47597, 'test_macroF1': 0.45192, 'fit_s': 0.8, 'd': 2700}
+{'tag': 'wos11967_esn300', 'readout': 'logreg_bits', 'param': 0.01, 'val_acc': 0.52874, 'test_acc': 0.49478, 'test_macroF1': 0.48391, 'fit_s': 10.2, 'd': 2700}
+{"src": "wos46985.pkl", "mode": "esn", "N": 300, "levels": 3, "K": 10000, "seed": 1, "V": 20000, "T": 300, "prep_s": 100.8, "bits": {"raw": 10000, "res": 2700}}
+{'tag': 'wos46985_raw_esn300', 'cfg': 'wos100', 'seed': 1, 'epochs': 15, 'wall_s': 1614.2, 'best_val': '0.75093', 'epoch': '15', 'test_at_best_val': '0.74141', 'literals': '4663402', 'train_s_to_epoch': '1456.94', 'best_test_any_epoch': '0.74141', 'd': '10000'}
+{'tag': 'wos46985_res_esn300', 'cfg': 'wos100', 'seed': 1, 'epochs': 15, 'wall_s': 909.1, 'best_val': '0.27089', 'epoch': '15', 'test_at_best_val': '0.27019', 'literals': '1039160', 'train_s_to_epoch': '872.69', 'best_test_any_epoch': '0.27019', 'd': '2700'}
+{'tag': 'wos46985_hyb_esn300', 'cfg': 'wos100', 'seed': 1, 'epochs': 15, 'wall_s': 1560.9, 'best_val': '0.72459', 'epoch': '11', 'test_at_best_val': '0.72172', 'literals': '4999159', 'train_s_to_epoch': '1176.00', 'best_test_any_epoch': '0.72502', 'd': '12700'}
+{'tag': 'alerce_N1000', 'readout': 'ridge_states', 'param': 0.1, 'val_acc': 0.76832, 'test_acc': 0.76053, 'test_macroF1': 0.32658, 'fit_s': 2.1, 'd': 1000}
+{'tag': 'alerce_N1000', 'readout': 'ridge_bits', 'param': 10, 'val_acc': 0.76731, 'test_acc': 0.76243, 'test_macroF1': 0.32612, 'fit_s': 9.8, 'd': 3000}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+{'tag': 'alerce_N1000', 'readout': 'logreg_bits', 'param': 0.01, 'val_acc': 0.78765, 'test_acc': 0.78603, 'test_macroF1': 0.38397, 'fit_s': 163.6, 'd': 3000}
+{'tag': 'wos46985_esn300', 'readout': 'ridge_states', 'param': 100, 'val_acc': 0.44252, 'test_acc': 0.4461, 'test_macroF1': 0.39525, 'fit_s': 0.6, 'd': 900}
+{'tag': 'wos46985_esn300', 'readout': 'ridge_bits', 'param': 1000, 'val_acc': 0.33821, 'test_acc': 0.3566, 'test_macroF1': 0.30822, 'fit_s': 3.2, 'd': 2700}
+{'tag': 'wos46985_esn300', 'readout': 'logreg_bits', 'param': 0.01, 'val_acc': 0.37946, 'test_acc': 0.38268, 'test_macroF1': 0.36616, 'fit_s': 108.9, 'd': 2700}
+{"src": "wos11967.pkl", "mode": "rproj", "N": 2000, "levels": 2, "K": 10000, "seed": 1, "V": 20000, "T": 300, "prep_s": 11.9, "bits": {"raw": 10000, "res": 4000}}
+{'tag': 'wos11967_res_rp2000', 'cfg': 'wos100', 'seed': 1, 'epochs': 30, 'wall_s': 153.9, 'best_val': '0.75862', 'epoch': '30', 'test_at_best_val': '0.76097', 'literals': '183344', 'train_s_to_epoch': '145.68', 'best_test_any_epoch': '0.76097', 'd': '4000'}
+{'tag': 'wos11967_hyb_rp2000', 'cfg': 'wos100', 'seed': 1, 'epochs': 30, 'wall_s': 303.7, 'best_val': '0.85057', 'epoch': '25', 'test_at_best_val': '0.84705', 'literals': '304048', 'train_s_to_epoch': '266.69', 'best_test_any_epoch': '0.85081', 'd': '14000'}

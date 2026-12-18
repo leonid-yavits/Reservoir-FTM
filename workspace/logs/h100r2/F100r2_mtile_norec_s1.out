@@ -1,0 +1,1 @@
+{'tag': 'F100r2_mtile_norec_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 7.9, 'best_val': '0.95327', 'epoch': '74', 'test_at_best_val': '0.95506', 'literals': '18815', 'train_s_to_epoch': '4.59', 'best_test_any_epoch': '0.97004', 'd': '4704'}

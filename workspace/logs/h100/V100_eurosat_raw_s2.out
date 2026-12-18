@@ -1,0 +1,1 @@
+{'tag': 'V100_eurosat_raw_s2', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 2, 'epochs': 100, 'best_val': 0.43333, 'epoch': 10, 'test_at_best_val': 0.40963, 'test_macroF1': 0.39535, 'train_s_to_epoch': 161.2, 'literals': 299088, 'd': 6144, 'platform': 'CPU'}

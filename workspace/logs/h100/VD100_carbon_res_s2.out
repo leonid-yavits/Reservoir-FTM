@@ -1,0 +1,1 @@
+{'tag': 'VD100_carbon_res_s2', 'model': 'vanilla', 'clauses': 200, 'T': 50, 's': 10.0, 'seed': 2, 'epochs': 100, 'best_val': 0.525, 'epoch': 9, 'test_at_best_val': 0.54333, 'test_macroF1': 0.54123, 'train_s_to_epoch': 6.4, 'literals': 5378, 'd': 4704, 'platform': 'CPU'}

@@ -1,0 +1,4 @@
+tag,cfg,seed,epochs,wall_s,best_val,epoch,test_at_best_val,literals,train_s_to_epoch,best_test_any_epoch,d
+fruits360_raw_F32k5p4L3,c100,1,8,779.0,0.99985,7,0.91665,435003,607.58,0.92163,6144
+fruits360_res_F32k5p4L3,c100,1,8,657.9,0.99985,7,0.94310,403327,553.14,0.94398,4704
+fruits360_hyb_F32k5p4L3,c100,1,8,947.8,1.00000,5,0.93565,564197,669.23,0.94927,10848

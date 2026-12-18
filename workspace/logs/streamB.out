@@ -1,0 +1,92 @@
+{'tag': 'mtile_raw_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 42.5, 'best_val': '0.73832', 'epoch': '13', 'test_at_best_val': '0.71161', 'literals': '225330', 'train_s_to_epoch': '18.74', 'best_test_any_epoch': '0.71910', 'd': '6144'}
+{'tag': 'mtile_res_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 20.8, 'best_val': '0.89720', 'epoch': '12', 'test_at_best_val': '0.88015', 'literals': '225374', 'train_s_to_epoch': '15.10', 'best_test_any_epoch': '0.90637', 'd': '4704'}
+{'tag': 'mtile_hyb_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 54.5, 'best_val': '0.81308', 'epoch': '15', 'test_at_best_val': '0.83146', 'literals': '379244', 'train_s_to_epoch': '46.21', 'best_test_any_epoch': '0.83146', 'd': '10848'}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:264: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.443421560054503e-08.
+  dual_coef = linalg.solve(K, y, assume_a="pos", overwrite_a=False)
+{'tag': 'mtile_F32k5p4L3', 'readout': 'ridge_states', 'param': 0.1, 'val_acc': 0.93458, 'test_acc': 0.93258, 'test_macroF1': 0.85987, 'fit_s': 0.4, 'd': 1568}
+{'tag': 'mtile_F32k5p4L3', 'readout': 'ridge_bits', 'param': 0.1, 'val_acc': 0.96262, 'test_acc': 0.97753, 'test_macroF1': 0.95263, 'fit_s': 0.2, 'd': 4704}
+{'tag': 'mtile_F32k5p4L3', 'readout': 'logreg_bits', 'param': 0.1, 'val_acc': 0.93458, 'test_acc': 0.97378, 'test_macroF1': 0.95635, 'fit_s': 2.1, 'd': 4704}
+{'tag': 'signdigits_raw_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 96.2, 'best_val': '0.75758', 'epoch': '13', 'test_at_best_val': '0.72372', 'literals': '36328', 'train_s_to_epoch': '80.85', 'best_test_any_epoch': '0.76528', 'd': '6144'}
+{'tag': 'signdigits_res_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 64.8, 'best_val': '0.84848', 'epoch': '15', 'test_at_best_val': '0.83374', 'literals': '33365', 'train_s_to_epoch': '57.82', 'best_test_any_epoch': '0.83619', 'd': '4704'}
+{'tag': 'signdigits_hyb_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 101.0, 'best_val': '0.81818', 'epoch': '9', 'test_at_best_val': '0.78729', 'literals': '144761', 'train_s_to_epoch': '80.37', 'best_test_any_epoch': '0.82885', 'd': '10848'}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:264: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.2319064879307007e-08.
+  dual_coef = linalg.solve(K, y, assume_a="pos", overwrite_a=False)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:264: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.1842073632806205e-07.
+  dual_coef = linalg.solve(K, y, assume_a="pos", overwrite_a=False)
+{'tag': 'signdigits_F32k5p4L3', 'readout': 'ridge_states', 'param': 100, 'val_acc': 0.78788, 'test_acc': 0.77262, 'test_macroF1': 0.77152, 'fit_s': 0.1, 'd': 1568}
+{'tag': 'signdigits_F32k5p4L3', 'readout': 'ridge_bits', 'param': 1000, 'val_acc': 0.84848, 'test_acc': 0.86308, 'test_macroF1': 0.86102, 'fit_s': 0.2, 'd': 4704}
+{'tag': 'signdigits_F32k5p4L3', 'readout': 'logreg_bits', 'param': 1, 'val_acc': 0.86061, 'test_acc': 0.8802, 'test_macroF1': 0.88127, 'fit_s': 1.1, 'd': 4704}
+{'tag': 'facemask_raw_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 19.8, 'best_val': '0.90214', 'epoch': '11', 'test_at_best_val': '0.91320', 'literals': '5741', 'train_s_to_epoch': '11.27', 'best_test_any_epoch': '0.92910', 'd': '6144'}
+{'tag': 'facemask_res_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 16.4, 'best_val': '0.92661', 'epoch': '14', 'test_at_best_val': '0.95599', 'literals': '5823', 'train_s_to_epoch': '9.63', 'best_test_any_epoch': '0.95599', 'd': '4704'}
+{'tag': 'facemask_hyb_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 29.0, 'best_val': '0.92049', 'epoch': '13', 'test_at_best_val': '0.94254', 'literals': '5859', 'train_s_to_epoch': '17.81', 'best_test_any_epoch': '0.94988', 'd': '10848'}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.2362233015039692e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 9.123616706574467e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'facemask_F32k5p4L3', 'readout': 'ridge_states', 'param': 100, 'val_acc': 0.88991, 'test_acc': 0.90587, 'test_macroF1': 0.90578, 'fit_s': 0.2, 'd': 1568}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:266: UserWarning: Singular matrix in solving dual problem. Using least-squares solution instead.
+  warnings.warn(
+{'tag': 'facemask_F32k5p4L3', 'readout': 'ridge_bits', 'param': 100, 'val_acc': 0.91131, 'test_acc': 0.93276, 'test_macroF1': 0.93258, 'fit_s': 0.9, 'd': 4704}
+{'tag': 'facemask_F32k5p4L3', 'readout': 'logreg_bits', 'param': 0.1, 'val_acc': 0.91437, 'test_acc': 0.9401, 'test_macroF1': 0.9399, 'fit_s': 0.4, 'd': 4704}
+{'tag': 'pavements_raw_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 71.9, 'best_val': '0.49250', 'epoch': '13', 'test_at_best_val': '0.41400', 'literals': '26384', 'train_s_to_epoch': '58.37', 'best_test_any_epoch': '0.43700', 'd': '6144'}
+{'tag': 'pavements_res_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 51.3, 'best_val': '0.57250', 'epoch': '12', 'test_at_best_val': '0.51200', 'literals': '27183', 'train_s_to_epoch': '40.20', 'best_test_any_epoch': '0.51500', 'd': '4704'}
+{'tag': 'pavements_hyb_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 101.6, 'best_val': '0.63000', 'epoch': '11', 'test_at_best_val': '0.58700', 'literals': '27811', 'train_s_to_epoch': '79.62', 'best_test_any_epoch': '0.60900', 'd': '10848'}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 3.0781133197876898e-09.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 3.485053667873217e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'pavements_F32k5p4L3', 'readout': 'ridge_states', 'param': 10, 'val_acc': 0.435, 'test_acc': 0.42, 'test_macroF1': 0.39601, 'fit_s': 0.2, 'd': 1568}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:264: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.1813249045644625e-08.
+  dual_coef = linalg.solve(K, y, assume_a="pos", overwrite_a=False)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:264: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 6.96818247547526e-08.
+  dual_coef = linalg.solve(K, y, assume_a="pos", overwrite_a=False)
+{'tag': 'pavements_F32k5p4L3', 'readout': 'ridge_bits', 'param': 1000, 'val_acc': 0.53, 'test_acc': 0.476, 'test_macroF1': 0.45795, 'fit_s': 1.4, 'd': 4704}
+{'tag': 'pavements_F32k5p4L3', 'readout': 'logreg_bits', 'param': 0.01, 'val_acc': 0.525, 'test_acc': 0.489, 'test_macroF1': 0.48047, 'fit_s': 7.9, 'd': 4704}
+{'tag': 'pets_raw_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 211.8, 'best_val': '0.14044', 'epoch': '8', 'test_at_best_val': '0.11239', 'literals': '163452', 'train_s_to_epoch': '159.33', 'best_test_any_epoch': '0.11916', 'd': '6144'}
+{'tag': 'pets_res_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 170.6, 'best_val': '0.13706', 'epoch': '14', 'test_at_best_val': '0.11578', 'literals': '107374', 'train_s_to_epoch': '154.28', 'best_test_any_epoch': '0.12119', 'd': '4704'}
+{'tag': 'pets_hyb_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 341.6, 'best_val': '0.17597', 'epoch': '9', 'test_at_best_val': '0.11442', 'literals': '164314', 'train_s_to_epoch': '270.20', 'best_test_any_epoch': '0.13202', 'd': '10848'}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 2.2650027631243574e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 7.839706483991904e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'pets_F32k5p4L3', 'readout': 'ridge_states', 'param': 1, 'val_acc': 0.15059, 'test_acc': 0.10968, 'test_macroF1': 0.10631, 'fit_s': 0.3, 'd': 1568}
+{'tag': 'pets_F32k5p4L3', 'readout': 'ridge_bits', 'param': 1000, 'val_acc': 0.1692, 'test_acc': 0.14353, 'test_macroF1': 0.13732, 'fit_s': 2.7, 'd': 4704}
+{'tag': 'pets_F32k5p4L3', 'readout': 'logreg_bits', 'param': 0.1, 'val_acc': 0.1709, 'test_acc': 0.13744, 'test_macroF1': 0.13487, 'fit_s': 16.1, 'd': 4704}
+{'tag': 'animals6_raw_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 135.6, 'best_val': '0.56078', 'epoch': '12', 'test_at_best_val': '0.54580', 'literals': '14102', 'train_s_to_epoch': '96.54', 'best_test_any_epoch': '0.54851', 'd': '6144'}
+{'tag': 'animals6_res_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 130.2, 'best_val': '0.58091', 'epoch': '10', 'test_at_best_val': '0.57940', 'literals': '13807', 'train_s_to_epoch': '80.42', 'best_test_any_epoch': '0.58808', 'd': '4704'}
+{'tag': 'animals6_hyb_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 249.1, 'best_val': '0.61298', 'epoch': '13', 'test_at_best_val': '0.58916', 'literals': '14585', 'train_s_to_epoch': '172.77', 'best_test_any_epoch': '0.61030', 'd': '10848'}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 3.187708585983273e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 5.4243521674379735e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'animals6_F32k5p4L3', 'readout': 'ridge_states', 'param': 1, 'val_acc': 0.55854, 'test_acc': 0.53984, 'test_macroF1': 0.46715, 'fit_s': 0.7, 'd': 1568}
+{'tag': 'animals6_F32k5p4L3', 'readout': 'ridge_bits', 'param': 1000, 'val_acc': 0.55406, 'test_acc': 0.55122, 'test_macroF1': 0.48025, 'fit_s': 4.9, 'd': 4704}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+{'tag': 'animals6_F32k5p4L3', 'readout': 'logreg_bits', 'param': 0.01, 'val_acc': 0.57718, 'test_acc': 0.55827, 'test_macroF1': 0.50954, 'fit_s': 26.7, 'd': 4704}
+{'tag': 'cub200_raw_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 929.4, 'best_val': '0.02686', 'epoch': '13', 'test_at_best_val': '0.03341', 'literals': '8136189', 'train_s_to_epoch': '810.00', 'best_test_any_epoch': '0.03341', 'd': '6144'}

@@ -1,0 +1,1 @@
+{'tag': 'F100_facemask_hyb_s3', 'cfg': 'c100', 'seed': 3, 'epochs': 100, 'wall_s': 8.9, 'best_val': '0.93884', 'epoch': '35', 'test_at_best_val': '0.95721', 'literals': '6318', 'train_s_to_epoch': '4.25', 'best_test_any_epoch': '0.96210', 'd': '10848'}

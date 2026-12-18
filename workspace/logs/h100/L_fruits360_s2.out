@@ -1,0 +1,13 @@
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:216: LinAlgWarning: Ill-conditioned matrix (rcond=2.06801e-08): result may not be accurate.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:216: LinAlgWarning: Ill-conditioned matrix (rcond=2.3648e-08): result may not be accurate.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:216: LinAlgWarning: Ill-conditioned matrix (rcond=4.72307e-08): result may not be accurate.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'L_fruits360_s2', 'readout': 'ridge_states', 'param': 0.1, 'val_acc': 0.99941, 'test_acc': 0.92295, 'test_macroF1': 0.91852, 'fit_s': 13.5, 'd': 1568}
+{'tag': 'L_fruits360_s2', 'readout': 'ridge_bits', 'param': 0.1, 'val_acc': 1.0, 'test_acc': 0.94728, 'test_macroF1': 0.94375, 'fit_s': 40.6, 'd': 4704}
+{'tag': 'L_fruits360_s2', 'readout': 'logreg_bits', 'param': 0.01, 'val_acc': 1.0, 'test_acc': 0.95046, 'test_macroF1': 0.94723, 'fit_s': 277.5, 'd': 4704}
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:216: LinAlgWarning: Ill-conditioned matrix (rcond=2.04721e-08): result may not be accurate.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'L_fruits360_s2', 'readout': 'ridge_states', 'param': 0.01, 'val_acc': 0.99941, 'test_acc': 0.92291, 'test_macroF1': 0.91856, 'fit_s': 3.8, 'd': 1568, 'converged': 1}
+{'tag': 'L_fruits360_s2', 'readout': 'logreg_bits', 'param': 0.001, 'val_acc': 0.99911, 'test_acc': 0.92454, 'test_macroF1': 0.91864, 'fit_s': 240.7, 'd': 4704, 'converged': 1}

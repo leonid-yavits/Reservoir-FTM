@@ -1,0 +1,1 @@
+{'tag': 'CV100_mtile_s1', 'model': 'conv_coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'patch': 10, 'seed': 1, 'epochs': 100, 'best_val': 0.74766, 'epoch': 72, 'test_at_best_val': 0.70787, 'test_macroF1': 0.20573, 'train_s_to_epoch': 781.2, 'platform': 'CPU'}

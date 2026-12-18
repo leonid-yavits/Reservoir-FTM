@@ -1,0 +1,24 @@
+# Fdb version 4
+["pdflatex"] 1797262476.71856 "highlights.tex" "highlights.pdf" "highlights" 1797262476.83385 0
+  "/etc/texmf/web2c/texmf.cnf" 1795172207 1229 7706eb4027717dda55cce69422de04e0 ""
+  "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/tcrm1200.tfm" 1136768653 1536 74b7293ec3713bb7fdca8dd1bd1f469c ""
+  "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmbx12.tfm" 1136768653 1324 c910af8c371558dc20f2d7822f66fe64 ""
+  "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmr12.tfm" 1136768653 1288 655e228510b4c2a1abe905c368440826 ""
+  "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmr17.tfm" 1136768653 1292 296a67155bdbfc32aa9c636f21e91433 ""
+  "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb" 1248133631 32080 340ef9bf63678554ee606688e7b5339d ""
+  "/usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb" 1248133631 32722 d7379af29a190c3f453aba36302ff5a9 ""
+  "/usr/share/texlive/texmf-dist/tex/latex/base/article.cls" 1705352648 20144 147463a6a579f4597269ef9565205cfe ""
+  "/usr/share/texlive/texmf-dist/tex/latex/base/size12.clo" 1705352648 8449 f07039d8e4e89f21078d9b5137579bfc ""
+  "/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def" 1704491087 30006 57b07afb710ee2f649c65cfbafda39c1 ""
+  "/usr/share/texlive/texmf-dist/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
+  "/usr/share/texmf/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
+  "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1795172207 124420 19feb0458b8681cc7c600be8c493a0f9 ""
+  "/var/lib/texmf/fonts/pk/ljfour/jknappen/ec/tcrm1200.600pk" 1795172207 14040 373d67830ca51e91308acf46be4af314 ""
+  "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1795172207 6831002 9879c82672716631ba081dc2721aa397 ""
+  "highlights.aux" 1797262476.81786 32 3985256e7290058c681f74d7a3565a19 "pdflatex"
+  "highlights.tex" 1797262473.71132 515 82f8fd33ede7a54b6023eb45694498a3 ""
+  (generated)
+  "highlights.aux"
+  "highlights.log"
+  "highlights.pdf"
+  (rewritten before read)

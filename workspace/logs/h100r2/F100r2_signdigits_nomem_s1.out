@@ -1,0 +1,1 @@
+{'tag': 'F100r2_signdigits_nomem_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 10.6, 'best_val': '0.90303', 'epoch': '92', 'test_at_best_val': '0.89976', 'literals': '30168', 'train_s_to_epoch': '7.13', 'best_test_any_epoch': '0.90220', 'd': '4704'}

@@ -1,0 +1,1 @@
+{'tag': 'C100_intel6_raw_s2', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 2, 'epochs': 100, 'best_val': 0.62081, 'epoch': 19, 'test_at_best_val': 0.601, 'test_macroF1': 0.59441, 'train_s_to_epoch': 1302.9, 'literals': 39583, 'd': 6144, 'platform': 'CPU'}

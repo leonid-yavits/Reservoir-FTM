@@ -1,0 +1,1 @@
+{'tag': 'C100_eurosat_raw_s1', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 100, 'best_val': 0.47361, 'epoch': 14, 'test_at_best_val': 0.45796, 'test_macroF1': 0.44487, 'train_s_to_epoch': 1654.3, 'literals': 201583, 'd': 6144, 'platform': 'CPU'}

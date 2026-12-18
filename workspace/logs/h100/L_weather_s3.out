@@ -1,0 +1,11 @@
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:253: LinAlgWarning: Ill-conditioned matrix (rcond=4.78587e-08): result may not be accurate.
+  dual_coef = linalg.solve(K, y, assume_a="pos", overwrite_a=False)
+{'tag': 'L_weather_s3', 'readout': 'ridge_states', 'param': 100, 'val_acc': 0.85556, 'test_acc': 0.85714, 'test_macroF1': 0.84398, 'fit_s': 0.0, 'd': 1568}
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:255: UserWarning: Singular matrix in solving dual problem. Using least-squares solution instead.
+  warnings.warn(
+{'tag': 'L_weather_s3', 'readout': 'ridge_bits', 'param': 10, 'val_acc': 0.83333, 'test_acc': 0.87946, 'test_macroF1': 0.87265, 'fit_s': 0.1, 'd': 4704}
+{'tag': 'L_weather_s3', 'readout': 'logreg_bits', 'param': 0.01, 'val_acc': 0.84444, 'test_acc': 0.88393, 'test_macroF1': 0.87317, 'fit_s': 1.1, 'd': 4704}
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:253: LinAlgWarning: Ill-conditioned matrix (rcond=4.59364e-09): result may not be accurate.
+  dual_coef = linalg.solve(K, y, assume_a="pos", overwrite_a=False)
+{'tag': 'L_weather_s3', 'readout': 'ridge_states', 'param': 0.01, 'val_acc': 0.64444, 'test_acc': 0.74554, 'test_macroF1': 0.73738, 'fit_s': 0.0, 'd': 1568, 'converged': 1}
+{'tag': 'L_weather_s3', 'readout': 'logreg_bits', 'param': 0.001, 'val_acc': 0.84444, 'test_acc': 0.87946, 'test_macroF1': 0.86898, 'fit_s': 0.7, 'd': 4704, 'converged': 1}

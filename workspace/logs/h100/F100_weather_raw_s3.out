@@ -1,0 +1,1 @@
+{'tag': 'F100_weather_raw_s3', 'cfg': 'c100', 'seed': 3, 'epochs': 100, 'wall_s': 7.4, 'best_val': '0.90000', 'epoch': '44', 'test_at_best_val': '0.87054', 'literals': '12517', 'train_s_to_epoch': '3.73', 'best_test_any_epoch': '0.87946', 'd': '6144'}

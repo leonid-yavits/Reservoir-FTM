@@ -1,0 +1,12 @@
+{'tag': 'fruits360_raw_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 8, 'wall_s': 779.0, 'best_val': '0.99985', 'epoch': '7', 'test_at_best_val': '0.91665', 'literals': '435003', 'train_s_to_epoch': '607.58', 'best_test_any_epoch': '0.92163', 'd': '6144'}
+{'tag': 'fruits360_res_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 8, 'wall_s': 657.9, 'best_val': '0.99985', 'epoch': '7', 'test_at_best_val': '0.94310', 'literals': '403327', 'train_s_to_epoch': '553.14', 'best_test_any_epoch': '0.94398', 'd': '4704'}
+{'tag': 'fruits360_hyb_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 8, 'wall_s': 947.8, 'best_val': '1.00000', 'epoch': '5', 'test_at_best_val': '0.93565', 'literals': '564197', 'train_s_to_epoch': '669.23', 'best_test_any_epoch': '0.94927', 'd': '10848'}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.6668196822777759e-09.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 4.3484167377982885e-09.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 3.262768188960763e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'fruits360_F32k5p4L3', 'readout': 'ridge_states', 'param': 0.1, 'val_acc': 0.99468, 'test_acc': 0.87831, 'test_macroF1': 0.86991, 'fit_s': 2.3, 'd': 1568}
+{'tag': 'fruits360_F32k5p4L3', 'readout': 'ridge_bits', 'param': 0.1, 'val_acc': 1.0, 'test_acc': 0.94385, 'test_macroF1': 0.94022, 'fit_s': 15.4, 'd': 4704}
+{'tag': 'fruits360_F32k5p4L3', 'readout': 'logreg_bits', 'param': 0.01, 'val_acc': 1.0, 'test_acc': 0.9472, 'test_macroF1': 0.94363, 'fit_s': 108.9, 'd': 4704}

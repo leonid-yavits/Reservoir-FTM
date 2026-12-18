@@ -1,0 +1,1 @@
+{'tag': 'CV100_pavements_s1', 'model': 'conv_coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'patch': 10, 'seed': 1, 'epochs': 100, 'best_val': 0.6025, 'epoch': 63, 'test_at_best_val': 0.546, 'test_macroF1': 0.53856, 'train_s_to_epoch': 3058.1, 'platform': 'CPU'}

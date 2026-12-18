@@ -1,0 +1,359 @@
+ Supplementary material for: Reservoir Fuzzy-Pattern
+     Tsetlin Machine for Memory Ecient Image
+                    Classication
+                          Harel Shrot, Leonid Yavits
+   Faculty of Engineering and EnICS Labs, Bar-Ilan University, Ramat Gan, Israel
+
+
+
+
+S1. Datasets
+     All images are converted to RGB and resized to 32 × 32 pixels with
+bilinear interpolation. Fashion-MNIST keeps its 28 × 28 grayscale format.
+Pixel values are scaled to [0, 1].
+     Fashion-MNIST [1], Fruits-360 [2], Intel scenes [3], Brain MRI [4] and
+FER-2013 [5] use their ocial training and test splits. CUB birds and Ani-
+mals (6) use the training and test folders of their distributions. CUB birds
+is a distribution of CUB-200-2011 [6] with 9,417 images of 199 classes. GT-
+SRB [7] uses the ocial training set, split 80/20 by physical track within
+each class, so that no track appears in both splits. All other datasets use a
+stratied 80/20 split drawn with seed 0. In every dataset, a random 10% of
+the training split forms the validation split.
+     Face mask [8] contains faces with and without a mask (two classes). Pave-
+ment types is the Deep Pavements dataset [9]. It holds 500 street surface
+images for each of ten OpenStreetMap surface classes: asphalt, cobblestone,
+compacted, concrete, concrete plates, grass, gravel, ground, paving stones
+and sett. Carbon defects [10] contains 500 images of carbon look compo-
+nents for each of three classes: no defect, recoverable defects and non recov-
+erable defects. Animals (6) contains six animal classes: butteries, chickens,
+elephants, horses, spiders and squirrels. HAM10000 [11] is used as a 5,008
+image subset with all seven diagnostic classes. Each class holds about half of
+its images in the full dataset of 10,015 images. Magnetic tile [12] uses the six
+classes of the defect dataset: blowhole, break, crack, fray, free and uneven.
+Concrete crack [13] and Malaria cells [14] are binary. Weather [15] has four
+classes: cloudy, rain, shine and sunrise.
+
+Preprint submitted to Knowledge-Based Systems                     December 14, 2026
+S2. Hyperparameters
+
+       Table S1: Settings. Exceptions for individual datasets are stated in the table.
+Component                    Setting
+Reservoir                    leaky echo state network read column by column, F = 32 units per position, 5 × 5 × C input lters
+                             (standard normal, zero mean, unit norm), recurrent 32 × 32 matrices to positions i − 1, i, i + 1,
+                             spectral radius ρ = 0.9, leak rate a = 0.3, input scaling g = 4, bias ∼ N (0, 0.12 ),
+                             4 × 4 average pooling over positions and time steps, reservoir seeds 1, 2 and 3
+Reservoir booleanization     3 bit thermometer, thresholds at the training quartiles of each state
+Pixel booleanization         2 bit thermometer at 0.33 and 0.66 (32 × 32 × 3 datasets),
+                             4 bit thermometer at 0, 0.25, 0.5, 0.75 (Fashion-MNIST)
+FPTM, RvFTM, RvFTM-H         100 clauses per class, half positive and half negative (200 for Fashion-MNIST),
+                             T = 20, S = 200, L = 16, LF = 8, 256 automaton states, include limit 200,
+                             100 epochs, seeds 1, 2 and 3
+Vanilla TM, TMR              100 clauses per class (200 for Fashion-MNIST), T = 25 (50 for Fashion-MNIST),
+                             s = 10, 100 epochs
+CoTM, CoTMR                  2000 shared clauses, T = 2000, s = 10, 100 epochs
+RidgeS                       α ∈ {0.01, 0.1, 1, 10, 100, 1000}, selected on validation, states standardized
+LogRegR                      C ∈ {10−3 , 0.01, 0.1, 1}, selected on validation, 300 iterations
+Both                         where validation selects an edge value, the grid extends by one decade at a time,
+                             up to three decades, while the new edge value improves the validation accuracy.
+                             On ties in validation accuracy, the value evaluated rst is kept.
+Doubled budget TMR           200 clauses per class (400 for Fashion-MNIST), T = 50 (100 for Fashion-MNIST), s = 10,
+                             100 epochs
+Fashion-MNIST clause sweep   20 clauses per class: T = 20, S = 200, L = 150, LF = 75, 100 epochs,
+                             512 clauses per class: T = 32, S = 200, L = 16, LF = 8, 100 epochs
+Epoch selection              highest validation accuracy, test accuracy reported at that epoch
+
+
+
+
+S3. Macro-F1
+   Table S3 lists the test macro-F1 of every model and dataset, as a mean
+over the three seeds.
+
+S4. Input width and included literals
+    Table S4 lists the input width of each encoding and the included literals
+of the FPTM models.
+
+S5. Reservoir conguration on Fashion-MNIST
+    The reservoir conguration was chosen on the Fashion-MNIST validation
+split and then xed for all datasets. The lter count, lter size and pooling
+window (F , k , p) were chosen rst on the same validation split, among four
+combinations with F from 16 to 64, k = 3 or 5 and p = 4 or 6, with a
+non recurrent random lter front end and the FPTM readout. Two reservoir
+structures were screened with a ridge readout on the states. The rst is
+an echo state network with 100 units and a sparse random or ring shaped
+
+                                                            2
+    Table S2: Regularization selected on the validation split, for seeds 1, 2 and 3.
+          Dataset                         RidgeS α               LogRegR C
+           Fashion-MNIST               0.1 / 0.1 / 1      0.01 / 0.01 / 0.01
+           PlantVillage                0.1 / 1 / 0.1          0.1 / 0.1 / 0.1
+           Fruits-360                0.1 / 0.1 / 0.1         0.1 / 0.01 / 0.1
+           Magnetic tile                 1 / 1 / 0.1                1/1/1
+           Sign digits                10 / 10 / 100          0.1 / 0.01 / 0.1
+           Face mask                  10 / 10 / 100             0.1 / 1 / 100
+           Pavement types             10 / 10 / 100       0.01 / 0.01 / 0.01
+           Oxford-IIIT Pet    1000 / 10000 / 10000       0.001 / 0.01 / 0.01
+           Animals (6)               100 / 100 / 10      0.001 / 0.01 / 0.01
+           CUB birds                 10 / 100 / 100                 1/1/1
+           Carbon defects        1000 / 1000 / 100          0.001 / 1 / 0.01
+           Brain MRI                   0.001 / 1 / 1             1 / 0.1 / 10
+           Intel scenes            100 / 100 / 100     0.001 / 0.001 / 0.001
+           EuroSAT                       10 / 1 / 10      0.01 / 0.01 / 0.01
+           Malaria cells                 10 / 10 / 1      0.01 / 0.01 / 0.01
+           Concrete crack            0.1 / 0.1 / 0.1          1 / 0.01 / 0.01
+           GTSRB                    0.1 / 0.01 / 0.1          0.1 / 0.1 / 0.1
+           Weather                    10 / 10 / 100           1 / 0.01 / 0.01
+           HAM10000                100 / 100 / 100        0.01 / 0.01 / 0.01
+           FER-2013                     10 / 10 / 10    0.01 / 0.001 / 0.001
+
+
+recurrent matrix [16]. It reads the image once column by column and once
+row by row, through dense random input weights. The second is the locally
+connected echo state network of Section 3.1 of the main paper. The screening
+covered spectral radii from 0.5 to 0.99, leak rates from 0.1 to 0.7 and input
+scalings from 0.25 to 12. Table S5 lists the congurations that were then
+tested with RvFTM at 200 clauses per class. The selected conguration has
+the highest validation accuracy. These screening runs train for 15 epochs and
+are separate from the 100 epoch runs of the main paper.
+
+S6. Training and reservoir time
+   Table S6 lists the reservoir, training and inference times of the timing
+run.
+
+S7. Convolutional CoTM
+  Table S8 compares a convolutional CoTM on the pixel bits with the
+FPTM models, all with seed 1 and 100 epochs. The convolutional CoTM
+
+                                           3
+      Table S3: Test macro-F1 (%). Bold marks the best model of each dataset.
+  Dataset           FPTM RvFTM RvFTM-H                 TM TMR      CoTM CoTMR      RidgeS   LogRegR
+
+  Fashion-MNIST     89.42   90.07      90.76       74.11   75.95   86.83   87.60    87.90      88.92
+  PlantVillage      69.63   84.84      86.27       39.47   49.53   48.78   66.90    64.28      82.09
+  Fruits-360        90.72   92.74       93.29      45.42   45.46   89.51   92.81    91.35     94.91
+  Magnetic tile     21.26   92.48       86.44      14.73   51.06   20.70   86.97    92.17      90.36
+  Sign digits       82.02   88.90       90.17      55.80   69.54   80.13   89.09   90.93       89.70
+  Face mask         93.38   95.99       95.67      86.46   88.91   93.24   94.97    93.35      94.20
+  Pavement types    40.28   54.36      62.31       36.04   46.59   40.28   52.13    44.35      52.65
+  Oxford-IIIT Pet   11.95   12.60       13.80      10.11   10.34   10.83   11.34    12.66     14.53
+  Animals (6)       52.18   57.80      58.39       40.93   44.18   46.27   49.93    51.26      52.93
+  CUB birds          3.12    3.60           3.48    1.29    1.82    2.13    3.25     5.72       5.69
+  Carbon defects    57.20   59.22      63.58       54.76   54.13   57.91   62.00    51.49      55.63
+  Brain MRI         89.94   96.05       95.44      65.96   71.16   89.31   95.22    92.29      93.44
+  Intel scenes      61.90   66.29      67.66       52.93   56.12   59.28   62.08    62.48      63.28
+  EuroSAT           50.19   70.26      73.93       40.40   54.14   44.10   64.52    58.95      68.54
+  Malaria cells     75.49   81.51       81.52      71.41   74.48   77.29   79.96   82.11       77.76
+  Concrete crack    96.60   98.19      98.57       82.32   89.41   96.63   97.75    97.36      96.99
+  GTSRB             50.19   72.56       73.74      22.08   34.14   39.15   68.82   78.18       70.94
+  Weather           84.11   86.26      87.12       69.57   73.34   85.94   85.68    84.09      86.78
+  HAM10000          27.77   37.61       36.15      25.18   26.81   27.56   32.52    27.33      35.64
+  FER-2013          37.61   43.85      44.16       29.25   32.19   28.63   31.00    36.35      35.98
+
+  Mean              59.25   69.26      70.12       45.91   52.46   56.22   65.73    65.23      67.55
+  Mean rank          5.60    2.40       1.75        8.85    7.50    6.80    4.40     4.35       3.35
+
+
+
+
+uses 2000 clauses, T = 2000, s = 10 and 10 × 10 patches, and runs on the
+TMU library.
+
+References
+ [1] H. Xiao, K. Rasul, R. Vollgraf, Fashion-MNIST: a novel image
+     dataset for benchmarking machine learning algorithms, arXiv preprint
+     arXiv:1708.07747 (2017). doi:10.48550/arXiv.1708.07747.
+
+ [2] H. Mure³an, M. Oltean, Fruit recognition from images using deep learn-
+     ing, Acta Universitatis Sapientiae, Informatica 10 (1) (2018) 2642.
+     doi:10.2478/ausi-2018-0002.
+ [3] Intel, Intel image classication (natural scenes), Kaggle, https://www.
+     kaggle.com/datasets/puneet6060/intel-image-classification
+     (2018).
+
+ [4] M.       Nickparvar,           Brain          tumor           MRI     dataset,          Kaggle,
+     https://www.kaggle.com/datasets/masoudnickparvar/
+     brain-tumor-mri-dataset, accessed December 2026.
+
+                                                   4
+Table S4: Included literals of the trained FPTM models and input width in bits. The last
+column divides the RvFTM literals by the nK clauses.
+                               Included literals                    Input bits              Literals per
+ Dataset             FPTM          RvFTM      RvFTM-H      pixels   reservoir    hybrid   RvFTM clause
+ Fashion-MNIST        48,719        49,976        51,545   3,136       3,456      6,592            25.0
+ PlantVillage        119,540       113,793       122,751   6,144       4,704     10,848            29.9
+ Fruits-360          431,734       487,222     1,193,221   6,144       4,704     10,848            37.2
+ Magnetic tile        56,735        22,239        27,897   6,144       4,704     10,848            37.1
+ Sign digits          32,480        30,566        32,107   6,144       4,704     10,848            30.6
+ Face mask             5,911         5,920         6,236   6,144       4,704     10,848            29.6
+ Pavement types       26,425        26,215        28,168   6,144       4,704     10,848            26.2
+ Oxford-IIIT Pet     103,672       102,375       106,003   6,144       4,704     10,848            27.7
+ Animals (6)          15,071        15,240        16,356   6,144       4,704     10,848            25.4
+ CUB birds         3,812,233     1,069,162    17,444,057   6,144       4,704     10,848            53.7
+ Carbon defects        8,455         8,440         8,835   6,144       4,704     10,848            28.1
+ Brain MRI            13,657        12,065        12,547   6,144       4,704     10,848            30.2
+ Intel scenes         15,228        15,693        16,650   6,144       4,704     10,848            26.2
+ EuroSAT              24,379        25,429        28,052   6,144       4,704     10,848            25.4
+ Malaria cells         5,305         4,656         4,833   6,144       4,704     10,848            23.3
+ Concrete crack       13,131         5,872         7,976   6,144       4,704     10,848            29.4
+ GTSRB                99,302       119,314       121,913   6,144       4,704     10,848            27.7
+ Weather              13,723        12,217        12,863   6,144       4,704     10,848            30.5
+ HAM10000             19,304        19,510        20,757   6,144       4,704     10,848            27.9
+ FER-2013             15,409        15,455        15,883   6,144       4,704     10,848            22.1
+
+
+ [5] I. J. Goodfellow, D. Erhan, P. L. Carrier, A. Courville, M. Mirza,
+     B. Hamner, W. Cukierski, Y. Tang, D. Thaler, D.-H. Lee, et al., Chal-
+     lenges in representation learning: A report on three machine learning
+     contests, in: Neural Information Processing (ICONIP 2013), Vol. 8228
+     of Lecture Notes in Computer Science, Springer, 2013, pp. 117124.
+     doi:10.1007/978-3-642-42051-1_16.
+ [6] C. Wah, S. Branson, P. Welinder, P. Perona, S. Belongie, The Caltech-
+     UCSD birds-200-2011 dataset, Tech. Rep. CNS-TR-2011-001, California
+     Institute of Technology (2011).
+
+ [7] J. Stallkamp, M. Schlipsing, J. Salmen, C. Igel, Man vs. computer:
+     Benchmarking machine learning algorithms for trac sign recognition,
+     Neural Networks 32 (2012) 323332. doi:10.1016/j.neunet.2012.02.
+     016.
+ [8] C. Deb, Face mask detection, GitHub repository, https://github.com/
+     chandrikadeb7/Face-Mask-Detection, accessed December 2026.
+
+                                                   5
+Table S5: RvFTM validation and test accuracy on Fashion-MNIST for several echo state
+reservoirs, 200 clauses per class, 15 epochs. ρ: spectral radius, a: leak rate, g : input
+scaling.
+ Reservoir                                           ρ     a      g    Bits   Val. (%)   Test (%)
+ Column and row scan, sparse random W, 100 units    0.9   0.3    0.5   4200      89.78      88.53
+ Column and row scan, sparse random W, 100 units    0.9   0.7   0.25   4200      90.05      88.78
+ Local, F = 32, 5 × 5                               0.9   0.3      6   3456      90.72      90.02
+ Local, F = 32, 5 × 5                               0.9   0.3      4   3456     90.92       89.66
+ Local, F = 32, 5 × 5                              0.99   0.3      4   3456      90.58      89.95
+
+
+ [9] K. de Moraes Vestena, S. P. Camboim, M. A. Brovelli, D. R. dos San-
+     tos, Investigating the performance of open-vocabulary classication al-
+     gorithms for pathway and surface material detection in urban environ-
+     ments, ISPRS International Journal of Geo-Information 13 (12) (2024)
+     422. doi:10.3390/ijgi13120422.
+[10] A. Silenzi, V. Castorani, S. Tomassini, N. Falcionelli, P. Contardo,
+     A. Bonci, A. F. Dragoni, P. Sernani, Quality control of carbon look
+     components via surface defect classication with deep neural networks,
+     Sensors 23 (17) (2023) 7607. doi:10.3390/s23177607.
+[11] P. Tschandl, C. Rosendahl, H. Kittler, The HAM10000 dataset, a large
+     collection of multi-source dermatoscopic images of common pigmented
+     skin lesions, Scientic Data 5 (2018) 180161. doi:10.1038/sdata.
+     2018.161.
+[12] Y. Huang, C. Qiu, K. Yuan, Surface defect saliency of magnetic
+     tile, The Visual Computer 36 (1) (2020) 8596.   doi:10.1007/
+     s00371-018-1588-5.
+[13] Ç. F. Özgenel, Concrete crack images for classication, Mendeley Data,
+     V2 (2019). doi:10.17632/5y9wdsg2zt.2.
+[14] S. Rajaraman, S. K. Antani, M. Poostchi, K. Silamut, M. A. Hos-
+     sain, R. J. Maude, S. Jaeger, G. R. Thoma, Pre-trained convolu-
+     tional neural networks as feature extractors toward improved malaria
+     parasite detection in thin blood smear images, PeerJ 6 (2018) e4568.
+     doi:10.7717/peerj.4568.
+[15] G. Ajayi, Multi-class weather dataset for image classication, Mendeley
+     Data, V1 (2018). doi:10.17632/4drtyfjtfy.1.
+
+                                              6
+Table S6: Wall clock time on an Intel Xeon processor at 2.1 GHz with two cores. Reservoir:
+time per image measured on 2000 images, times the number of images of the dataset,
+including the training, validation and test splits. FPTM and RvFTM training: mean time
+per training epoch, measured over epochs 2 and 3 of a timing run in which the two models
+run back to back. LogRegR : one t on the seed 1 reservoir bits, from an earlier run on the
+same processor with its own validation selected regularization value. RvFTM inference:
+readout time per test image in the same timing run, batches of 64 images, two threads.
+Dataset           Reservoir (s)   FPTM epoch (s)   RvFTM epoch (s)   LogRegR t (s)   RvFTM inference (µs per image)
+Fashion-MNIST             37.1              10.2              11.6             81.6                              3.8
+PlantVillage              54.3              26.1              18.8            122.1                             21.8
+Fruits-360                90.4              75.4              69.0            259.6                            134.2
+Magnetic tile              1.3               1.5               1.1              0.4                             76.8
+Sign digits                2.1               2.9               2.3              0.8                             79.5
+Face mask                  4.1               0.6               0.4              0.3                              1.2
+Pavement types             5.0               3.1               2.2              5.6                             17.0
+Oxford-IIIT Pet            7.4              10.7               8.5              7.2                            124.6
+Animals (6)               15.3               5.4               4.2             17.6                              1.9
+CUB birds                  9.4              37.0              33.5             33.4                          2,037.1
+Carbon defects             1.5               1.0               0.8              0.8                              8.3
+Brain MRI                  7.0               1.7               0.9              3.1                              1.9
+Intel scenes              17.0               5.0               3.8             19.0                              3.0
+EuroSAT                   27.0               8.6               5.8             41.8                              3.3
+Malaria cells             27.6               5.7               4.2             13.0                              1.2
+Concrete crack            40.0               2.3               1.4             12.2                              1.0
+GTSRB                     39.2              23.1              16.3             78.0                             51.4
+Weather                    1.1               1.3               1.1              0.2                             26.8
+HAM10000                   5.0               2.0               1.4              7.1                             28.0
+FER-2013                  35.9              13.2              10.5             54.0                              2.2
+
+
+
+[16] A. Rodan, P. Ti¬o, Minimum complexity echo state network, IEEE
+     Transactions on Neural Networks 22 (1) (2011) 131144. doi:10.1109/
+     TNN.2010.2089641.
+
+
+
+
+                                                         7
+Table S7: Test accuracy (%) over three seeds, mean ± standard deviation. Each seed
+draws a new reservoir and repeats the training of every readout. For the FPTM, it also
+sets the sample order and the random feedback draws. Bold marks the best FPTM model.
+Dataset           FPTM         RvFTM        RvFTM-H       CoTMR        RidgeS      LogRegR
+Fashion-MNIST 89.43 ± 0.05 90.11 ± 0.18 90.77 ± 0.20 87.65 ± 0.27 88.04 ± 0.05 88.95 ± 0.40
+PlantVillage    77.20 ± 0.39 89.12 ± 0.02 90.47 ± 0.57 74.87 ± 0.28 76.26 ± 0.31 86.33 ± 0.38
+Fruits-360      91.20 ± 0.51 93.13 ± 0.42 93.65 ± 0.60 93.22 ± 0.49 91.86 ± 0.39 95.16 ± 0.18
+Magnetic tile   71.41 ± 0.78 96.13 ± 0.43 93.26 ± 0.99 93.63 ± 0.65 96.50 ± 0.57 94.76 ± 1.30
+Sign digits     82.15 ± 1.60 88.92 ± 0.62 90.14 ± 0.62 89.08 ± 0.28 90.95 ± 0.85 89.65 ± 0.14
+Face mask       93.40 ± 0.44 96.01 ± 0.49 95.68 ± 0.31 94.99 ± 0.21 93.36 ± 1.07 94.21 ± 0.37
+Pavement types 42.07 ± 1.12 54.93 ± 1.01 62.70 ± 0.17 52.67 ± 1.10 46.70 ± 1.82 53.33 ± 1.44
+Oxford-IIIT Pet 12.37 ± 0.84 12.77 ± 0.63 14.33 ± 0.33 11.83 ± 0.56 13.77 ± 1.26 15.19 ± 0.91
+Animals (6)     56.21 ± 0.85 62.19 ± 1.55 62.64 ± 1.04 54.78 ± 0.87 57.29 ± 0.67 57.80 ± 1.33
+CUB birds        3.21 ± 0.34 3.88 ± 0.26 3.83 ± 1.02 4.10 ± 0.29 6.30 ± 0.33 5.92 ± 0.59
+Carbon defects 57.22 ± 0.96 59.33 ± 0.67 63.56 ± 2.17 62.00 ± 2.89 52.44 ± 2.52 55.89 ± 1.64
+Brain MRI       90.59 ± 0.63 96.29 ± 0.04 95.70 ± 0.12 95.53 ± 0.12 92.75 ± 0.20 93.90 ± 0.20
+Intel scenes    62.29 ± 0.75 66.46 ± 0.60 67.83 ± 0.56 62.28 ± 2.32 63.17 ± 1.17 63.86 ± 0.59
+EuroSAT         51.59 ± 0.17 71.07 ± 0.58 74.88 ± 0.05 65.43 ± 0.34 60.11 ± 1.65 69.14 ± 0.37
+Malaria cells   75.56 ± 0.20 81.52 ± 0.38 81.53 ± 0.40 79.97 ± 0.92 82.17 ± 0.18 77.76 ± 0.24
+Concrete crack 96.60 ± 0.06 98.19 ± 0.02 98.57 ± 0.08 97.75 ± 0.20 97.36 ± 0.14 96.99 ± 0.24
+GTSRB           58.32 ± 0.16 83.56 ± 0.10 82.41 ± 0.55 78.51 ± 0.90 86.87 ± 0.74 82.72 ± 0.78
+Weather         85.42 ± 1.80 87.50 ± 1.18 88.10 ± 0.26 87.05 ± 0.45 85.42 ± 2.25 87.95 ± 0.45
+HAM10000        69.27 ± 0.82 72.07 ± 1.02 72.17 ± 0.56 70.70 ± 1.10 71.07 ± 0.17 72.27 ± 0.52
+FER-2013        40.40 ± 0.35 45.50 ± 0.80 45.77 ± 0.46 38.47 ± 0.45 45.50 ± 0.19 42.25 ± 1.21
+
+
+
+
+                                             8
+Table S8: Test accuracy (%) with seed 1 of the FPTM on pixel bits, the convolutional
+CoTM on pixel bits (Conv. CoTM), RvFTM and RvFTM-H. Bold marks the best model.
+        Dataset            FPTM      Conv. CoTM      RvFTM      RvFTM-H
+
+        Fashion-MNIST       89.48        87.38        90.11       91.00
+        PlantVillage        77.22        66.41        89.10       91.04
+        Fruits-360          91.43        93.05        93.38        92.98
+        Magnetic tile       72.29        70.79        95.88        93.63
+        Sign digits         80.69        87.78        88.26       90.22
+        Face mask           93.03        94.74        96.09        95.97
+        Pavement types      42.90        54.60        56.00       62.80
+        Oxford-IIIT Pet     11.44        13.34        13.07       14.49
+        Animals (6)         55.45        59.89        60.43       61.79
+        CUB birds            2.93         2.53         3.59        3.91
+        Carbon defects      58.33        71.67        58.67        65.67
+        Brain MRI           90.08        90.31        96.34        95.81
+        Intel scenes        61.57        67.33        66.00       67.43
+        EuroSAT             51.41        58.50        71.54       74.83
+        Malaria cells       75.49        91.31        81.62        81.97
+        Concrete crack      96.66        97.83        98.18       98.64
+        GTSRB               58.46        47.71        83.51        82.22
+        Weather             85.71        87.05        88.39        87.95
+        HAM10000            68.37        68.17        72.97        72.27
+        FER-2013            40.71        39.73        45.60        45.49
+
+        Mean                65.18        67.51        72.44        73.50
+
+
+
+
+                                         9
+

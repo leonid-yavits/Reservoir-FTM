@@ -1,0 +1,5 @@
+epoch,val_acc,test_acc,train_s,test_infer_s,literals
+1,0.73684,0.73549,8.070,0.005,5210
+2,0.74864,0.74927,4.170,0.008,4711
+3,0.76588,0.76724,4.183,0.005,4581
+#SUMMARY best_val=0.76588 epoch=3 test_at_best_val=0.76724 literals=4581 train_s_to_epoch=16.42 best_test_any_epoch=0.76724 d=4704

@@ -1,0 +1,4 @@
+tag,cfg,seed,epochs,wall_s,best_val,epoch,test_at_best_val,literals,train_s_to_epoch,best_test_any_epoch,d
+wos46985_raw_esn300,wos100,1,15,1614.2,0.75093,15,0.74141,4663402,1456.94,0.74141,10000
+wos46985_res_esn300,wos100,1,15,909.1,0.27089,15,0.27019,1039160,872.69,0.27019,2700
+wos46985_hyb_esn300,wos100,1,15,1560.9,0.72459,11,0.72172,4999159,1176.00,0.72502,12700

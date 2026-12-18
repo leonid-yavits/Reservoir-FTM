@@ -1,0 +1,1 @@
+{'tag': 'CV100_intel6_s1', 'model': 'conv_coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'patch': 10, 'seed': 1, 'epochs': 100, 'best_val': 0.70278, 'epoch': 73, 'test_at_best_val': 0.67333, 'test_macroF1': 0.67309, 'train_s_to_epoch': 12328.8, 'platform': 'CPU'}

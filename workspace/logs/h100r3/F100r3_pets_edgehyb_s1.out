@@ -1,0 +1,1 @@
+{'tag': 'F100r3_pets_edgehyb_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 224.2, 'best_val': '0.16751', 'epoch': '82', 'test_at_best_val': '0.12932', 'literals': '105385', 'train_s_to_epoch': '202.06', 'best_test_any_epoch': '0.13947', 'd': '10194'}

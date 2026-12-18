@@ -1,0 +1,1 @@
+{'tag': 'C100_pets_raw_s2', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 2, 'epochs': 100, 'best_val': 0.17428, 'epoch': 38, 'test_at_best_val': 0.12729, 'test_macroF1': 0.12121, 'train_s_to_epoch': 1609.0, 'literals': 43843, 'd': 6144, 'platform': 'CPU'}

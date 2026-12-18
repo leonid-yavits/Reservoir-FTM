@@ -1,0 +1,378 @@
+{"ds": "weather", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 1, "reservoir_s": 2.2759015560150146, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'E_weather_res', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 13.7, 'best_val': '0.87778', 'epoch': '12', 'test_at_best_val': '0.83929', 'literals': '14700', 'train_s_to_epoch': '9.55', 'best_test_any_epoch': '0.87054', 'd': '4704'}
+{'tag': 'E_weather_hyb', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 25.3, 'best_val': '0.85556', 'epoch': '14', 'test_at_best_val': '0.86607', 'literals': '16032', 'train_s_to_epoch': '20.44', 'best_test_any_epoch': '0.86607', 'd': '10848'}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:264: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 3.608401399901595e-08.
+  dual_coef = linalg.solve(K, y, assume_a="pos", overwrite_a=False)
+{'tag': 'E_weather', 'readout': 'ridge_states', 'param': 10, 'val_acc': 0.82222, 'test_acc': 0.83036, 'test_macroF1': 0.81665, 'fit_s': 0.0, 'd': 1568}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:266: UserWarning: Singular matrix in solving dual problem. Using least-squares solution instead.
+  warnings.warn(
+{'tag': 'E_weather', 'readout': 'ridge_bits', 'param': 0.1, 'val_acc': 0.85556, 'test_acc': 0.85714, 'test_macroF1': 0.84509, 'fit_s': 0.1, 'd': 4704}
+{'tag': 'E_weather', 'readout': 'logreg_bits', 'param': 1, 'val_acc': 0.88889, 'test_acc': 0.87946, 'test_macroF1': 0.86769, 'fit_s': 0.2, 'd': 4704}
+{'tag': 'ETV_weather', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.84444), 'epoch': 7, 'test_at_best_val': np.float64(0.76339), 'test_macroF1': 0.74341, 'train_s_to_epoch': 1.8, 'd': 4704, 'literals': 10986, 'K': 4}
+{'tag': 'ETC_weather', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.86667), 'epoch': 12, 'test_at_best_val': np.float64(0.83929), 'test_macroF1': 0.82039, 'train_s_to_epoch': 35.0, 'd': 4704, 'literals': 28766, 'K': 4}
+{"ds": "mtile", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 1, "reservoir_s": 2.0997273921966553, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'E_mtile_res', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 17.6, 'best_val': '0.86916', 'epoch': '13', 'test_at_best_val': '0.87640', 'literals': '197287', 'train_s_to_epoch': '13.34', 'best_test_any_epoch': '0.87640', 'd': '4704'}
+{'tag': 'E_mtile_hyb', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 34.7, 'best_val': '0.81308', 'epoch': '15', 'test_at_best_val': '0.78277', 'literals': '373153', 'train_s_to_epoch': '29.01', 'best_test_any_epoch': '0.78277', 'd': '10848'}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:264: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.3749093419335168e-08.
+  dual_coef = linalg.solve(K, y, assume_a="pos", overwrite_a=False)
+{'tag': 'E_mtile', 'readout': 'ridge_states', 'param': 1, 'val_acc': 0.95327, 'test_acc': 0.96629, 'test_macroF1': 0.92838, 'fit_s': 0.0, 'd': 1568}
+{'tag': 'E_mtile', 'readout': 'ridge_bits', 'param': 0.1, 'val_acc': 0.92523, 'test_acc': 0.97378, 'test_macroF1': 0.94787, 'fit_s': 0.1, 'd': 4704}
+{'tag': 'E_mtile', 'readout': 'logreg_bits', 'param': 1, 'val_acc': 0.91589, 'test_acc': 0.95131, 'test_macroF1': 0.91241, 'fit_s': 0.4, 'd': 4704}
+{'tag': 'ETV_mtile', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.69159), 'epoch': 3, 'test_at_best_val': np.float64(0.65918), 'test_macroF1': 0.27863, 'train_s_to_epoch': 1.0, 'd': 4704, 'literals': 13013, 'K': 6}
+{'tag': 'ETC_mtile', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.82243), 'epoch': 14, 'test_at_best_val': np.float64(0.80899), 'test_macroF1': 0.44616, 'train_s_to_epoch': 46.0, 'd': 4704, 'literals': 25982, 'K': 6}
+{"ds": "carbon", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 1, "reservoir_s": 2.093259811401367, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'E_carbon_res', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 15.2, 'best_val': '0.54167', 'epoch': '13', 'test_at_best_val': '0.53000', 'literals': '8499', 'train_s_to_epoch': '10.41', 'best_test_any_epoch': '0.58333', 'd': '4704'}
+{'tag': 'E_carbon_hyb', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 25.9, 'best_val': '0.60000', 'epoch': '15', 'test_at_best_val': '0.63333', 'literals': '8780', 'train_s_to_epoch': '20.31', 'best_test_any_epoch': '0.63333', 'd': '10848'}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:264: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 3.276351634440289e-08.
+  dual_coef = linalg.solve(K, y, assume_a="pos", overwrite_a=False)
+{'tag': 'E_carbon', 'readout': 'ridge_states', 'param': 1000, 'val_acc': 0.54167, 'test_acc': 0.50667, 'test_macroF1': 0.49518, 'fit_s': 0.0, 'd': 1568}
+{'tag': 'E_carbon', 'readout': 'ridge_bits', 'param': 1000, 'val_acc': 0.56667, 'test_acc': 0.54667, 'test_macroF1': 0.54312, 'fit_s': 0.1, 'd': 4704}
+{'tag': 'E_carbon', 'readout': 'logreg_bits', 'param': 0.01, 'val_acc': 0.54167, 'test_acc': 0.54, 'test_macroF1': 0.53779, 'fit_s': 0.7, 'd': 4704}
+{'tag': 'ETV_carbon', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.525), 'epoch': 4, 'test_at_best_val': np.float64(0.51), 'test_macroF1': 0.5144, 'train_s_to_epoch': 1.6, 'd': 4704, 'literals': 2027, 'K': 3}
+{'tag': 'ETC_carbon', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.55833), 'epoch': 15, 'test_at_best_val': np.float64(0.60333), 'test_macroF1': 0.60349, 'train_s_to_epoch': 80.5, 'd': 4704, 'literals': 15095, 'K': 3}
+{"ds": "signdigits", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 1, "reservoir_s": 2.837806463241577, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'E_signdigits_res', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 30.1, 'best_val': '0.87879', 'epoch': '12', 'test_at_best_val': '0.87531', 'literals': '35065', 'train_s_to_epoch': '24.44', 'best_test_any_epoch': '0.89242', 'd': '4704'}
+{'tag': 'E_signdigits_hyb', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 61.2, 'best_val': '0.82424', 'epoch': '9', 'test_at_best_val': '0.86308', 'literals': '149817', 'train_s_to_epoch': '49.84', 'best_test_any_epoch': '0.88264', 'd': '10848'}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:264: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.0814780182499817e-08.
+  dual_coef = linalg.solve(K, y, assume_a="pos", overwrite_a=False)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:264: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 9.693327029935972e-08.
+  dual_coef = linalg.solve(K, y, assume_a="pos", overwrite_a=False)
+{'tag': 'E_signdigits', 'readout': 'ridge_states', 'param': 10, 'val_acc': 0.91515, 'test_acc': 0.90465, 'test_macroF1': 0.90478, 'fit_s': 0.1, 'd': 1568}
+{'tag': 'E_signdigits', 'readout': 'ridge_bits', 'param': 1000, 'val_acc': 0.90909, 'test_acc': 0.89242, 'test_macroF1': 0.89226, 'fit_s': 0.2, 'd': 4704}
+{'tag': 'E_signdigits', 'readout': 'logreg_bits', 'param': 0.01, 'val_acc': 0.89697, 'test_acc': 0.88998, 'test_macroF1': 0.89073, 'fit_s': 0.8, 'd': 4704}
+{'tag': 'ETV_signdigits', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.67273), 'epoch': 10, 'test_at_best_val': np.float64(0.66259), 'test_macroF1': 0.66638, 'train_s_to_epoch': 5.1, 'd': 4704, 'literals': 17548, 'K': 10}
+{'tag': 'ETC_signdigits', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.83636), 'epoch': 15, 'test_at_best_val': np.float64(0.86553), 'test_macroF1': 0.86617, 'train_s_to_epoch': 84.9, 'd': 4704, 'literals': 24945, 'K': 10}
+{"ds": "facemask", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 1, "reservoir_s": 3.4181020259857178, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'E_facemask_res', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 13.3, 'best_val': '0.93272', 'epoch': '14', 'test_at_best_val': '0.95966', 'literals': '5949', 'train_s_to_epoch': '7.68', 'best_test_any_epoch': '0.95966', 'd': '4704'}
+{'tag': 'E_facemask_hyb', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 24.5, 'best_val': '0.92661', 'epoch': '11', 'test_at_best_val': '0.95599', 'literals': '5973', 'train_s_to_epoch': '14.60', 'best_test_any_epoch': '0.95599', 'd': '10848'}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 3.985188712363197e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'E_facemask', 'readout': 'ridge_states', 'param': 10, 'val_acc': 0.91743, 'test_acc': 0.93643, 'test_macroF1': 0.93638, 'fit_s': 0.1, 'd': 1568}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:266: UserWarning: Singular matrix in solving dual problem. Using least-squares solution instead.
+  warnings.warn(
+{'tag': 'E_facemask', 'readout': 'ridge_bits', 'param': 1000, 'val_acc': 0.89908, 'test_acc': 0.93154, 'test_macroF1': 0.93132, 'fit_s': 0.6, 'd': 4704}
+{'tag': 'E_facemask', 'readout': 'logreg_bits', 'param': 1, 'val_acc': 0.90826, 'test_acc': 0.94499, 'test_macroF1': 0.94482, 'fit_s': 0.3, 'd': 4704}
+{'tag': 'ETV_facemask', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.87156), 'epoch': 10, 'test_at_best_val': np.float64(0.89487), 'test_macroF1': 0.89426, 'train_s_to_epoch': 7.0, 'd': 4704, 'literals': 7272, 'K': 2}
+{'tag': 'ETC_facemask', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.93578), 'epoch': 8, 'test_at_best_val': np.float64(0.94743), 'test_macroF1': 0.94727, 'train_s_to_epoch': 47.6, 'd': 4704, 'literals': 21245, 'K': 2}
+{"ds": "ham10000", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 1, "reservoir_s": 3.700824499130249, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'E_ham10000_res', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 34.1, 'best_val': '0.75500', 'epoch': '15', 'test_at_best_val': '0.73273', 'literals': '55886', 'train_s_to_epoch': '27.29', 'best_test_any_epoch': '0.73273', 'd': '4704'}
+{'tag': 'E_ham10000_hyb', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 67.8, 'best_val': '0.77750', 'epoch': '15', 'test_at_best_val': '0.72372', 'literals': '112224', 'train_s_to_epoch': '56.33', 'best_test_any_epoch': '0.73974', 'd': '10848'}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 8.193615563811818e-09.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 4.253586283198274e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'E_ham10000', 'readout': 'ridge_states', 'param': 100, 'val_acc': 0.7325, 'test_acc': 0.71171, 'test_macroF1': 0.25969, 'fit_s': 0.2, 'd': 1568}
+{'tag': 'E_ham10000', 'readout': 'ridge_bits', 'param': 1000, 'val_acc': 0.735, 'test_acc': 0.71171, 'test_macroF1': 0.25222, 'fit_s': 1.1, 'd': 4704}
+{'tag': 'E_ham10000', 'readout': 'logreg_bits', 'param': 0.01, 'val_acc': 0.7425, 'test_acc': 0.71972, 'test_macroF1': 0.35501, 'fit_s': 7.1, 'd': 4704}
+{'tag': 'ETV_ham10000', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.605), 'epoch': 15, 'test_at_best_val': np.float64(0.59059), 'test_macroF1': 0.23261, 'train_s_to_epoch': 14.9, 'd': 4704, 'literals': 18917, 'K': 7}
+{'tag': 'ETC_ham10000', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.735), 'epoch': 11, 'test_at_best_val': np.float64(0.71171), 'test_macroF1': 0.24182, 'train_s_to_epoch': 140.7, 'd': 4704, 'literals': 30922, 'K': 7}
+{"ds": "brainmri", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 1, "reservoir_s": 4.923874139785767, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'E_brainmri_res', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 26.1, 'best_val': '0.94396', 'epoch': '15', 'test_at_best_val': '0.94813', 'literals': '11452', 'train_s_to_epoch': '18.68', 'best_test_any_epoch': '0.94813', 'd': '4704'}
+{'tag': 'E_brainmri_hyb', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 51.2, 'best_val': '0.94571', 'epoch': '14', 'test_at_best_val': '0.93898', 'literals': '11818', 'train_s_to_epoch': '37.46', 'best_test_any_epoch': '0.94889', 'd': '10848'}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.1470628002996364e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 5.415860115931537e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'E_brainmri', 'readout': 'ridge_states', 'param': 0.1, 'val_acc': 0.89142, 'test_acc': 0.92525, 'test_macroF1': 0.91998, 'fit_s': 0.2, 'd': 1568}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.4411278392856275e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 5.4600189258735554e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'E_brainmri', 'readout': 'ridge_bits', 'param': 100, 'val_acc': 0.92469, 'test_acc': 0.92601, 'test_macroF1': 0.9206, 'fit_s': 1.7, 'd': 4704}
+{'tag': 'E_brainmri', 'readout': 'logreg_bits', 'param': 1, 'val_acc': 0.94571, 'test_acc': 0.94432, 'test_macroF1': 0.94026, 'fit_s': 3.1, 'd': 4704}
+{'tag': 'ETV_brainmri', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.79685), 'epoch': 8, 'test_at_best_val': np.float64(0.71854), 'test_macroF1': 0.70469, 'train_s_to_epoch': 12.3, 'd': 4704, 'literals': 12091, 'K': 4}
+{'tag': 'ETC_brainmri', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.9387), 'epoch': 14, 'test_at_best_val': np.float64(0.91838), 'test_macroF1': 0.91392, 'train_s_to_epoch': 161.4, 'd': 4704, 'literals': 19441, 'K': 4}
+{"ds": "pavements", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 1, "reservoir_s": 4.2431817054748535, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'E_pavements_res', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 42.3, 'best_val': '0.58500', 'epoch': '14', 'test_at_best_val': '0.54500', 'literals': '26105', 'train_s_to_epoch': '35.32', 'best_test_any_epoch': '0.54500', 'd': '4704'}
+{'tag': 'E_pavements_hyb', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 85.6, 'best_val': '0.64250', 'epoch': '14', 'test_at_best_val': '0.61800', 'literals': '27967', 'train_s_to_epoch': '72.36', 'best_test_any_epoch': '0.61800', 'd': '10848'}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 3.5145850674211943e-09.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 2.695419887288608e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'E_pavements', 'readout': 'ridge_states', 'param': 10, 'val_acc': 0.495, 'test_acc': 0.477, 'test_macroF1': 0.45471, 'fit_s': 0.1, 'd': 1568}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:264: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.1539951216832378e-08.
+  dual_coef = linalg.solve(K, y, assume_a="pos", overwrite_a=False)
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:264: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 5.7778020590149026e-08.
+  dual_coef = linalg.solve(K, y, assume_a="pos", overwrite_a=False)
+{'tag': 'E_pavements', 'readout': 'ridge_bits', 'param': 1000, 'val_acc': 0.57, 'test_acc': 0.515, 'test_macroF1': 0.50133, 'fit_s': 1.0, 'd': 4704}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+{'tag': 'E_pavements', 'readout': 'logreg_bits', 'param': 0.01, 'val_acc': 0.5975, 'test_acc': 0.539, 'test_macroF1': 0.53424, 'fit_s': 5.6, 'd': 4704}
+{'tag': 'ETV_pavements', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.515), 'epoch': 14, 'test_at_best_val': np.float64(0.457), 'test_macroF1': 0.4537, 'train_s_to_epoch': 16.1, 'd': 4704, 'literals': 69536, 'K': 10}
+{'tag': 'ETC_pavements', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.565), 'epoch': 12, 'test_at_best_val': np.float64(0.513), 'test_macroF1': 0.49875, 'train_s_to_epoch': 197.1, 'd': 4704, 'literals': 53301, 'K': 10}
+{"ds": "pets", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 1, "reservoir_s": 4.344446420669556, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'E_pets_res', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 154.3, 'best_val': '0.14213', 'epoch': '14', 'test_at_best_val': '0.11984', 'literals': '109444', 'train_s_to_epoch': '140.26', 'best_test_any_epoch': '0.12187', 'd': '4704'}
+{'tag': 'E_pets_hyb', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 330.6, 'best_val': '0.16074', 'epoch': '13', 'test_at_best_val': '0.12458', 'literals': '122101', 'train_s_to_epoch': '295.10', 'best_test_any_epoch': '0.13541', 'd': '10848'}
+{'tag': 'E_pets', 'readout': 'ridge_states', 'param': 1000, 'val_acc': 0.1709, 'test_acc': 0.15166, 'test_macroF1': 0.14266, 'fit_s': 0.2, 'd': 1568}
+{'tag': 'E_pets', 'readout': 'ridge_bits', 'param': 1000, 'val_acc': 0.13536, 'test_acc': 0.1415, 'test_macroF1': 0.13439, 'fit_s': 1.8, 'd': 4704}
+{'tag': 'E_pets', 'readout': 'logreg_bits', 'param': 0.01, 'val_acc': 0.13875, 'test_acc': 0.16249, 'test_macroF1': 0.15811, 'fit_s': 9.2, 'd': 4704}
+{'tag': 'ETV_pets', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.10829), 'epoch': 11, 'test_at_best_val': np.float64(0.08599), 'test_macroF1': 0.08118, 'train_s_to_epoch': 27.4, 'd': 4704, 'literals': 29831, 'K': 37}
+{'tag': 'ETC_pets', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.14044), 'epoch': 14, 'test_at_best_val': np.float64(0.11104), 'test_macroF1': 0.09861, 'train_s_to_epoch': 490.2, 'd': 4704, 'literals': 24693, 'K': 37}
+{"ds": "crack", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 1, "reservoir_s": 19.62848687171936, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'E_crack_res', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 50.9, 'best_val': '0.98094', 'epoch': '15', 'test_at_best_val': '0.97862', 'literals': '5561', 'train_s_to_epoch': '22.89', 'best_test_any_epoch': '0.97862', 'd': '4704'}
+{'tag': 'E_crack_hyb', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 105.4, 'best_val': '0.98625', 'epoch': '15', 'test_at_best_val': '0.98325', 'literals': '7307', 'train_s_to_epoch': '41.69', 'best_test_any_epoch': '0.98462', 'd': '10848'}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.1236870989250747e-07.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'E_crack', 'readout': 'ridge_states', 'param': 0.1, 'val_acc': 0.97031, 'test_acc': 0.97525, 'test_macroF1': 0.97524, 'fit_s': 1.1, 'd': 1568}
+{'tag': 'E_crack', 'readout': 'ridge_bits', 'param': 100, 'val_acc': 0.97437, 'test_acc': 0.96888, 'test_macroF1': 0.96887, 'fit_s': 8.4, 'd': 4704}
+{'tag': 'E_crack', 'readout': 'logreg_bits', 'param': 1, 'val_acc': 0.97562, 'test_acc': 0.97275, 'test_macroF1': 0.97275, 'fit_s': 12.2, 'd': 4704}
+{'tag': 'ETV_crack', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.90156), 'epoch': 1, 'test_at_best_val': np.float64(0.8975), 'test_macroF1': 0.89746, 'train_s_to_epoch': 9.6, 'd': 4704, 'literals': 10784, 'K': 2}
+{'tag': 'ETC_crack', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.97938), 'epoch': 13, 'test_at_best_val': np.float64(0.97675), 'test_macroF1': 0.97675, 'train_s_to_epoch': 408.1, 'd': 4704, 'literals': 18863, 'K': 2}
+{"ds": "cub200", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 1, "reservoir_s": 6.399500846862793, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'E_cub200_res', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 825.2, 'best_val': '0.04029', 'epoch': '12', 'test_at_best_val': '0.03749', 'literals': '7558932', 'train_s_to_epoch': '702.62', 'best_test_any_epoch': '0.04401', 'd': '4704'}
+{'tag': 'E_cub200_hyb', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 1420.1, 'best_val': '0.03663', 'epoch': '8', 'test_at_best_val': '0.03504', 'literals': '31199215', 'train_s_to_epoch': '1007.76', 'best_test_any_epoch': '0.04238', 'd': '10848'}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 9.639857978527289e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'E_cub200', 'readout': 'ridge_states', 'param': 10, 'val_acc': 0.07082, 'test_acc': 0.05949, 'test_macroF1': 0.05576, 'fit_s': 0.3, 'd': 1568}
+{'tag': 'E_cub200', 'readout': 'ridge_bits', 'param': 1000, 'val_acc': 0.05617, 'test_acc': 0.04564, 'test_macroF1': 0.03944, 'fit_s': 2.4, 'd': 4704}
+{'tag': 'E_cub200', 'readout': 'logreg_bits', 'param': 1, 'val_acc': 0.07814, 'test_acc': 0.05379, 'test_macroF1': 0.05052, 'fit_s': 33.4, 'd': 4704}
+{'tag': 'ETV_cub200', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.02076), 'epoch': 9, 'test_at_best_val': np.float64(0.00978), 'test_macroF1': 0.00685, 'train_s_to_epoch': 31.6, 'd': 4704, 'literals': 214836, 'K': 199}
+{'tag': 'ETC_cub200', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.03419), 'epoch': 14, 'test_at_best_val': np.float64(0.03504), 'test_macroF1': 0.02168, 'train_s_to_epoch': 828.2, 'd': 4704, 'literals': 53903, 'K': 199}
+{"ds": "animals6", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 1, "reservoir_s": 9.180381298065186, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'E_animals6_res', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 100.6, 'best_val': '0.60701', 'epoch': '15', 'test_at_best_val': '0.58970', 'literals': '13871', 'train_s_to_epoch': '85.71', 'best_test_any_epoch': '0.58970', 'd': '4704'}
+{'tag': 'E_animals6_hyb', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 213.1, 'best_val': '0.61372', 'epoch': '15', 'test_at_best_val': '0.59458', 'literals': '14712', 'train_s_to_epoch': '188.23', 'best_test_any_epoch': '0.61247', 'd': '10848'}
+{'tag': 'E_animals6', 'readout': 'ridge_states', 'param': 100, 'val_acc': 0.5921, 'test_acc': 0.57778, 'test_macroF1': 0.51396, 'fit_s': 0.6, 'd': 1568}
+{'tag': 'E_animals6', 'readout': 'ridge_bits', 'param': 1000, 'val_acc': 0.58166, 'test_acc': 0.57995, 'test_macroF1': 0.52782, 'fit_s': 3.7, 'd': 4704}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+{'tag': 'E_animals6', 'readout': 'logreg_bits', 'param': 0.01, 'val_acc': 0.5742, 'test_acc': 0.58482, 'test_macroF1': 0.54425, 'fit_s': 28.5, 'd': 4704}
+{'tag': 'ETV_animals6', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.47576), 'epoch': 15, 'test_at_best_val': np.float64(0.48347), 'test_macroF1': 0.42861, 'train_s_to_epoch': 60.0, 'd': 4704, 'literals': 10433, 'K': 6}
+{'tag': 'ETC_animals6', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.57122), 'epoch': 14, 'test_at_best_val': np.float64(0.54743), 'test_macroF1': 0.47727, 'train_s_to_epoch': 796.1, 'd': 4704, 'literals': 21986, 'K': 6}
+{"ds": "intel6", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 1, "reservoir_s": 8.110822200775146, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'E_intel6_res', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 92.6, 'best_val': '0.66500', 'epoch': '15', 'test_at_best_val': '0.66100', 'literals': '14435', 'train_s_to_epoch': '78.95', 'best_test_any_epoch': '0.66100', 'd': '4704'}
+{'tag': 'E_intel6_hyb', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 188.3, 'best_val': '0.68354', 'epoch': '14', 'test_at_best_val': '0.66533', 'literals': '15058', 'train_s_to_epoch': '146.50', 'best_test_any_epoch': '0.66700', 'd': '10848'}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.0664987826203287e-07.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'E_intel6', 'readout': 'ridge_states', 'param': 100, 'val_acc': 0.64362, 'test_acc': 0.62333, 'test_macroF1': 0.61645, 'fit_s': 0.6, 'd': 1568}
+{'tag': 'E_intel6', 'readout': 'ridge_bits', 'param': 1000, 'val_acc': 0.62224, 'test_acc': 0.633, 'test_macroF1': 0.62849, 'fit_s': 3.7, 'd': 4704}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+{'tag': 'E_intel6', 'readout': 'logreg_bits', 'param': 0.01, 'val_acc': 0.61867, 'test_acc': 0.64133, 'test_macroF1': 0.64031, 'fit_s': 26.9, 'd': 4704}
+{'tag': 'ETV_intel6', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.56237), 'epoch': 7, 'test_at_best_val': np.float64(0.52967), 'test_macroF1': 0.52299, 'train_s_to_epoch': 28.1, 'd': 4704, 'literals': 11901, 'K': 6}
+{'tag': 'ETC_intel6', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.63435), 'epoch': 15, 'test_at_best_val': np.float64(0.636), 'test_macroF1': 0.6297, 'train_s_to_epoch': 762.1, 'd': 4704, 'literals': 25649, 'K': 6}
+{"ds": "eurosat", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 1, "reservoir_s": 11.994688034057617, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'E_eurosat_res', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 139.4, 'best_val': '0.70602', 'epoch': '13', 'test_at_best_val': '0.70148', 'literals': '24123', 'train_s_to_epoch': '106.43', 'best_test_any_epoch': '0.70444', 'd': '4704'}
+{'tag': 'E_eurosat_hyb', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 265.6, 'best_val': '0.74074', 'epoch': '15', 'test_at_best_val': '0.74130', 'literals': '25401', 'train_s_to_epoch': '219.94', 'best_test_any_epoch': '0.74130', 'd': '10848'}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 2.13316422303933e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 2.514203600867404e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'E_eurosat', 'readout': 'ridge_states', 'param': 1, 'val_acc': 0.58843, 'test_acc': 0.5837, 'test_macroF1': 0.57291, 'fit_s': 0.6, 'd': 1568}
+{'tag': 'E_eurosat', 'readout': 'ridge_bits', 'param': 1000, 'val_acc': 0.67454, 'test_acc': 0.67889, 'test_macroF1': 0.66894, 'fit_s': 5.2, 'd': 4704}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+{'tag': 'E_eurosat', 'readout': 'logreg_bits', 'param': 0.01, 'val_acc': 0.69954, 'test_acc': 0.69704, 'test_macroF1': 0.68995, 'fit_s': 41.8, 'd': 4704}
+{'tag': 'ETV_eurosat', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.53981), 'epoch': 14, 'test_at_best_val': np.float64(0.54315), 'test_macroF1': 0.54391, 'train_s_to_epoch': 79.6, 'd': 4704, 'literals': 69663, 'K': 10}
+{'tag': 'ETC_eurosat', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.66944), 'epoch': 11, 'test_at_best_val': np.float64(0.65926), 'test_macroF1': 0.65064, 'train_s_to_epoch': 821.0, 'd': 4704, 'literals': 52654, 'K': 10}
+{"ds": "malaria", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 1, "reservoir_s": 17.374934673309326, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'E_malaria_res', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 94.5, 'best_val': '0.80762', 'epoch': '14', 'test_at_best_val': '0.80388', 'literals': '4453', 'train_s_to_epoch': '68.67', 'best_test_any_epoch': '0.80570', 'd': '4704'}
+{'tag': 'E_malaria_hyb', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 207.1, 'best_val': '0.80626', 'epoch': '15', 'test_at_best_val': '0.80570', 'literals': '4711', 'train_s_to_epoch': '161.82', 'best_test_any_epoch': '0.80570', 'd': '10848'}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 7.046169425706239e-09.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.4050621111039163e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 9.438245029969039e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'E_malaria', 'readout': 'ridge_states', 'param': 10, 'val_acc': 0.82078, 'test_acc': 0.81985, 'test_macroF1': 0.81937, 'fit_s': 0.7, 'd': 1568}
+{'tag': 'E_malaria', 'readout': 'ridge_bits', 'param': 1000, 'val_acc': 0.77995, 'test_acc': 0.78592, 'test_macroF1': 0.78591, 'fit_s': 5.2, 'd': 4704}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+{'tag': 'E_malaria', 'readout': 'logreg_bits', 'param': 0.01, 'val_acc': 0.77677, 'test_acc': 0.77939, 'test_macroF1': 0.77938, 'fit_s': 13.0, 'd': 4704}
+{'tag': 'ETV_malaria', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.74909), 'epoch': 13, 'test_at_best_val': np.float64(0.74111), 'test_macroF1': 0.73855, 'train_s_to_epoch': 78.7, 'd': 4704, 'literals': 18104, 'K': 2}
+{'tag': 'ETC_malaria', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.81125), 'epoch': 12, 'test_at_best_val': np.float64(0.80806), 'test_macroF1': 0.80804, 'train_s_to_epoch': 904.1, 'd': 4704, 'literals': 23433, 'K': 2}
+{"ds": "gtsrb", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 1, "reservoir_s": 17.58312964439392, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'E_gtsrb_res', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 326.5, 'best_val': '0.98935', 'epoch': '15', 'test_at_best_val': '0.81015', 'literals': '120165', 'train_s_to_epoch': '293.16', 'best_test_any_epoch': '0.81660', 'd': '4704'}
+{'tag': 'E_gtsrb_hyb', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 522.6, 'best_val': '0.98872', 'epoch': '12', 'test_at_best_val': '0.80288', 'literals': '130348', 'train_s_to_epoch': '414.34', 'best_test_any_epoch': '0.80508', 'd': '10848'}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 8.319285171864976e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 9.052160976352752e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'E_gtsrb', 'readout': 'ridge_states', 'param': 0.1, 'val_acc': 0.94422, 'test_acc': 0.86036, 'test_macroF1': 0.77554, 'fit_s': 1.1, 'd': 1568}
+{'tag': 'E_gtsrb', 'readout': 'ridge_bits', 'param': 100, 'val_acc': 0.9718, 'test_acc': 0.79753, 'test_macroF1': 0.69816, 'fit_s': 7.3, 'd': 4704}
+{'tag': 'E_gtsrb', 'readout': 'logreg_bits', 'param': 0.1, 'val_acc': 0.98746, 'test_acc': 0.82524, 'test_macroF1': 0.7027, 'fit_s': 78.0, 'd': 4704}
+{'tag': 'ETV_gtsrb', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.65277), 'epoch': 13, 'test_at_best_val': np.float64(0.43484), 'test_macroF1': 0.35904, 'train_s_to_epoch': 131.8, 'd': 4704, 'literals': 206767, 'K': 43}
+{'tag': 'ETC_gtsrb', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.89752), 'epoch': 14, 'test_at_best_val': np.float64(0.70412), 'test_macroF1': 0.58304, 'train_s_to_epoch': 982.7, 'd': 4704, 'literals': 40272, 'K': 43}
+{"ds": "fmnist", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 1, "reservoir_s": 16.904542446136475, "W_in": 800, "W_nnz": 3072, "b": 32, "states": 1152, "bits_res": 3456}
+{'tag': 'E_fmnist_res', 'cfg': 'c200', 'seed': 1, 'epochs': 15, 'wall_s': 253.1, 'best_val': '0.90600', 'epoch': '14', 'test_at_best_val': '0.89800', 'literals': '48563', 'train_s_to_epoch': '206.37', 'best_test_any_epoch': '0.89900', 'd': '3456'}
+{'tag': 'E_fmnist_hyb', 'cfg': 'c200', 'seed': 1, 'epochs': 15, 'wall_s': 402.5, 'best_val': '0.91383', 'epoch': '15', 'test_at_best_val': '0.90360', 'literals': '49868', 'train_s_to_epoch': '325.35', 'best_test_any_epoch': '0.90360', 'd': '6592'}
+{'tag': 'E_fmnist', 'readout': 'ridge_states', 'param': 0.1, 'val_acc': 0.88933, 'test_acc': 0.8808, 'test_macroF1': 0.87962, 'fit_s': 1.2, 'd': 1152}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 8.961449360356255e-09.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'E_fmnist', 'readout': 'ridge_bits', 'param': 100, 'val_acc': 0.8805, 'test_acc': 0.8796, 'test_macroF1': 0.87848, 'fit_s': 7.3, 'd': 3456}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+{'tag': 'E_fmnist', 'readout': 'logreg_bits', 'param': 0.01, 'val_acc': 0.89367, 'test_acc': 0.8901, 'test_macroF1': 0.88984, 'fit_s': 81.6, 'd': 3456}
+{'tag': 'ETV_fmnist', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.734), 'epoch': 4, 'test_at_best_val': np.float64(0.7349), 'test_macroF1': 0.73827, 'train_s_to_epoch': 42.1, 'd': 3456, 'literals': 75052, 'K': 10}
+{'tag': 'ETC_fmnist', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.885), 'epoch': 12, 'test_at_best_val': np.float64(0.8733), 'test_macroF1': 0.87267, 'train_s_to_epoch': 759.6, 'd': 3456, 'literals': 31051, 'K': 10}
+{"ds": "fer2013", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 1, "reservoir_s": 16.078382968902588, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'E_fer2013_res', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 249.9, 'best_val': '0.40836', 'epoch': '14', 'test_at_best_val': '0.43424', 'literals': '15177', 'train_s_to_epoch': '196.46', 'best_test_any_epoch': '0.43424', 'd': '4704'}
+{'tag': 'E_fer2013_hyb', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 464.3, 'best_val': '0.42892', 'epoch': '15', 'test_at_best_val': '0.44218', 'literals': '15326', 'train_s_to_epoch': '409.56', 'best_test_any_epoch': '0.44302', 'd': '10848'}
+{'tag': 'E_fer2013', 'readout': 'ridge_states', 'param': 10, 'val_acc': 0.43345, 'test_acc': 0.45681, 'test_macroF1': 0.36565, 'fit_s': 0.9, 'd': 1568}
+{'tag': 'E_fer2013', 'readout': 'ridge_bits', 'param': 1000, 'val_acc': 0.3993, 'test_acc': 0.42157, 'test_macroF1': 0.35701, 'fit_s': 6.4, 'd': 4704}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+{'tag': 'E_fer2013', 'readout': 'logreg_bits', 'param': 0.01, 'val_acc': 0.40279, 'test_acc': 0.40791, 'test_macroF1': 0.38367, 'fit_s': 57.6, 'd': 4704}
+{'tag': 'ETV_fer2013', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.37143), 'epoch': 14, 'test_at_best_val': np.float64(0.36695), 'test_macroF1': 0.30598, 'train_s_to_epoch': 121.4, 'd': 4704, 'literals': 10046, 'K': 7}
+{'tag': 'ETC_fer2013', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.38502), 'epoch': 5, 'test_at_best_val': np.float64(0.39691), 'test_macroF1': 0.31115, 'train_s_to_epoch': 760.0, 'd': 4704, 'literals': 19076, 'K': 7}
+{"ds": "plantvillage", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 1, "reservoir_s": 24.901599645614624, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'E_plantvillage_res', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 210.7, 'best_val': '0.88354', 'epoch': '15', 'test_at_best_val': '0.87391', 'literals': '106524', 'train_s_to_epoch': '187.81', 'best_test_any_epoch': '0.87391', 'd': '4704'}
+{'tag': 'E_plantvillage_hyb', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 345.5, 'best_val': '0.89022', 'epoch': '15', 'test_at_best_val': '0.88460', 'literals': '110403', 'train_s_to_epoch': '299.72', 'best_test_any_epoch': '0.88460', 'd': '10848'}
+{'tag': 'E_plantvillage', 'readout': 'ridge_states', 'param': 1, 'val_acc': 0.76571, 'test_acc': 0.76035, 'test_macroF1': 0.64123, 'fit_s': 1.5, 'd': 1568}
+{'tag': 'E_plantvillage', 'readout': 'ridge_bits', 'param': 100, 'val_acc': 0.79425, 'test_acc': 0.7904, 'test_macroF1': 0.69657, 'fit_s': 9.6, 'd': 4704}
+{'tag': 'E_plantvillage', 'readout': 'logreg_bits', 'param': 0.1, 'val_acc': 0.86974, 'test_acc': 0.8681, 'test_macroF1': 0.8295, 'fit_s': 122.1, 'd': 4704}
+{'tag': 'ETV_plantvillage', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.55903), 'epoch': 15, 'test_at_best_val': np.float64(0.54328), 'test_macroF1': 0.48875, 'train_s_to_epoch': 196.3, 'd': 4704, 'literals': 144438, 'K': 38}
+{'tag': 'ETC_plantvillage', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 15, 'best_val': np.float64(0.74361), 'epoch': 15, 'test_at_best_val': np.float64(0.74154), 'test_macroF1': 0.65228, 'train_s_to_epoch': 1418.4, 'd': 4704, 'literals': 33394, 'K': 38}
+{"ds": "fruits360", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 1, "reservoir_s": 39.336505651474, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'E_fruits360_res', 'cfg': 'c100', 'seed': 1, 'epochs': 8, 'wall_s': 548.6, 'best_val': '1.00000', 'epoch': '5', 'test_at_best_val': '0.93657', 'literals': '466088', 'train_s_to_epoch': '380.24', 'best_test_any_epoch': '0.94627', 'd': '4704'}
+{'tag': 'E_fruits360_hyb', 'cfg': 'c100', 'seed': 1, 'epochs': 8, 'wall_s': 1145.4, 'best_val': '1.00000', 'epoch': '7', 'test_at_best_val': '0.94733', 'literals': '463532', 'train_s_to_epoch': '911.72', 'best_test_any_epoch': '0.95143', 'd': '10848'}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.9403582740551428e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 2.1945192330008467e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 4.6583661372778806e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'E_fruits360', 'readout': 'ridge_states', 'param': 0.1, 'val_acc': 0.99867, 'test_acc': 0.91789, 'test_macroF1': 0.91308, 'fit_s': 3.1, 'd': 1568}
+{'tag': 'E_fruits360', 'readout': 'ridge_bits', 'param': 0.1, 'val_acc': 1.0, 'test_acc': 0.94609, 'test_macroF1': 0.9432, 'fit_s': 18.5, 'd': 4704}
+{'tag': 'E_fruits360', 'readout': 'logreg_bits', 'param': 0.1, 'val_acc': 1.0, 'test_acc': 0.95385, 'test_macroF1': 0.95202, 'fit_s': 259.6, 'd': 4704}
+{'tag': 'ETV_fruits360', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 1, 'epochs': 8, 'best_val': np.float64(0.84813), 'epoch': 7, 'test_at_best_val': np.float64(0.40806), 'test_macroF1': 0.45581, 'train_s_to_epoch': 195.3, 'd': 4704, 'literals': 2290630, 'K': 131}
+{'tag': 'ETC_fruits360', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 8, 'best_val': np.float64(0.96248), 'epoch': 8, 'test_at_best_val': np.float64(0.83251), 'test_macroF1': 0.82383, 'train_s_to_epoch': 1955.4, 'd': 4704, 'literals': 82121, 'K': 131}
+ESNMAINDONE

@@ -1,0 +1,30 @@
+\documentclass[11pt]{letter}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\signature{Prof. Leonid Yavits\\Faculty of Engineering\\EnICS Labs, Bar-Ilan University\\Ramat Gan, Israel\\leonid.yavits@biu.ac.il}
+\address{}
+\date{December 18, 2026}
+\begin{document}
+\begin{letter}{Editor in Chief\\Knowledge-Based Systems}
+\opening{Dear Editor,}
+
+We submit the manuscript ``Reservoir Fuzzy-Pattern Tsetlin Machine for Memory Efficient Image Classification'' for consideration as a full length research article in Knowledge-Based Systems. The manuscript reaches the journal through the Elsevier transfer service.
+
+Tsetlin machines learn classification rules in propositional logic. Their inference consists of logic operations and counting, and their models are sparse. The manuscript presents the Reservoir Fuzzy-Pattern Tsetlin Machine (RvFTM) for image classification. A fixed, untrained echo state reservoir reads each image column by column and maps it to a feature vector. A thermometer code converts the features to bits, and a Fuzzy-Pattern Tsetlin Machine learns logic rules over them. One reservoir configuration serves all tasks, and only the logic readout is trained.
+
+The main results on 20 public image datasets, from crop disease to remote sensing, medical imaging, industrial inspection and traffic signs, are as follows.
+\begin{itemize}
+\item Against five baseline Tsetlin machines (TMs) on the same pixel and reservoir encodings and with the same epochs, RvFTM alone is the most accurate on 16 of the 20 datasets.
+\item The reservoir raises the accuracy of the Fuzzy-Pattern Tsetlin Machine on thermometer coded pixels by 7.1\% on average.
+\item With seed 1, RvFTM exceeds a convolutional coalesced TM on pixel bits on 16 of the 20 datasets, by 4.9\% on average, and the FPTM on fixed edge filtered pixels on 17 datasets, by 5.3\%.
+\item RvFTM fits within 128~KB, including the reservoir, on 14 of the 20 datasets, and its readout stores literal indices and no real valued weights.
+\end{itemize}
+
+The work fits the scope of the journal in machine learning methods and logic based, knowledge oriented classifiers. The training and evaluation code is publicly available at \url{https://github.com/leonid-yavits/Reservoir-FTM}.
+
+The manuscript is original. It has not been published and is not under consideration for publication elsewhere. The authors have no competing interests to declare. This research did not receive any specific grant from funding agencies. A supplementary material file and highlights accompany the manuscript.
+
+\closing{Sincerely,}
+\end{letter}
+\end{document}

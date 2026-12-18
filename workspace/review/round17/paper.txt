@@ -1,0 +1,2210 @@
+ Reservoir Fuzzy-Pattern Tsetlin Machine for Memory
+             Ecient Image Classication
+                                                        ∗
+                              Harel Shrot, Leonid Yavits
+
+      Faculty of Engineering and EnICS Labs, Bar-Ilan University, Ramat Gan, Israel
+
+
+
+
+Abstract
+
+Edge platforms with xed front ends and small digital memories need clas-
+siers whose trained part is compact and simple. Tsetlin machines classify
+data with propositional logic.        Their inference consists of logic operations
+and counting, and their models are sparse. This paper presents the Reser-
+voir Fuzzy-Pattern Tsetlin Machine (RvFTM) for image classication.                   A
+xed, untrained echo state reservoir reads each image column by column and
+maps it to a feature vector.        A thermometer code converts the features to
+bits. A Fuzzy-Pattern Tsetlin Machine learns the class rules from these bits.
+One xed reservoir conguration serves all 20 datasets. Each task sets the
+code thresholds from its training data and trains only the logic readout. We
+evaluate RvFTM on 20 public image classication datasets from domains
+such as crop disease, remote sensing, medical imaging, industrial inspection
+and trac signs. Compared with ve baseline Tsetlin machines on the same
+pixel and reservoir encodings, RvFTM is the most accurate on 16 datasets.
+It raises the accuracy of the Fuzzy-Pattern Tsetlin Machine on thermometer
+coded pixels by 7.1% on average. It also reaches a higher mean accuracy than
+a logistic regression readout of the same reservoir bits. Its model memory,
+including the reservoir, ts within 128 KB on 14 of the 20 datasets.
+
+Keywords:       Tsetlin machine, reservoir computing, image classication, logic
+based machine learning, model memory, edge computing
+
+
+
+
+  ∗
+      Corresponding author.
+      Email address:   leonid.yavits@biu.ac.il (Leonid Yavits)
+
+
+
+
+Preprint submitted to Knowledge-Based Systems                        December 13, 2026
+1. Introduction
+
+   Image classication moves from data centers to edge devices such as sen-
+sors, cameras and satellites. Such platforms limit the memory and the energy
+of the classier [1].   This calls for classiers with small models and simple
+inference. Binarized neural networks reduce weights and activations to sin-
+gle bits [2, 3]. Some platforms also place a xed optical front end before the
+digital classier [4, 5]. Such a front end cannot be retrained after fabrication.
+   The Tsetlin machine (TM) [6] is a classier with small models and simple
+inference.   It learns with teams of Tsetlin automata [7, 8].       It represents
+each class by conjunctive clauses over input bits.       Its inference evaluates
+the clauses and counts their votes, without multiplications and without real
+valued weights.    Its logic suits low energy hardware [912].      Several TM
+variants target image classication [1317].
+   Reservoir computing [1820] takes a dierent approach to learning.          A
+xed random system, the reservoir, maps the input to a high dimensional
+state, and only a readout is trained.       Since the reservoir is never trained,
+physical systems, including photonic ones, can realize it [2123]. Optics also
+performs the linear operations of neural network inference [24].
+   TMs for images evaluate clauses on booleanized pixels or on task spe-
+cic image transforms.      Reservoir computers read out real valued states
+with trained linear weights.     This paper trains a logic based readout on
+the booleanized states of a xed echo state reservoir. The reservoir extracts
+image features.   A thermometer code booleanizes them.         A Fuzzy-Pattern
+Tsetlin Machine (FPTM) [16] learns logic rules over the resulting bits. We
+call the classier the Reservoir Fuzzy-Pattern Tsetlin Machine (RvFTM).
+The reservoir gives the clauses pooled local features.      The FPTM readout
+keeps inference logic based and its model sparse. For a 32 × 32 × 3 image,
+588 bytes of reservoir bits enter the readout, against 768 bytes of pixel bits
+for the FPTM on pixels.
+   The contributions of this paper are as follows.
+
+
+    We present RvFTM and a hybrid variant, RvFTM-H, which adds
+      booleanized pixels to the reservoir bits.     One reservoir conguration
+      serves all 20 datasets, and only the readout is trained per task.
+
+
+    We evaluate RvFTM on 20 public image datasets from diverse appli-
+      cation domains. We compare it with the FPTM on pixel bits and with
+      the vanilla TM and the coalesced TM, each trained on pixel bits and
+
+
+                                        2
+       on the same reservoir bits. We also compare it with two real valued
+       reservoir readouts.
+
+
+      We dene a model memory metric that covers the reservoir and the
+       readout. We report it for every model and dataset, and we compare
+       all TMs in the same sparse storage format. We relate the memory to
+       microcontroller memory sizes and to the partition between a xed front
+       end and a digital readout.
+
+
+      We analyze the results with nonparametric tests across datasets, with
+       three seeds for every model and dataset, each with its own reservoir
+       draw.
+
+
+     Section 2 reviews Tsetlin machines and reservoir computing.       Section 3
+describes RvFTM. Section 4 denes the memory metric. Section 5 presents
+the evaluation methodology, and Section 6 reports and discusses the results.
+Section 7 concludes the paper. The supplementary material holds the dataset
+details, the full hyperparameter settings and additional results.
+
+
+
+2. Background and related work
+
+2.1. Tsetlin machines
+                                                        d
+     A TM [6] classies a binary input vector x ∈ {0, 1} . The 2d literals are
+the input bits and their negations. Each class owns a set of clauses. Each
+clause is a conjunction of the literals it includes. Half of the clauses vote for
+the class and half vote against it. The class with the largest vote sum wins.
+Each clause holds one Tsetlin automaton per literal. The automaton decides
+whether the clause includes or excludes that literal. Training rewards and
+penalizes the automata through two feedback types. The vote threshold T
+controls how many clauses receive feedback, and the specicity s controls how
+many literals a clause includes. Inference needs only the include decisions.
+     The Tsetlin automaton is a nite state machine that learns the optimal
+action in a stochastic environment [7, 25]. Learning automata theory studies
+teams and games of such automata [8].        Convergence analyses prove that
+a TM learns the IDENTITY, NOT and XOR operators [26, 27]. A further
+analysis proves convergence for the AND and OR operators and for operators
+of   k bits [28].   A three action learning automaton serves as the learning
+element of the TM [29].       Stochastic point location and asymmetric steps
+modify the decisions of the automata [30]. A probability score derived from
+
+
+                                       3
+the TM learning dynamics quanties the uncertainty of TM predictions [31].
+A recent review covers TM concepts, applications and hardware [32].
+   TM variants exist for regression [33] and with integer clause weights [34].
+Further variants process relational data [35] and graph structured input [17].
+A parallel and asynchronous architecture scales TM training on GPUs [36].
+Clause indexing speeds up TM inference and learning [37].       Absorbing au-
+tomata states remove excluded literals during learning [38], and active lit-
+eral lists process sparse inputs [39]. Stochastic searching on the line learns
+sparse thresholds for continuous inputs [40]. Further variants solve contex-
+tual bandit problems [41], cluster data without labels [42] and stack TMs in
+multiple layers [43]. Federated TM frameworks reduce communication and
+memory [44, 45], and ensembles of TMs learn collaboratively with consen-
+sus based inference [46].   Clause size constrained TMs set a soft limit on
+the number of literals per clause and maintain accuracy with up to 80 times
+fewer literals [47]. TMs also classify text [4851], detect novel text [52] and
+spot audio keywords [53]. Closed form expressions measure the importance
+of each feature, globally and for a single prediction [54].
+   TM hardware is an active eld.      Wheeldon et al.    present a TM hard-
+ware architecture for Internet of Things devices [9]. Lei et al. compare the
+accuracy and energy eciency of neural networks and TMs [10]. Shak et
+al. analyze the explainability and dependability of learning automata hard-
+ware [55]. Self timed and asynchronous designs implement the TM learning
+and inference datapaths [56, 57]. Software accelerated TMs run on battery-
+less sensors [58, 59]. REDRESS compresses the include decisions of trained
+TMs and runs inference in the compressed domain on microcontrollers [11].
+IMBUE performs TM inference in resistive memory [60]. Y-Flash cells hold
+the automaton states for in memory learning [61] and perform coalesced TM
+inference in memory [62].    AP(TM) maps TM training and inference onto
+an associative processor [63].   Field programmable gate array accelerators
+train and run a convolutional TM [64] and a convolutional coalesced TM [65]
+on device.   Further eld programmable gate array designs support online
+learning [66], recongurable on chip training [67] and runtime tunable in-
+ference on embedded devices [68].     A 65 nm chip classies MNIST images
+with a convolutional coalesced TM at 8.6 nJ per image and reaches 84.54%
+on Fashion-MNIST [12].      A hardware adaptive nite state machine uses a
+TM [69]. Superconducting circuits implement TMs [70], digital time domain
+circuits perform TM inference [71], and Tsetlin automata train weightless
+neural networks on chip [72].
+
+
+                                       4
+   The convolutional TM (CTM) [13] evaluates each clause on every image
+patch and augments patches with their coordinates. It reports a peak accu-
+racy of 91.5% on Fashion-MNIST. The coalesced TM (CoTM) [14] shares one
+clause pool among all classes and learns a weight per clause and class. With
+convolution, it reaches a mean accuracy of 86.79% on Fashion-MNIST with 50
+clauses per class and 91.18% with 8000 clauses per class. Drop Clause [73]
+randomly removes clauses during training and reports a peak accuracy of
+92.5% on Fashion-MNIST with a CTM. TM Composites [15] combine spe-
+cialized machines that operate on image transforms such as histograms of
+oriented gradients, adaptive Gaussian thresholding and color thermometers.
+They reach 93.0% on Fashion-MNIST, and an optimized toolbox extends
+their image processing [74].
+   The FPTM [16] replaces the all or nothing clause evaluation of the TM
+with fuzzy evaluation. A clause outputs a graded vote that decreases with
+the number of mismatched literals, up to a tolerance LF . Fuzzy evaluation
+reduces the number of clauses that a given accuracy requires. On Fashion-
+MNIST, a convolutional booleanization with xed edge detection kernels
+feeds the FPTM. With 1000 training epochs, the FPTM reaches 92.18%
+with 2 clauses per class and 93.19% with 20 clauses per class.      With 8000
+clauses per class and data augmentation it reaches 94.68%.
+   In these works the clauses operate on booleanized pixels or on determin-
+istic image transforms. In RvFTM, the clauses operate on the booleanized
+states of a xed random reservoir.
+
+
+2.2. Reservoir computing
+   Echo state networks [18] and liquid state machines [19] introduced reser-
+voir computing.   A randomly generated recurrent network maps the input
+stream to a high dimensional state, and a trained linear readout produces
+the output [20]. Because the reservoir is never trained, physical systems can
+realize it [21]. Photonic reservoirs operate on a silicon chip [23] and, through
+multiple light scattering, with up to 50,000 optical nodes [75]. A single non-
+linear node with delayed feedback can replace the recurrent network [22].
+Optoelectronic implementations of this scheme perform speech recognition,
+time series prediction and channel equalization [76, 77]. An all optical imple-
+mentation uses a semiconductor optical amplier as the nonlinear node [78].
+Deep reservoirs stack several recurrent layers [7983].    Analyses relate the
+architecture and stability of a reservoir to its dynamics [8487]. Reservoirs
+also process trees and graphs [8890]. They serve human activity recognition,
+
+
+                                       5
+ambient assisted living and industrial modelling [9193], as well as federated
+learning [94]. Hardware oriented reservoirs target memory constrained and
+memristive platforms [9597]. Next generation reservoir computing replaces
+the random recurrent network with nonlinear vector autoregression [98].
+   Optical hardware also accelerates neural network inference.        Coherent
+nanophotonic circuits perform matrix multiplication [99]. Diractive layers
+implement trained networks in free space [100]. Hybrid classiers combine a
+diractive optical front end with an electronic network [5]. Wetzstein et al.
+review optical computing for articial intelligence inference [24].
+   Reservoir computing also classies images.       Tong and Tanaka combine
+untrained convolutional networks with reservoir computing for image recog-
+nition [101]. Echo state networks also recognize handwritten digits, including
+noisy ones [102, 103].   López-Ortiz et al.   combine 20 parallel reservoirs of
+1000 units each and report 89.13% on Fashion-MNIST, while a single reser-
+voir of 20,000 units reaches 88.70% [104].     Random feature models follow
+the same principle without recurrence. Random convolutional kernels with a
+linear classier reach state of the art accuracy in time series classication at
+a small computational cost [105]. In object recognition, a two stage system
+with random lters reaches almost 63% on Caltech-101 when it uses suitable
+nonlinearities and pooling [106]. Single layer networks of unsupervised fea-
+tures with dense extraction and pooling reach high accuracy on CIFAR-10
+and NORB [107].     Random Fourier features approximate kernel machines
+with linear models [108].   Multiple light scattering computes such random
+projections optically [109]. Extreme learning machines train only the output
+layer of a network with random hidden weights [110]. Randomized residual
+convolutional networks apply random untrained weights in deep architec-
+tures [111]. Saxe et al. show that convolutional pooling architectures with
+random weights are frequency selective and translation invariant [112].
+   Integer echo state networks replace the recurrent matrix multiplication
+with a cyclic shift and hold states of a few bits [113]. These reservoirs and
+random feature models feed real valued readouts. RvFTM booleanizes the
+reservoir state and trains a logic based readout.
+
+
+2.3. Memory constrained edge inference
+   Microcontrollers have two to three orders of magnitude less memory than
+mobile phones [114]. MCUNet designs the network architecture together with
+the inference engine to t ImageNet scale inference into such memories [114].
+
+
+
+
+                                       6
+              Fixed echo state reservoir (never trained)
+              Column t Win Leaky tanh            Average       Thermometer b FPTM
+  Image                    units, state          pooling
+                                                           s
+                                                                   code
+H×W ×C
+              patches, F                                                      clauses       Class
+            random lters      ht                    p×p         (3 bits)    and votes
+                                                                                  trained
+
+                             W, column t → t+1
+
+
+
+                                            Pixel thermometer
+                                          code (RvFTM-H only)
+
+
+Figure 1: RvFTM. Dashed blocks are not trained. The echo state reservoir reads the
+image one column per time step, and its recurrent weights W carry the state from column
+to column. The reservoir conguration and seed are the same for all datasets, and the
+thermometer thresholds are tted once per dataset and reservoir draw. Only the FPTM
+readout is trained. RvFTM-H adds the thermometer coded pixels to the reservoir bits.
+
+MLPerf Tiny benchmarks inference on such devices, including image classi-
+cation [1]. Binarized neural networks [2] and XNOR-Net [3] store binary
+weights and reduce the weight memory by up to 32 times. Hybrid optical
+electronic networks place an optimized diractive convolution layer before
+an electronic network [4, 5]. These classiers train their feature extractor.
+In RvFTM, the feature extractor is xed and random, and only the logic
+readout is trained.
+
+
+2.4. Booleanization
+   A TM needs binary inputs. A thermometer code represents a real value
+u by q bits. Bit i equals one when u exceeds the threshold θi [115]. Unlike a
+one hot code, a thermometer code preserves order. A single literal therefore
+expresses  u is above θi  or  u is below θi .
+
+
+
+3. Reservoir Fuzzy-Pattern Tsetlin Machine
+
+   Fig. 1 shows RvFTM. It has three stages: a xed echo state reservoir,
+a thermometer booleanization and an FPTM readout.                         The reservoir and
+the thresholds are set once, before training.                  Only the FPTM readout is
+trained. The training and evaluation code is available at https://github.
+com/leonid-yavits/Reservoir-FTM.
+
+
+
+
+                                                 7
+3.1. Echo state reservoir
+   The reservoir is a leaky integrator echo state network [18, 116] that reads
+the image column by column. Time step t corresponds to image column t.
+The pixel values are shifted from [0, 1] to [−0.5, 0.5]. The state ht holds F
+units at each of the H − k + 1 vertical positions of an image with H rows. At
+step t, the units at position i receive the responses of F xed random lters
+of size k × k × C to the image patch whose top left pixel lies in row i and
+column t. Each unit also receives recurrent input from the units at positions
+i − 1, i and i + 1 through three xed random F × F matrices. The state
+evolves as
+
+                                                       
+        ht = (1 − a) ht−1 + a tanh g Win xt + Wht−1 + c ,         h0 = 0,    (1)
+
+
+where xt holds image columns t to t + k − 1, Win applies the lters at all
+vertical positions, W holds the recurrent weights and c holds one bias per
+lter, shared by all positions. The leak rate a and the input scaling g are
+xed.   The lter weights, the recurrent weights and the biases are drawn
+once from normal distributions, with standard deviation 0.1 for the biases.
+Each lter is shifted to zero mean and scaled to unit Euclidean norm. The
+full recurrent matrix W is scaled to a spectral radius ρ < 1, the common
+design rule for echo state networks [18, 20, 117]. This rule is neither necessary
+nor sucient for the echo state property [118]. Each image starts from the
+zero state, so the feature map is well dened.      Driven by the same image
+columns from two dierent initial states, the states of the reservoir converge.
+Their distance, divided by the distance of the initial states, falls to about 0.1
+after 14 columns and to about 0.02 after the 28 columns of an image, as a
+mean over 20 sequences of EuroSAT, GTSRB and Sign digits image columns,
+starting from the zero state and from states drawn uniformly from (−1, 1).
+The state at step t thus depends mainly on the current image patches and
+on the last 10 or so columns.
+   The reservoir state s of an image averages ht over non overlapping win-
+dows of p vertical positions and p time steps. A seed sets the random lters,
+recurrent weights and biases, and the reservoir never changes after it is drawn.
+In this paper F = 32, k = 5, p = 4, ρ = 0.9, a = 0.3 and g = 4. A 32 × 32 × 3
+image gives 28 vertical positions and 28 time steps, thus 7 × 7 windows and
+32 × 7 × 7 = 1568 state values. The reservoir needs about 1.9 million mul-
+tiply accumulate operations per image for the input and 2.4 million for the
+recurrence. It stores 2400 lter weights, 3072 recurrent weights and 32 biases.
+
+
+
+                                       8
+   The design choices serve the readout as follows. A zero mean lter re-
+sponds to local contrast, such as edges and textures, and not to the mean
+intensity of the patch. The unit norm gives all lters the same gain. The
+recurrence combines each patch with the state left by the previous columns
+and by the neighboring positions, so a state value describes an image region
+larger than the lter. The tanh bounds every state to (−1, 1). Average pool-
+ing makes each state tolerant to small shifts of the image and reduces the
+number of states by a factor of 16. One reservoir conguration serves all 20
+datasets. Section S5 of the supplementary material lists the congurations
+tested on the Fashion-MNIST validation split.
+
+
+3.2. Booleanization
+   Each state value sj receives a 3 bit thermometer code
+
+                                          
+                           bj,i = sj > θj,i ,   i = 1, 2, 3,                   (2)
+
+
+where [·] is 1 when the condition holds and 0 otherwise. The thresholds θj,1 ,
+θj,2 and θj,3 are the rst, second and third quartiles of sj over the training
+split. The thresholds are computed once, before the readout is trained. The
+validation and test images use the same thresholds.            A 32 × 32 × 3 image
+yields 3 × 1568 = 4704 reservoir bits b.
+   Per state quartiles set each of the three bits of a state with a probability
+of about 75%, 50% and 25% over the training images. Every bit thus carries
+information, whatever the scale and oset of its state. The code preserves the
+order of the state values. A literal of the form bj,i or its negation therefore
+expresses a condition such as      state j lies above its median or state j lies
+below its rst quartile.    A clause is a conjunction of such conditions over
+many states.
+   The hybrid variant RvFTM-H appends booleanized pixels to b.               Each
+pixel channel value receives a 2 bit thermometer code with xed thresholds
+0.33 and 0.66. A 32 × 32 × 3 image thus yields 6144 pixel bits and 10,848
+bits in total.
+
+
+3.3. FPTM readout
+   The FPTM [16] reads out the bits. The 2d literals are the d input bits
+and their negations. Each class owns n clauses. Half of them are positive
+and vote for the class. The other half are negative and vote against it. In
+this paper n = 100, and n = 200 for Fashion-MNIST. A clause includes a
+
+
+
+                                          9
+set L of literals.   Let m be the number of included literals that the input
+violates. The clause output is
+
+                                                    
+                        o = max 0, min(|L|, LF ) − m ,                       (3)
+
+
+for a nonempty clause, where LF is the fuzziness tolerance. An empty clause
+outputs LF . A clause thus contributes a graded vote that decreases by one
+for each violated literal, until it reaches zero. The class score is the sum of
+the positive clause outputs minus the sum of the negative clause outputs.
+The class with the highest score is the prediction.
+   Each literal of each clause has a Tsetlin automaton with 256 states. The
+literal is included when its automaton state reaches the include limit of 200.
+All automata start one state below the include limit, so all clauses start
+empty. For each training sample, every class updates its clauses. Let v be
+the class score, clipped to [−T, T ]. For the target class, each clause receives
+feedback with probability (T − v)/2T . For every other class, the probability
+is (T + v)/2T . The vote threshold T thus stops feedback once a class score
+is decided. The positive clauses of the target class and the negative clauses
+of the other classes receive the rst feedback type.     The remaining clauses
+receive the second type.
+   The rst feedback type learns frequent patterns. If the clause output is
+positive, the automata of the literals that the input satises move one state
+toward inclusion.    This step applies only while the clause holds at most L
+literals. The literal budget L thus limits the growth of a clause under the
+rst feedback type. The excluded literals that the input violates move one
+state toward exclusion. If the clause output is zero, 2 round(d/S) randomly
+chosen automata move one state toward exclusion, half for the input bits
+and half for their negations.    The parameter S thus sets the specicity of
+the clauses.   The second feedback type separates the classes.     If the clause
+output is positive, the excluded literals that the input violates move one state
+toward inclusion. The clause thus learns to reject inputs of the wrong class.
+A single update can move several automata past the include limit at once, so
+a clause can exceed L literals. Clause size constrained TMs also condition the
+rst feedback type on the clause length, and their automata start to exclude
+literals once a clause exceeds the limit [47].
+   Algorithm 1 lists the training and inference steps.      As in the reference
+implementation [119], parallel threads update the shared automata without
+locks.   No gradient ows through the reservoir.      The reservoir cost is paid
+
+
+
+                                       10
+Algorithm 1 RvFTM training and inference.
+Require:    training, validation and test images, reservoir seed, n, T , S , L, LF and
+    the number of epochs E
+ 1: Draw Win , W and c from the seed. Normalize each lter to zero mean and
+    unit norm. Scale W to spectral radius ρ
+ 2: Run the reservoir of Eq. (1) over the columns of every training image and pool
+    the states into s
+ 3: Set θj,1 , θj,2 , θj,3 to the quartiles of sj over the training split
+ 4: Booleanize all images with Eqs. (1) and (2)
+ 5: for e = 1 to E do
+ 6:     for each training sample (b, y) in random order, in parallel threads do
+ 7:         for each class κ do
+ 8:              v ← score of class κ, clipped to [−T, T ]
+ 9:              P ← (T − v)/2T if κ = y , else (T + v)/2T
+10:              Give each clause of class κ feedback with probability P , of the rst
+    or second type
+11:         end for
+12:     end for
+13:     Record the validation accuracy of epoch e
+14: end for
+15: Keep the epoch with the highest validation accuracy
+16: Inference: compute b, evaluate Eq. (3) for all clauses, return the class with
+    the highest score
+
+
+once per image, and the FPTM epochs operate on the stored bits. Inference
+needs the reservoir, the thresholds and the lists of included literals.          The
+FPTM stores each clause as a list of literal indices. Each clause includes a
+small fraction of the 2d literals, so the model is sparse. The readout evaluates
+Eq. (3) with comparisons, counting and additions only.
+
+
+
+4. Model memory
+
+   We characterize each model by its model memory, the number of bytes
+it needs to classify an image. We count the parameters that inference needs.
+One KB equals 1024 bytes. Table 1 lists the storage formats.
+   We count each included literal as a 16 bit index and each clause with a 16
+bit length. The FPTM implementation keeps two lists of 16 bit indices per
+clause, one for the input bits and one for their negations. We count them as
+one list of indices into the 2d literals, which requires 2d ≤ 65,536 and holds
+
+
+                                         11
+Table 1: Model memory per image classier. K : classes, n: FPTM clauses per class, nv :
+vanilla TM clauses per class, Nc : shared CoTM clauses, d: input bits, Ns : reservoir states,
+ℓ: included literals. MR = 4(F k 2 C + 3F 2 + F ) bytes: reservoir input lters, recurrent
+weights and biases. Mθ = 12Ns bytes: thermometer thresholds.
+  Model                              Readout storage (bytes)   Reservoir storage (bytes)
+
+  FPTM, RvFTM, RvFTM-H (sparse)      2ℓ + 2nK                  MR + Mθ (RvFTM, RvFTM-H)
+  Vanilla TM (dense)                 2dnv K/8                  MR + Mθ (on reservoir bits)
+  CoTM (dense)                       2dNc /8 + 4Nc K           MR + Mθ (on reservoir bits)
+  Vanilla TM (sparse)                2ℓ + 2nv K                MR + Mθ (on reservoir bits)
+  CoTM (sparse)                      2ℓ + 2Nc + 4Nc K          MR + Mθ (on reservoir bits)
+  Ridge regression on states         4(Ns + 1)K                MR
+  Logistic regression on bits        4(d + 1)K                 MR + Mθ
+
+
+
+for all models. We call this the sparse format. The vanilla TM and CoTM
+implementations [120] store one include bit per Tsetlin automaton, that is
+2d bits per clause. We call this the dense format. Section 6.4 also reports
+the vanilla TM and the CoTM in the sparse format. The CoTM adds a 32
+bit weight per clause and class. The linear readouts store 32 bit weights and
+biases. For the ridge readout, the standardization of the states is folded into
+the weights and biases. The reservoir stores 32 bit lter weights and biases.
+The booleanizing models also store 32 bit thresholds, three per state value.
+All memory gures use these formats. Section 6 also reports all models with
+8 bit parameters.
+     For a 32 × 32 × 3 image, the reservoir and its thresholds occupy 39.9 KB.
+     The readout memory scales dierently for the two readout types. A linear
+readout of the bits stores one weight per bit and class, so its memory grows
+with Kd. The FPTM readout stores only the indices of the included literals.
+Its memory follows the number of included literals and does not depend on
+d.
+     Model memory excludes working memory. The reservoir reads the image
+one column at a time and keeps only its current state, 28 × 32 values for a
+32 × 32 × 3 image. Each pooled state is booleanized as soon as its window
+of p columns ends. RvFTM inference thus holds the current image columns,
+the reservoir state and the reservoir bits. The reservoir bits occupy 588 bytes
+for a 32 × 32 × 3 image. With 8 bit input pixels and 32 bit state values, the
+ve input columns, the state, the pooling sums of the current window and
+the bits occupy about 5.4 KB.
+
+
+
+
+                                             12
+5. Evaluation methodology
+
+5.1. Datasets
+   Table 2 lists the 20 image datasets. They cover apparel, crops, produce,
+industrial and civil inspection, gestures, faces, street surfaces, animals, birds,
+materials, medical imaging, natural scenes, remote sensing, trac signs and
+weather.   All images are resized to 32 × 32 × 3.     Fashion-MNIST keeps its
+28 × 28 × 1 format. Fashion-MNIST, Fruits-360, Intel scenes, Brain MRI and
+FER-2013 use their ocial test splits. CUB birds and Animals (6) use the
+test folders of their distributions. GTSRB uses the ocial training set, split
+80/20 by physical track, so that no track appears in both splits. The other
+datasets use a stratied 80/20 split with a xed seed.       In every dataset, a
+random 10% of the training split forms the validation split. On GTSRB, the
+validation images thus come from the same tracks as the training images. On
+Fruits-360, they come from the same image sequences. HAM10000 is used
+as a subset of 5,008 images with all seven classes. Supplementary Section S1
+gives further details.
+
+
+5.2. Models
+   We compare nine models. Three are FPTMs: the FPTM on pixel bits,
+RvFTM on reservoir bits and RvFTM-H on both.              The pixel bits of the
+FPTM are those of RvFTM-H. For Fashion-MNIST they form a 4 bit ther-
+mometer with thresholds 0, 0.25, 0.5 and 0.75. Four are further TM baselines:
+the vanilla TM and the CoTM, each on pixel bits and on the same reservoir
+bits as RvFTM. With the FPTM on pixel bits, they form the ve baseline
+TMs. We denote the reservoir versions by TMR and CoTMR . Two are real
+valued reservoir readouts. RidgeS is ridge regression on the reservoir states,
+the classical reservoir computing readout. LogRegR is logistic regression on
+the reservoir bits. All reservoir models of a dataset use the same reservoir
+draw. We compare classiers whose feature extractor is xed and untrained,
+or absent. Finally, RvFTMV denotes RvFTM or RvFTM-H, whichever has
+the higher mean validation accuracy over the seeds on a dataset. On a tie,
+RvFTMV takes RvFTM.
+
+
+5.3. Settings
+   The TM models use xed hyperparameters across datasets. The FPTM
+uses n = 100 clauses per class (n = 200 for Fashion-MNIST), T = 20,
+S = 200, L = 16 and LF = 8. The values of T , S , L and LF are those of the
+
+                                       13
+             Table 2: Datasets. Train, validation and test sizes in images.
+  Dataset                Domain                     Classes Train        Val.    Test
+  Fashion-MNIST [121]     Apparel                        10   54,000   6,000    10,000
+  PlantVillage [122]      Crop disease                   38   39,111   4,345    10,849
+  Fruits-360 [123]        Produce                       131   60,923   6,769    22,688
+  Magnetic tile [124]     Industrial defects              6      970     107       267
+  Sign digits [125]       Gesture                        10    1,488     165       409
+  Face mask [126]         Faces                           2    2,947     327       818
+  Pavement types [127]    Street surfaces                10    3,600     400     1,000
+  Oxford-IIIT Pet [128]   Fine grained animals           37    5,322     591     1,477
+  Animals (6)             Animals                         6   12,071   1,341     1,845
+  CUB birds [129]         Fine grained birds            199    7,371     819     1,227
+  Carbon defects [130]    Material defects                3    1,080     120       300
+  Brain MRI [131]         Medical (MRI)                   4    5,141     571     1,311
+  Intel scenes [132]      Natural scenes                  6   12,631   1,403     3,000
+  EuroSAT [133]           Remote sensing                 10   19,440   2,160     5,400
+  Malaria cells [134]     Medical (microscopy)            2   19,842   2,204     5,512
+  Concrete crack [135]    Civil infrastructure            2   28,800   3,200     8,000
+  GTSRB [136]             Trac signs                    43   28,728   3,191     7,290
+  Weather [137]           Weather                         4      811      90       224
+  HAM10000 [138]          Medical (dermatoscopy)          7    3,609     400       999
+  FER-2013 [139]          Facial expression               7   25,839   2,870     7,178
+
+
+200 clause MNIST example of the reference implementation [119]. All TM
+models train for 100 epochs. Section 6.4 repeats the vanilla TM with twice
+the clauses on the reservoir bits. Each TM model reports the test accuracy
+at the rst epoch with the highest validation accuracy. The linear readouts
+select their regularization strength on the validation split.          Supplementary
+Section S2 lists all settings. The reservoir conguration was selected on the
+Fashion-MNIST validation split (Supplementary Section S5) and then xed
+for all datasets. The other 19 datasets play no part in this selection.
+   The FPTM models run on the reference implementation [119], without
+modication. The vanilla TM and CoTM run on the TMU library [120]. Per
+training sample, the TMU vanilla TM and CoTM give negative feedback to
+one randomly chosen other class, while the FPTM gives feedback to all other
+classes. The linear readouts use scikit-learn [140]. The training runs execute
+on a multicore server.     The timing measurements of Section 6.3 run on an
+Intel Xeon processor at 2.1 GHz with two cores and 7 GB of memory.
+
+
+
+
+                                          14
+5.4. Metrics and statistics
+   Accuracy denotes the fraction of correctly classied test images. Accu-
+racy dierences are absolute dierences, in %. Macro-F1 is the unweighted
+mean over classes of the F1 score, the harmonic mean of precision and recall.
+Macro-F1 weights every class equally and thus exposes classiers that favor
+the majority class. The rank of a model on a dataset is its position when the
+models are sorted by decreasing accuracy, with ties sharing the mean rank.
+The mean rank averages the ranks over the datasets. We test for dierences
+among the nine models with the Friedman test, and we compare two models
+across the 20 datasets with the Wilcoxon signed rank test [141, 142]. When
+RvFTM is compared with the eight other models, we report Holm corrected
+p values [142]. Every model runs with three seeds. Each seed draws a new
+reservoir and repeats the training of every readout. For the FPTM, the seed
+also sets the sample order and the random feedback draws. All reported ac-
+curacies, macro-F1 values and literal counts are means over the three seeds.
+
+
+
+6. Results
+
+6.1. Accuracy
+   Table 3 reports the test accuracy of the nine models on the 20 datasets.
+The Friedman test rejects equal performance of the nine models (p = 7.1 ×
+10−23 ). RvFTM or RvFTM-H is the most accurate of the seven TMs on 19
+datasets and the most accurate of all nine models on 12.     On CUB birds,
+CoTMR exceeds the better of RvFTM and RvFTM-H by 0.22%.             RvFTM
+alone exceeds the ve baseline TMs on 16 datasets.       RvFTM-H has the
+best mean rank, 1.90. RvFTM follows with 2.58, and LogRegR with 3.15.
+RvFTMV selects RvFTM-H on 15 datasets and reaches a mean accuracy of
+73.54%, the highest of all models.
+
+
+Reservoir versus pixels. Fig. 2 shows the accuracy gain of the reservoir over
+thermometer coded pixels for the FPTM. RvFTM exceeds the FPTM on all
+                                        −5
+20 datasets (Holm corrected p = 1.5 × 10 ). The mean gain is 7.1%, and
+the largest gain is 25.2%, on GTSRB. The ve largest gains of RvFTM occur
+on GTSRB, Magnetic tile, EuroSAT, Pavement types and PlantVillage. The
+reservoir also lifts the other TMs. TMR exceeds TM on 18 datasets, by 4.9%
+on average, and CoTMR exceeds CoTM on 19 datasets, by 6.8% (Wilcoxon
+p = 4.8 × 10−5 and p = 3.8 × 10−6 without correction). The reservoir thus
+serves as a general input transform for TMs.
+
+
+                                     15
+Table 3: Test accuracy (%), mean over three seeds. Bold marks the best model of each
+dataset. The subscript R denotes a model on the reservoir bits, and RidgeS is ridge
+regression on the real valued reservoir states. The last rows give the mean accuracy and
+the mean rank (lower is better) over the 20 datasets.
+                            FPTM family                    TM baselines           Reservoir readouts
+
+  Dataset           FPTM RvFTM RvFTM-H             TM TMR         CoTM CoTMR      RidgeS   LogRegR
+
+  Fashion-MNIST     89.43      90.11      90.77   73.60   75.51   86.95   87.65    88.04      88.95
+  PlantVillage      77.20      89.12      90.47   45.44   55.73   60.24   74.87    76.26      86.33
+  Fruits-360        91.20      93.13      93.65   42.67   40.89   90.12   93.22    91.86      95.16
+  Magnetic tile     71.41      96.13      93.26   69.04   70.66   72.16   93.63   96.50       94.76
+  Sign digits       82.15      88.92      90.14   55.66   69.44   80.28   89.08   90.95       89.65
+  Face mask         93.40     96.01       95.68   86.55   89.00   93.28   94.99    93.36      94.21
+  Pavement types    42.07      54.93      62.70   36.57   47.03   41.63   52.67    46.70      53.33
+  Oxford-IIIT Pet   12.37      12.77      14.33   10.49   10.65   12.01   11.83    13.77      15.19
+  Animals (6)       56.21      62.19      62.64   44.48   48.04   51.76   54.78    57.29      57.80
+  CUB birds          3.21       3.88       3.83    1.66    2.20    2.66    4.10     6.30       5.92
+  Carbon defects    57.22      59.33      63.56   54.78   54.11   58.00   62.00    52.44      55.89
+  Brain MRI         90.59     96.29       95.70   66.36   72.31   90.03   95.53    92.75      93.90
+  Intel scenes      62.29      66.46      67.83   53.19   56.38   59.86   62.28    63.17      63.86
+  EuroSAT           51.59      71.07      74.88   41.70   54.05   45.76   65.43    60.11      69.14
+  Malaria cells     75.56      81.52      81.53   72.21   74.88   77.32   79.97   82.17       77.76
+  Concrete crack    96.60      98.19      98.57   82.34   89.42   96.63   97.75    97.36      96.99
+  GTSRB             58.32      83.56      82.41   28.67   43.32   47.51   78.51   86.87       82.72
+  Weather           85.42      87.50      88.10   71.28   75.00   86.76   87.05    85.42      87.95
+  HAM10000          69.27      72.07      72.17   57.72   60.13   69.17   70.70    71.07      72.27
+  FER-2013          40.40      45.50      45.77   33.59   37.94   36.68   38.47    45.50      42.25
+
+  Mean              65.30      72.43      73.40   51.40   56.33   62.94   69.73    69.89      71.20
+  Mean rank          5.73       2.58       1.90    8.85    7.75    6.70    4.40     3.95       3.15
+
+
+
+
+RvFTM versus other TMs. On the same reservoir bits, RvFTM exceeds TMR
+on all 20 datasets, by 16.1% on average. It exceeds CoTMR on 16 datasets,
+by 2.7% on average. Both dierences are signicant (Holm corrected p =
+1.5 × 10−5 and p = 2.8 × 10−3 ). RvFTMV is 3.8% more accurate than the
+better of CoTM and CoTMR and 17.1% more accurate than the better of
+TM and TMR , on average.
+
+
+RvFTM versus reservoir readouts. RvFTM exceeds the ridge readout of the
+real valued states on 13 datasets.            The mean dierence is 2.5% in favor of
+RvFTM (Holm corrected p = 0.058).                      RvFTM and LogRegR read out the
+same bits. RvFTM is more accurate on 14 datasets and LogRegR on 6. The
+mean dierence is 1.23% in favor of RvFTM, with a 95% condence interval
+from 0.3% to 2.2% (unadjusted paired t interval, Wilcoxon p = 0.019 without
+correction, Holm corrected p = 0.058). The FPTM readout thus reaches a
+higher mean accuracy than a trained real valued readout of the same reservoir
+
+
+
+                                                  16
+                                                        RvFTM − FPTM               RvFTM-H − FPTM
+
+                                25
+ Test accuracy difference (%)
+
+
+
+
+                                20
+
+
+                                15
+
+
+                                10
+
+
+                                 5
+
+
+                                 0
+                                                        B
+
+                                                         e
+
+                                                         T
+
+                                                      es
+
+                                                         e
+
+                                                       ts
+
+                                                      6)
+
+                                                         s
+
+                                                        ls
+
+                                                      RI
+
+                                                         s
+
+                                                         3
+
+                                                         0
+
+                                                      er
+
+                                                         k
+
+                                                         0
+
+                                                         k
+
+                                                         t
+
+                                                         T
+
+                                                         s
+                                                    Pe
+                                                     ct
+
+
+
+
+                                                    ne
+
+
+
+
+                                                    rd
+                                                    ti l
+
+
+
+
+                                                    ag
+
+
+
+
+                                                    as
+
+
+
+
+                                                    ac
+                                                   SA
+
+
+
+
+                                                     1
+
+                                                   00
+
+
+
+
+                                                   36
+
+
+
+
+                                                    IS
+                                                  SR
+
+
+
+
+                                                      l
+                                                    gi
+
+                                                  s(
+
+
+
+
+                                                  th
+                                                  yp
+
+
+
+
+                                                  M
+                                                  ce
+
+
+
+
+                                                 20
+                                                 fe
+
+
+
+
+                                                 bi
+                                                m
+                                               ce
+
+
+
+
+                                                 N
+                                                cr
+                                                ill
+
+                                               di
+
+
+
+
+                                              10
+
+
+
+
+                                                  -
+
+
+
+                                               IT
+                                              ti c
+
+                                              ro
+
+
+
+
+                                              ea
+                                             GT
+
+
+
+
+                                              ts
+                                              al
+                                             tt
+
+
+
+
+                                             de
+
+
+
+
+                                              n
+
+
+
+                                             R-
+
+
+
+
+                                             M
+                                             ia
+                                            tV
+
+
+
+
+                                           ls
+
+
+
+
+                                             B
+                                           ce
+
+
+
+
+                                           -II
+                                          Eu
+
+
+
+
+                                           te
+                                           ai
+                                          gn
+
+
+
+
+                                           ui
+                                          im
+
+
+
+
+                                         AM
+
+                                           W
+                                          ne
+
+
+
+
+                                         en
+
+
+
+
+                                          ar
+
+
+
+
+                                        FE
+
+
+
+
+                                          n-
+
+                                        CU
+                                        an
+
+
+
+
+                                        on
+
+
+
+
+                                        Br
+
+                                        te
+
+
+
+
+                                        re
+                                        Fr
+
+
+
+
+                                        rd
+                                        Fa
+                                       An
+                                       Si
+                                       ag
+
+
+
+
+                                       al
+
+
+
+
+                                       io
+                                       m
+
+
+
+
+                                       H
+                                      In
+                                     Pl
+
+
+
+
+                                     nc
+                                     rb
+
+
+
+
+                                     fo
+                                    M
+
+
+
+
+                                    sh
+                                   ve
+                                    M
+
+
+
+
+                                  Ox
+                                 Ca
+
+
+
+
+                                 Co
+
+
+
+
+                                 Fa
+                                 Pa
+
+
+
+
+Figure 2: Accuracy dierence of RvFTM and RvFTM-H relative to the FPTM on pixel
+bits, per dataset.
+
+                                Table 4: Mean test macro-F1 (%) and mean macro-F1 rank over the 20 datasets.
+                                            FPTM RvFTM RvFTM-H          TM TMR         CoTM CoTMR      RidgeS   LogRegR
+
+                        Mean macro-F1         59.25   69.26    70.12   45.91   52.46   56.22   65.73    65.23      67.55
+                        Mean rank              5.60    2.40     1.75    8.85    7.50    6.80    4.40     4.35       3.35
+
+
+
+
+bits. It evaluates clauses with bit comparisons and small integer counts.
+
+
+Macro-F1. Table 4 summarizes macro-F1 over the 20 datasets, and Supple-
+mentary Table S3 lists all values. RvFTM-H has the highest mean macro-F1
+of all nine models. The mean macro-F1 of RvFTM exceeds that of CoTMR
+by 3.5% and that of the FPTM by 10.0%. The mean macro-F1 of RvFTM
+exceeds that of LogRegR by 1.7%, and RvFTM has the higher macro-F1 on
+                                            −3
+15 of the 20 datasets (Wilcoxon p = 8.3 × 10   without correction). On
+Magnetic tile, where 71% of the test images belong to one class, the FPTM,
+the vanilla TM and the CoTM predict mainly that class. Their macro-F1 is
+14.7% to 21.3%. RvFTM reaches 96.13% accuracy and 92.5% macro-F1 on
+this dataset.
+
+
+
+
+                                                                       17
+Table 5: Model memory (KB) including the reservoir and the thresholds where a model
+uses them. The FPTM models are in the sparse format, and the vanilla TM and CoTM
+in the dense format of their implementation. Weights, biases and thresholds are 32 bit
+values. Bold marks the smallest model of each dataset. The last row gives the geometric
+mean over the 20 datasets.
+Dataset          K FPTM RvFTM RvFTM-H           TM     TMR CoTM CoTMR RidgeS LogRegR
+
+Fashion-MNIST    10     99      130      133 1,531 1,716       1,609   1,794     60      164
+PlantVillage     38    241      270      287 5,700 4,404       3,297   2,634     254     738
+Fruits-360      131    869    1,017    2,396 19,650 15,084     4,023   3,360    824    2,448
+Magnetic tile     6    112       84       96    900    729     3,047   2,384     58      150
+Sign digits      10     65      102      105 1,500 1,188       3,078   2,415      83     224
+Face mask         2     12       52       52    300    270     3,016   2,352      34      77
+Pavement types   10     54       93       97 1,500 1,188       3,078   2,415      83     224
+Oxford-IIIT Pet 37     210      247      254 5,550 4,289       3,289   2,626     248     720
+Animals (6)       6     31       71       73    900    729     3,047   2,384      58     150
+CUB birds       199   7,485   2,167   34,149 29,850 22,894     4,555   3,891   1,241   3,697
+Carbon defects    3     17       57       58    450    384     3,023   2,360      40      95
+Brain MRI         4     27       64       65    600    499     3,031   2,368      46     113
+Intel scenes      6     31       72       74    900    729     3,047   2,384      58     150
+EuroSAT          10     50       91       97 1,500 1,188       3,078   2,415      83     224
+Malaria cells     2     11       49       50    300    270     3,016   2,352      34      77
+Concrete crack    2     26       52       56    300    270     3,016   2,352      34      77
+GTSRB            43    202      281      286 6,450 4,978       3,336   2,673     285     830
+Weather           4     28       65       66    600    499     3,031   2,368      46     113
+HAM10000          7     39       79       82 1,050     844     3,055   2,391      64     169
+FER-2013          7     31       71       72 1,050     844     3,055   2,391      64     169
+
+Geo. mean               69     120      148    1,468   1,214   3,089   2,486      91    240
+
+
+
+
+6.2. Seed variability
+   Supplementary Table S7 reports the mean and the standard deviation of
+the test accuracy over the three seeds. The standard deviation of RvFTM
+over the seeds ranges from 0.02% to 1.55%, with a median of 0.54%. RvFTM
+is more accurate than the FPTM with the same seed in 58 of the 60 paired
+runs. The mean gain exceeds the larger of the two standard deviations on ev-
+ery dataset except Oxford-IIIT Pet. Taken seed by seed, RvFTM or RvFTM-
+H is the most accurate TM on 18, 19 and 19 of the 20 datasets.
+
+
+6.3. Model memory
+   Table 5 reports the model memory, and Fig. 3 places each model by its
+geometric mean memory and its mean accuracy. RvFTM needs from 49 KB
+to 2,167 KB per dataset. It ts within 64 KB on 4 datasets, within 128 KB
+on 14 and within 256 KB on 16. The model memory is read only and can
+reside in ash memory. A microcontroller with 1 MB of ash memory and
+320 KB of SRAM [114] holds RvFTM on 19 of the 20 datasets, and the
+
+
+                                          18
+Table 6: Geometric mean model memory (KB) over the 20 datasets with 32 bit and with
+8 bit lter weights, biases, thresholds and readout weights. The FPTM models keep 16
+bit literal indices, and the vanilla TM and CoTM keep one include bit per automaton.
+Parameters          FPTM RvFTM RvFTM-H       TM TMR CoTM CoTMR RidgeS LogRegR
+32 bit parameters     69    120       148 1,468 1,214 3,089   2,486     91      240
+8 bit parameters      69     77        97 1,468 1,163 2,951   2,322     23       60
+
+
+working memory of about 5.4 KB occupies less than 2% of its SRAM. The
+FPTM on pixels and RidgeS are the smallest models. The FPTM stores no
+reservoir, and RidgeS stores one weight per state rather than per bit. They
+are 7.1% and 2.5% less accurate than RvFTM on average.
+   Table 6 repeats the memory comparison with 8 bit parameters.               With
+8 bit lter weights, recurrent weights, biases and thresholds, 0.9% of the
+reservoir bits of the test images change as a median over the datasets, from
+0.7% to 2.7% (seed 1). The reservoir and its thresholds then occupy 10.0 KB,
+and RvFTM needs 77 KB as a geometric mean.              It ts within 128 KB on
+15 datasets. The linear readouts shrink by a factor of four. LogRegR then
+needs 60 KB and is smaller than RvFTM on 19 datasets, and RidgeS needs
+23 KB. In the formats of Table 5, only the less accurate FPTM on pixels
+needs less memory than RvFTM among the TMs. Section 6.4 compares the
+TMs in the same sparse format. Over all nine models, the FPTM on pixels,
+RidgeS , RvFTM and RvFTM-H form the Pareto front of mean accuracy
+versus geometric mean memory with 32 bit parameters (Fig. 3).
+   The reservoir also shortens training. As a geometric mean over epochs
+2 and 3 of the timing run, an RvFTM training epoch takes 0.76× the time
+of an FPTM epoch. The epoch time excludes the reservoir pass, which runs
+once before training.      RvFTM trains faster on 19 datasets.        An RvFTM
+epoch takes 4.0 s as a median over the datasets, from 0.4 s to 69.0 s, and the
+reservoir pass over a dataset takes at most 90.4 s (Supplementary Table S6).
+In batches of 64 test images on two threads, the RvFTM readout of the timing
+run needs 12.7 µs per image as a median over the datasets, from 1.0 µs to
+2,037 µs. These times are means over training epochs 2 and 3 of the timing
+run. On 19 of the 20 datasets, the clauses then hold more literals than in the
+reported models. The longest time occurs on CUB birds, with 199 classes.
+The software reservoir pass takes 0.53 to 1.00 ms per image on this processor
+and thus dominates the inference time of an all digital implementation on
+19 datasets. A reservoir in the front end moves this step out of the digital
+
+
+
+                                        19
+                                       FPTM       RvFTM-H        TMR      CoTMR       LogRegR
+                                       RvFTM      TM             CoTM     RidgeS
+
+                             75
+    Mean test accuracy (%)
+
+
+
+
+                             70
+
+
+                             65
+
+
+                             60
+
+
+                             55
+
+
+                             50
+
+                                      102                                 103
+                                  Model memory, geometric mean over 20 datasets (KB, log scale)
+
+
+
+Figure 3: Mean test accuracy versus geometric mean model memory over the 20 datasets.
+Filled markers denote RvFTM and RvFTM-H. The vanilla TM and CoTM are in the
+                                                         R and CoTMR in the sparse
+dense format of their implementation. Table 7 reports TM2n
+format.
+
+processor.
+   The FPTM readout is sparse. On 19 of the 20 datasets, an RvFTM clause
+includes 22.1 to 37.2 literals on average (Supplementary Table S4). On CUB
+birds, with about 37 training images per class, a clause includes 53.7 literals
+on average, and RvFTM stores 1.1 million literals, or 2,167 KB.
+   Fig. 4 shows the accuracy and literal count of the three FPTM models
+on Fashion-MNIST for 20, 200 and 512 clauses per class.                                   At every literal
+count, RvFTM and RvFTM-H are more accurate than the FPTM on pixels.
+With seed 1, RvFTM with 20 clauses per class reaches 89.64% with 36.6
+thousand literals. The FPTM on pixels reaches 89.48% with 200 clauses per
+class and 49.3 thousand literals, and 89.27% with 512 clauses per class and
+121.9 thousand literals.
+
+
+6.4. Doubled clause budget and sparse format
+   The vanilla TM above uses the same number of clauses per class as the
+FPTM. Table 7 gives TMR twice the clauses per class of RvFTM on all 20
+                                       2n
+datasets. The table also reports TMR and the CoTMR of Table 3 in the
+                                                             2n
+sparse format, from their included literals. RvFTM exceeds TMR on all 20
+
+
+
+                                                            20
+                                              FPTM            RvFTM           RvFTM-H
+
+                                  91.5
+
+              Test accuracy (%)   91.0
+
+                                  90.5
+
+                                  90.0
+
+                                  89.5
+
+                                  89.0
+
+                                  88.5
+
+
+                                         40    50              70             100       130
+                                              Included literals (×103, log scale)
+
+
+
+Figure 4: Fashion-MNIST test accuracy versus the number of included literals, for 20, 200
+and 512 clauses per class, seed 1. All models train for 100 epochs. The 20 clause models
+use L = 150 and LF = 75, and the 512 clause models use T = 32.
+
+                                                            2n
+datasets, by 14.1% on average. In the same sparse format, TMR needs 2.7×
+the memory of RvFTM as a geometric mean (1.06× to 10.6× per dataset),
+and CoTMR needs 1.7× (0.80× to 2.7×). In the sparse format, the memory
+of the FPTM and the vanilla TM follows the number of included literals,
+and CoTMR adds one 32 bit weight per clause and class. With 8 bit weights
+and 8 bit reservoir parameters, CoTMR needs 1.31× the memory of RvFTM
+as a geometric mean and is smaller on 6 datasets. RvFTM thus combines
+the highest mean TM accuracy with the smallest geometric mean memory
+among the TMs of Table 7 in the 32 bit sparse format.
+
+
+6.5. Comparison with published results on Fashion-MNIST
+    Table 8 lists published results on Fashion-MNIST. RvFTM and RvFTM-
+H exceed the echo state network classiers of Table 8.                              The convolutional
+CoTM with 50 clauses per class and the 65 nm convolutional CoTM chip are
+3.3% and 5.6% less accurate than RvFTM. The other published TM results
+exceed RvFTM by 1.1% to 4.6%. Table 8 lists their settings. RvFTM uses
+one reservoir conguration for all 20 datasets, 100 training epochs and no
+augmentation. With 20 clauses per class and seed 1, RvFTM reaches 89.64%
+with a model memory of 101 KB, including the reservoir and the thresholds.
+
+
+
+
+                                                         21
+Table 7: Doubled clause budget on the reservoir bits. TM2n
+                                                        R is the vanilla TM with twice
+the clauses of RvFTM per class (2n = 200, 400 for Fashion-MNIST), T = 50 (100 for
+Fashion-MNIST) and s = 10, and trains for 100 epochs. CoTMR is the model of Table 3.
+Accuracy in %, memory in KB, including the reservoir and thresholds.
+                               RvFTM                 TM2n
+                                                       R                  CoTMR
+
+           Dataset           Acc. Sparse     Acc. Sparse    Dense   Acc. Sparse Dense
+
+           Fashion-MNIST     90.11     130   76.84   1,384  3,404 87.65      165   1,794
+           PlantVillage      89.12     270   57.26   1,144  8,768 74.87      391   2,634
+           Fruits-360        93.13   1,017   51.85   7,890 30,129 93.22    1,193   3,360
+           Magnetic tile     96.13      84   75.78     210  1,418 93.63      145   2,384
+           Sign digits       88.92     102   75.22     146  2,337 89.08      175   2,415
+           Face mask         96.01      52   89.69      81    499 94.99       98   2,352
+           Pavement types    54.93      93   46.67     682  2,337 52.67      248   2,415
+           Oxford-IIIT Pet   12.77     247   10.99     313  8,538 11.83      387   2,626
+           Animals (6)       62.19      71   49.83     122  1,418 54.78      131   2,384
+           CUB birds          3.88   2,167    2.55   3,565 45,748  4.10    1,730   3,891
+           Carbon defects    59.33      57   56.67      60    729 62.00       99   2,360
+           Brain MRI         96.29      64   72.87     136    959 95.53      112   2,368
+           Intel scenes      66.46      72   56.37     158  1,418 62.28      133   2,384
+           EuroSAT           71.07      91   54.78     509  2,337 65.43      204   2,415
+           Malaria cells     81.52      49   74.72     186    499 79.97      103   2,352
+           Concrete crack    98.19      52   89.96     127    499 97.75       95   2,352
+           GTSRB             83.56     281   47.00   1,995  9,916 78.51      450   2,673
+           Weather           87.50      65   78.27     117    959 87.05      139   2,368
+           HAM10000          72.07      79   61.06     170  1,648 70.70      171   2,391
+           FER-2013          45.50      71   39.04     114  1,648 38.47      134   2,391
+
+
+
+
+6.6. Discussion
+   The results support three observations. First, a xed random reservoir
+is an eective input representation for TMs. It improves the accuracy of all
+three TM types on most datasets, without training the reservoir.                           Second,
+among the readouts of the same reservoir bits, the FPTM reaches a higher
+mean accuracy than logistic regression with a logic based model that stores
+no real valued weights. Third, in the sparse format the memory of the FPTM
+and the vanilla TM follows the number of included literals rather than the
+                                 2n
+input width. In that format, TMR and CoTMR need 2.7× and 1.7× the
+memory of RvFTM as a geometric mean.
+
+
+Outlook: xed front end. The reservoir and the readout are separate stages.
+The reservoir is a xed recurrent system driven by the image columns.
+Photonic reservoirs realize xed recurrent dynamics with delayed feedback
+loops [22, 7678] and with multiple light scattering [75], and physical reser-
+voirs are an active eld [21]. A physical realization of the RvFTM reservoir
+would compute the lter responses, the recurrence and the pooling in the
+
+
+                                                22
+Table 8: Fashion-MNIST accuracy of published TM and reservoir computing classiers
+and of RvFTM. Peak accuracy is the highest test accuracy over the training epochs. The
+RvFTM values are means over three seeds.
+  Model                      Setting                                   Accuracy (%)
+  CTM [13]                    convolutional clauses, peak accuracy             91.5
+  Convolutional CoTM [14]     50 clauses per class, mean accuracy             86.79
+  Convolutional CoTM [14]     8000 clauses per class, mean accuracy           91.18
+  Convolutional     CoTM      128 clauses, 65 nm                              84.54
+  chip [12]
+  CTM         with   Drop     convolutional clauses                            92.5
+  Clause [73]
+  TM Composite [15]           team of specialized TMs                          93.0
+  FPTM [16]                   2 clauses per class, convolutional              92.18
+                              booleanization, 1000 epochs, peak ac-
+                              curacy
+  FPTM [16]                   20 clauses per class, convolutional             93.19
+                              booleanization, 1000 epochs, peak ac-
+                              curacy
+  FPTM [16]                   8000 clauses per class, augmentation            94.68
+  ESN [104]                   20,000 units                                    88.70
+  Multi reservoir ESN [104]   20 × 1000 units                                 89.13
+  RvFTM (this work)           200 clauses per class, 100 epochs,              90.11
+                              no augmentation, validation selected
+                              epoch
+  RvFTM-H (this work)         200 clauses per class, 100 epochs,              90.77
+                              no augmentation, validation selected
+                              epoch
+  RvFTM (this work)           same, peak accuracy                             90.46
+  RvFTM-H (this work)         same, peak accuracy                             91.12
+
+
+front end, and compare each state with its three thresholds at the boundary.
+For a 32 × 32 × 3 image, 4704 reservoir bits, or 588 bytes, would then enter
+the readout, against 3072 bytes of 8 bit pixels. The 21.5 KB of lter weights,
+recurrent weights and biases would leave the digital memory, and the digital
+side would store the 18.4 KB of thresholds and the clause lists, which suits
+Tsetlin machine hardware [9, 12]. Since one reservoir conguration serves all
+20 datasets, a single front end could serve many tasks, and each task would
+change only the digital readout.
+
+
+
+
+                                         23
+7. Conclusion
+
+   This paper presented the Reservoir Fuzzy-Pattern Tsetlin Machine.       A
+xed echo state reservoir and a thermometer code turn images into bits, and a
+Fuzzy-Pattern Tsetlin Machine learns logic rules over them. Only the readout
+is trained. One reservoir conguration serves 20 image datasets. Compared
+with ve baseline Tsetlin machines on the same pixel and reservoir encodings,
+RvFTM is the most accurate on 16 datasets. It improves the Fuzzy-Pattern
+Tsetlin Machine on thermometer coded pixels by 7.1% on average. Its mean
+accuracy exceeds that of logistic regression on the same reservoir bits by
+1.23%.    With twice the clauses of RvFTM, the vanilla Tsetlin machine on
+the same reservoir bits is 14.1% less accurate on average and needs 2.7× the
+memory of RvFTM in the same sparse format. Future work will realize the
+xed reservoir in optics and pair it with a digital Tsetlin machine readout.
+
+
+
+CRediT authorship contribution statement
+
+Harel Shrot: Software, Validation, Investigation, Writing (original draft).
+Leonid Yavits: Conceptualization, Methodology, Software, Investigation,
+Supervision, Writing (original draft, review and editing).
+
+
+
+Funding
+
+   This research did not receive any specic grant from funding agencies in
+the public, commercial, or not-for-prot sectors.
+
+
+
+Declaration of competing interest
+
+   The authors declare that they have no known competing nancial inter-
+ests or personal relationships that could have appeared to inuence the work
+reported in this paper.
+
+
+
+Data availability
+
+   All datasets are public. Table 2 cites the dataset publications where they
+exist.   The training and evaluation code is available at https://github.
+com/leonid-yavits/Reservoir-FTM. The result logs are available from the
+corresponding author on reasonable request.
+
+
+
+
+                                     24
+Declaration of generative AI and AI-assisted technologies in the
+writing process
+
+  AI was used in preparation of this work.
+
+
+
+References
+
+ [1] C. Banbury, V. J. Reddi, P. Torelli, N. Jeries, C. Kiraly, J. Holleman,
+     P. Montino, D. Kanter, P. Warden, D. Pau, et al., MLPerf Tiny bench-
+     mark, in: Proceedings of the Neural Information Processing Systems
+     Track on Datasets and Benchmarks, Vol. 1, 2021.
+
+
+ [2] I. Hubara, M. Courbariaux, D. Soudry, R. El-Yaniv, Y. Bengio, Bina-
+     rized neural networks, in: Advances in Neural Information Processing
+     Systems 29 (NIPS), 2016, pp. 41074115.
+
+
+ [3] M. Rastegari, V. Ordonez, J. Redmon, A. Farhadi, XNOR-Net: Im-
+     ageNet classication using binary convolutional neural networks, in:
+     European Conference on Computer Vision (ECCV), Vol. 9908 of Lec-
+     ture Notes in Computer Science, Springer, 2016, pp. 525542.       doi:
+     10.1007/978-3-319-46493-0_32.
+ [4] J. Chang, V. Sitzmann, X. Dun, W. Heidrich, G. Wetzstein, Hybrid
+     optical-electronic convolutional neural networks with optimized dirac-
+     tive optics for image classication, Scientic Reports 8 (2018) 12324.
+     doi:10.1038/s41598-018-30619-y.
+ [5] D. Mengu, Y. Luo, Y. Rivenson, A. Ozcan, Analysis of diractive op-
+     tical neural networks and their integration with electronic neural net-
+     works, IEEE Journal of Selected Topics in Quantum Electronics 26 (1)
+     (2020) 3700114. doi:10.1109/JSTQE.2019.2921376.
+
+
+ [6] O.-C. Granmo, The Tsetlin machine: A game theoretic bandit driven
+     approach to optimal pattern recognition with propositional logic, arXiv
+     preprint arXiv:1804.01508 (2018). doi:10.48550/arXiv.1804.01508.
+
+
+ [7] M. L. Tsetlin, On the behavior of nite automata in random media,
+     Avtomatika i Telemekhanika 22 (10) (1961).
+
+
+ [8] K. S. Narendra, M. A. L. Thathachar, Learning Automata: An Intro-
+     duction, Prentice Hall, Englewood Clis, NJ, 1989.
+
+
+                                    25
+ [9] A. Wheeldon, R. Shak, T. Rahman, J. Lei, A. Yakovlev, O.-C.
+    Granmo, Learning automata based energy-ecient AI hardware design
+    for IoT applications, Philosophical Transactions of the Royal Society
+    A 378 (2182) (2020) 20190593. doi:10.1098/rsta.2019.0593.
+
+
+[10] J. Lei, A. Wheeldon, R. Shak, A. Yakovlev, O.-C. Granmo, From
+    arithmetic to logic based AI: a comparative analysis of neural net-
+    works and Tsetlin machine,      in:   27th IEEE International Confer-
+    ence on Electronics, Circuits and Systems (ICECS), 2020, pp. 14.
+    doi:10.1109/ICECS49266.2020.9294877.
+[11] S. Maheshwari, T. Rahman, R. Shak, A. Yakovlev, A. Raev, L. Jiao,
+    O.-C. Granmo, REDRESS: generating compressed models for edge in-
+    ference using Tsetlin machines, IEEE Transactions on Pattern Analysis
+    and Machine Intelligence 45 (9) (2023) 1115211168.     doi:10.1109/
+    TPAMI.2023.3268415.
+[12] S. A. Tunheim, Y. Zheng, L. Jiao, R. Shak, A. Yakovlev, O.-C.
+    Granmo, An all-digital 8.6-nJ/frame 65-nm Tsetlin machine image clas-
+    sication accelerator, IEEE Transactions on Circuits and Systems I:
+    Regular Papers (2026). doi:10.1109/TCSI.2025.3586698.
+
+
+[13] O.-C. Granmo,   S. Glimsdal,    L. Jiao,   M. Goodwin,   C. W. Om-
+    lin, G. T. Berge, The convolutional Tsetlin machine, arXiv preprint
+    arXiv:1905.09688 (2019). doi:10.48550/arXiv.1905.09688.
+
+
+[14] S. Glimsdal, O.-C. Granmo, Coalesced multi-output Tsetlin machines
+    with clause sharing, arXiv preprint arXiv:2108.07594 (2021). doi:10.
+    48550/arXiv.2108.07594.
+[15] O.-C. Granmo, TMComposites: Plug-and-play collaboration between
+    specialized Tsetlin machines, arXiv preprint arXiv:2309.04801 (2023).
+    doi:10.48550/arXiv.2309.04801.
+[16] A.   Hnilov,   Fuzzy-pattern    Tsetlin    machine,   arXiv   preprint
+    arXiv:2508.08350 (2025). doi:10.48550/arXiv.2508.08350.
+
+
+[17] O.-C. Granmo, Y. Abdelwahab, P.-A. Andersen, K. A. K. Borgersen,
+    P. F. A. Clarke, K. Dumbre, Y. Grønningsæter, V. Halenka, R. Helin,
+    L. Jiao, A. Khalid, R. Omslandseter, R. Saha, M. Shende, X. Zhang,
+
+
+
+                                    26
+    The Tsetlin machine goes deep:       logical learning and reasoning with
+    graphs, arXiv preprint arXiv:2507.14874 (2025).
+
+
+[18] H. Jaeger, The echo state approach to analysing and training recur-
+    rent neural networks, GMD Report 148, German National Research
+    Center for Information Technology (2001).
+
+
+[19] W. Maass, T. Natschläger, H. Markram, Real-time computing with-
+    out stable states: A new framework for neural computation based on
+    perturbations, Neural Computation 14 (11) (2002) 25312560.        doi:
+    10.1162/089976602760407955.
+[20] M. Luko²evi£ius, H. Jaeger, Reservoir computing approaches to recur-
+    rent neural network training, Computer Science Review 3 (3) (2009)
+    127149. doi:10.1016/j.cosrev.2009.03.005.
+
+
+[21] G. Tanaka, T. Yamane, J. B. Héroux, R. Nakane, N. Kanazawa,
+    S. Takeda, H. Numata, D. Nakano, A. Hirose, Recent advances in
+    physical reservoir computing: A review, Neural Networks 115 (2019)
+    100123. doi:10.1016/j.neunet.2019.03.005.
+
+
+[22] L. Appeltant, M. C. Soriano, G. Van der Sande, J. Danckaert, S. Mas-
+    sar, J. Dambre, B. Schrauwen, C. R. Mirasso, I. Fischer, Information
+    processing using a single dynamical node as complex system, Nature
+    Communications 2 (2011) 468. doi:10.1038/ncomms1476.
+
+
+[23] K. Vandoorne, P. Mechet, T. Van Vaerenbergh, M. Fiers, G. Morthier,
+    D. Verstraeten, B. Schrauwen, J. Dambre, P. Bienstman, Experimen-
+    tal demonstration of reservoir computing on a silicon photonics chip,
+    Nature Communications 5 (2014) 3541. doi:10.1038/ncomms4541.
+
+
+[24] G. Wetzstein, A. Ozcan, S. Gigan, S. Fan, D. Englund, M. Solja£i¢,
+    C. Denz, D. A. B. Miller, D. Psaltis, Inference in articial intelligence
+    with deep optics and photonics, Nature 588 (7836) (2020) 3947. doi:
+    10.1038/s41586-020-2973-6.
+[25] M. L. Tsetlin, Finite automata and models of simple forms of be-
+    haviour, Russian Mathematical Surveys 18 (4) (1963) 127.          doi:
+    10.1070/RM1963v018n04ABEH001139.
+
+
+
+                                    27
+[26] X. Zhang, L. Jiao, O.-C. Granmo, M. Goodwin, On the convergence of
+    Tsetlin machines for the IDENTITY- and NOT operators, IEEE Trans-
+    actions on Pattern Analysis and Machine Intelligence 44 (10) (2022)
+    63456359. doi:10.1109/TPAMI.2021.3085591.
+
+
+[27] L. Jiao, X. Zhang, O.-C. Granmo, K. D. Abeyrathna, On the conver-
+    gence of Tsetlin machines for the XOR operator, IEEE Transactions
+    on Pattern Analysis and Machine Intelligence 45 (5) (2023) 60726085.
+
+
+[28] X. Zhang, L. Jiao, O.-C. Granmo, Convergence analysis of Tsetlin ma-
+    chines under noise-free and noisy training conditions: from 2 bits to k
+    bits, in: International Conference on Learning Representations (ICLR),
+    2026.
+
+
+[29] Y. Rudin, M. Yemini, O. Keren, A. Fish, TRIPOD: three-action learn-
+    ing automaton for Tsetlin machine learning, International Journal
+    of Systems Science, in press (2026).      doi:10.1080/00207721.2026.
+    2674268.
+[30] N. Elmisadr, M.-B. Belaid, A. Yazidi, Stochastic and deterministic pro-
+    cesses in asymmetric Tsetlin machine, Frontiers in Articial Intelligence
+    8 (2025) 1377944. doi:10.3389/frai.2025.1377944.
+
+
+[31] R. Helin, O.-C. Granmo, M. K. Shende, L. Jiao, V. I. Zadorozhny,
+    K. G. Dumbre, R. Shak, A. Yakovlev, Uncertainty quantication in
+    the Tsetlin machine, arXiv preprint arXiv:2507.04175 (2025).
+
+
+[32] S. Kundu, S. S. Patkar, S. M. Mishra, G. Trivedi, F. Merchant, A com-
+    prehensive review of Tsetlin machines: concepts, applications, analysis,
+    and the future, IEEE Internet of Things Journal 13 (10) (2026) 20105
+    20127. doi:10.1109/JIOT.2026.3665145.
+
+
+[33] K. D. Abeyrathna, O.-C. Granmo, X. Zhang, L. Jiao, M. Goodwin,
+    The regression Tsetlin machine: a novel approach to interpretable non-
+    linear regression, Philosophical Transactions of the Royal Society A
+    378 (2164) (2020) 20190165. doi:10.1098/rsta.2019.0165.
+
+
+[34] K. D. Abeyrathna, O.-C. Granmo, M. Goodwin, Extending the Tsetlin
+    machine    with   integer-weighted   clauses   for   increased   interpretabil-
+    ity, IEEE Access 9 (2021) 82338248.           doi:10.1109/ACCESS.2021.
+    3049569.
+
+                                    28
+[35] R. Saha, O.-C. Granmo, V. I. Zadorozhny, M. Goodwin, A relational
+    Tsetlin machine with applications to natural language understanding,
+    Journal of Intelligent Information Systems 59 (1) (2022) 121148. doi:
+    10.1007/s10844-021-00682-5.
+[36] K. D. Abeyrathna, B. Bhattarai, M. Goodwin, S. R. Gorji, O.-C.
+    Granmo, L. Jiao, R. Saha, R. K. Yadav, Massively parallel and asyn-
+    chronous Tsetlin machine architecture supporting almost constant-time
+    scaling, in: Proceedings of the 38th International Conference on Ma-
+    chine Learning (ICML), Vol. 139 of PMLR, 2021, pp. 1020.
+
+
+[37] S. R. Gorji, O.-C. Granmo, S. Glimsdal, J. Edwards, M. Goodwin,
+    Increasing the inference and learning speed of Tsetlin machines with
+    clause indexing, in: International Conference on Industrial, Engineer-
+    ing and Other Applications of Applied Intelligent Systems (IEA/AIE),
+    2020, pp. 695708.
+
+
+[38] B. Bhattarai, O.-C. Granmo, L. Jiao, P.-A. Andersen, S. A. Tunheim,
+    R. Shak, A. Yakovlev, Contracting Tsetlin machine with absorbing
+    automata, arXiv preprint arXiv:2310.11481 (2023).
+
+
+[39] S.   Østby,   T.   M.   Brambo,   S.     Glimsdal,     The   sparse   Tsetlin   ma-
+    chine:    sparse    representation      with   active   literals,   arXiv   preprint
+    arXiv:2405.02375 (2024).
+
+
+[40] K. D. Abeyrathna, O.-C. Granmo, M. Goodwin, Adaptive sparse rep-
+    resentation of continuous input for Tsetlin machines based on stochas-
+    tic searching on the line, Electronics 10 (17) (2021) 2107.                      doi:
+    10.3390/electronics10172107.
+[41] R. Seraj, J. Sharma, O.-C. Granmo, Tsetlin machine for solving contex-
+    tual bandit problems, in: Advances in Neural Information Processing
+    Systems (NeurIPS), Vol. 35, 2022.
+
+
+[42] A. Abouzeid, O.-C. Granmo, M. Goodwin, C. Webersik, Label-critic
+    Tsetlin machine:         a novel self-supervised learning scheme for inter-
+    pretable clustering, in: International Symposium on the Tsetlin Ma-
+    chine (ISTM), 2022, pp. 4148.
+
+
+[43] O. Tarasyuk, A. Gorbenko, A. Yakovlev, R. Shak, Multi-layer Tsetlin
+    machine: architecture and performance evaluation, in: International
+
+
+                                         29
+    Symposium on the Tsetlin Machine (ISTM), 2024.          doi:10.1109/
+    ISTM62799.2024.10931518.
+[44] S. H. S. Qi, J. Chauhan, G. V. Merrett, J. Hare, FedTM: Memory and
+    communication ecient federated learning with Tsetlin machine, in:
+    International Symposium on the Tsetlin Machine (ISTM), 2023.
+
+
+[45] S. H. S. Qi, J. Chauhan, G. V. Merrett, J. Hare, FedTMOS: E-
+    cient one-shot federated learning with Tsetlin machine, in:   Interna-
+    tional Conference on Learning Representations (ICLR), 2025.
+
+
+[46] Y. Rudin, O. Keren, M. Yemini, A. Fish, Autonomous collaborative
+    learning among an ensemble of Tsetlin machines with consensus-based
+    inference, arXiv preprint arXiv:2607.20124 (2026).
+
+
+[47] K. D. Abeyrathna, A. A. O. Abouzeid, B. Bhattarai, C. Giri, S. Glims-
+    dal, O.-C. Granmo, L. Jiao, R. Saha, J. Sharma, S. A. Tunheim,
+    X. Zhang, Building concise logical patterns by constraining Tsetlin ma-
+    chine clause size, in: Proceedings of the Thirty-Second International
+    Joint Conference on Articial Intelligence (IJCAI), 2023, pp. 3395
+    3403. doi:10.24963/ijcai.2023/378.
+
+
+[48] G. T. Berge, O.-C. Granmo, T. O. Tveit, M. Goodwin, L. Jiao, B. V.
+    Matheussen, Using the Tsetlin machine to learn human-interpretable
+    rules for high-accuracy text categorization with medical applications,
+    IEEE Access 7 (2019) 115134115146.      doi:10.1109/ACCESS.2019.
+    2935416.
+[49] R. K. Yadav, L. Jiao, O.-C. Granmo, M. Goodwin, Human-level inter-
+    pretable learning for aspect-based sentiment analysis, in: Proceedings
+    of the AAAI Conference on Articial Intelligence, Vol. 35, 2021, pp.
+    1420314212. doi:10.1609/aaai.v35i16.17671.
+
+
+[50] B. Bhattarai, O.-C. Granmo, L. Jiao, ConvTextTM: An explainable
+    convolutional Tsetlin machine framework for text classication, in:
+    Language Resources and Evaluation Conference (LREC), 2022, pp.
+    37613770.
+
+
+[51] B. Bhattarai, O.-C. Granmo, L. Jiao, R. Yadav, J. Sharma, Tsetlin
+    machine embedding: representing words using logical expressions, in:
+
+
+
+                                   30
+    Findings of the Association for Computational Linguistics:              EACL
+    2024, 2024, pp. 15121522. doi:10.18653/v1/2024.findings-eacl.
+    103.
+[52] B.   Bhattarai,   O.-C.   Granmo,    L.   Jiao,   Word-level   human   inter-
+    pretable scoring mechanism for novel text detection using Tsetlin ma-
+    chines, Applied Intelligence 52 (2022) 1746517489.             doi:10.1007/
+    s10489-022-03281-1.
+[53] J. Lei, T. Rahman, R. Shak, A. Wheeldon, A. Yakovlev, O.-C.
+    Granmo, F. Kawsar, A. Mathur, Low-power audio keyword spotting
+    using Tsetlin machines, Journal of Low Power Electronics and Appli-
+    cations 11 (2) (2021) 18. doi:10.3390/jlpea11020018.
+
+
+[54] C. D. Blakely, O.-C. Granmo, Closed-form expressions for global and
+    local interpretation of Tsetlin machines, in: Advances and Trends in
+    Articial Intelligence. Articial Intelligence Practices (IEA/AIE 2021),
+    Vol. 12798 of Lecture Notes in Computer Science, Springer, 2021, pp.
+    158172. doi:10.1007/978-3-030-79457-6_14.
+
+
+[55] R. Shak, A. Wheeldon, A. Yakovlev, Explainability and dependability
+    analysis of learning automata based AI hardware, in: IEEE 26th Inter-
+    national Symposium on On-Line Testing and Robust System Design
+    (IOLTS), 2020, pp. 14. doi:10.1109/IOLTS50870.2020.9159725.
+
+
+[56] A. Wheeldon, A. Yakovlev, R. Shak, Self-timed reinforcement learning
+    using Tsetlin machine, in:     27th IEEE International Symposium on
+    Asynchronous Circuits and Systems (ASYNC), 2021, pp. 4047. doi:
+    10.1109/ASYNC48570.2021.00014.
+[57] A. Wheeldon, A. Yakovlev, R. Shak, J. Morris, Low-latency asyn-
+    chronous logic design for inference at the edge, in: Design, Automa-
+    tion and Test in Europe Conference (DATE), 2021, pp. 370373.
+    doi:10.23919/DATE51398.2021.9474126.
+[58] A. Bakar, T. Rahman, A. Montanari, J. Lei, R. Shak, F. Kawsar,
+    Logic-based intelligence for batteryless sensors, in: International Work-
+    shop on Mobile Computing Systems and Applications (HotMobile),
+    2022. doi:10.1145/3508396.3512870.
+
+
+
+
+                                     31
+[59] A. Bakar, T. Rahman, R. Shak, F. Kawsar, A. Montanari, Adaptive
+    intelligence for batteryless sensors using software-accelerated Tsetlin
+    machines, in: ACM Conference on Embedded Networked Sensor Sys-
+    tems (SenSys), 2022, pp. 236249. doi:10.1145/3560905.3568512.
+
+
+[60] O. Ghazal, S. Singh, T. Rahman, S. Yu, Y. Zheng, D. Balsamo,
+    S. Patkar, F. Merchant, F. Xia, A. Yakovlev, R. Shak, IMBUE: in-
+    memory boolean-to-current inference architecture for Tsetlin machines,
+    in: IEEE/ACM International Symposium on Low Power Electronics
+    and Design (ISLPED), 2023, pp. 16.       doi:10.1109/ISLPED58423.
+    2023.10244315.
+[61] O. Ghazal, T. Lan, S. Ojukwu, K. Krishnamurthy, A. Yakovlev,
+    R. Shak, In-memory learning automata architecture using Y-Flash
+    cell, in:   International Symposium on the Tsetlin Machine (ISTM),
+    2024.
+
+
+[62] O. Ghazal,    W. Wang,   S. Kvatinsky,   F. Merchant,    A. Yakovlev,
+    R. Shak, IMPACT: In-memory computing architecture based on Y-
+    Flash technology for coalesced Tsetlin machine inference, Philosophical
+    Transactions of the Royal Society A (2025). doi:10.1098/rsta.2023.
+    0393.
+[63] H. Shrot, Y. Rudin, A. Fish, L. Yavits, AP(TM): Associative processor
+    based Tsetlin machine, Expert Systems with Applications (2026).
+
+
+[64] S. A. Tunheim, L. Jiao, R. Shak, A. Yakovlev, O.-C. Granmo, Convo-
+    lutional Tsetlin machine-based training and inference accelerator for 2-
+    D pattern classication, Microprocessors and Microsystems 103 (2023)
+    104949. doi:10.1016/j.micpro.2023.104949.
+
+
+[65] S. A. Tunheim, L. Jiao, R. Shak, A. Yakovlev, O.-C. Granmo, Tsetlin
+    machine-based image classication FPGA accelerator with on-device
+    training, IEEE Transactions on Circuits and Systems I: Regular Papers
+    72 (2) (2025) 830843. doi:10.1109/TCSI.2024.3519191.
+
+
+[66] S. Prescott, A. Wheeldon, R. Shak, T. Rahman, A. Yakovlev, O.-C.
+    Granmo, An FPGA architecture for online learning using the Tsetlin
+    machine, arXiv preprint arXiv:2306.01027 (2023).
+
+
+
+
+                                   32
+[67] G. Mao, T. Rahman, S. Maheshwari, B. Pattison, Z. Shao, R. Shak,
+    A. Yakovlev, Dynamic Tsetlin machine accelerators for on-chip training
+    using FPGAs, IEEE Transactions on Circuits and Systems I: Regular
+    Papers 72 (11) (2025) 69626975. doi:10.1109/TCSI.2025.3564875.
+
+
+[68] T. Rahman, G. Mao, B. Pattison, S. Maheshwari, M. Sartori, A. Wheel-
+    don, R. Shak, A. Yakovlev, Runtime tunable Tsetlin machines for
+    edge inference on eFPGAs, in: IEEE Sensors Applications Symposium
+    (SAS), 2025. doi:10.1109/SAS65169.2025.11105163.
+
+
+[69] Y. Rudin, O. Keren, M. Yemini, A. Fish, Hardware implementation of
+    an adaptive nite state machine utilizing Tsetlin machine, in: Interna-
+    tional Symposium on the Tsetlin Machine (ISTM), 2024, pp. 18.
+
+
+[70] R. Cheng, D. Vasudevan, C. Kirst, Super-Tsetlin:     Superconducting
+    Tsetlin machines, IEEE Transactions on Applied Superconductivity
+    34 (3) (2024) 112.
+
+
+[71] T.   Lan,   R.   Shak,   A.   Yakovlev,   Event-driven   digital-time-
+    domain inference architectures for Tsetlin machines, arXiv preprint
+    arXiv:2511.09527 (2025).
+
+
+[72] S. Duan, M. L. L. Sartori, R. Shak, A. Yakovlev, TsetlinWiSARD:
+    On-chip training of weightless neural networks using Tsetlin automata
+    on FPGAs, arXiv preprint arXiv:2603.24186 (2026).
+
+
+[73] J. Sharma, R. K. Yadav, O.-C. Granmo, L. Jiao, Drop clause: Enhanc-
+    ing performance, robustness and pattern recognition capabilities of the
+    Tsetlin machine, in: Proceedings of the AAAI Conference on Articial
+    Intelligence, Vol. 37, 2023. doi:10.1609/aaai.v37i11.26588.
+
+
+[74] Y. Grønningsæter, H. S. Smørvik, O.-C. Granmo, An optimized tool-
+    box for advanced image processing with Tsetlin machine composites,
+    in:   International Symposium on the Tsetlin Machine (ISTM), 2024,
+    pp. 18. doi:10.1109/ISTM62799.2024.10931429.
+
+
+[75] M. Rafayelyan, J. Dong, Y. Tan, F. Krzakala, S. Gigan, Large-scale op-
+    tical reservoir computing for spatiotemporal chaotic systems prediction,
+    Physical Review X 10 (4) (2020) 041037. doi:10.1103/PhysRevX.10.
+    041037.
+
+                                    33
+[76] L. Larger, M. C. Soriano, D. Brunner, L. Appeltant, J. M. Gutierrez,
+    L. Pesquera, C. R. Mirasso, I. Fischer, Photonic information processing
+    beyond Turing: an optoelectronic implementation of reservoir comput-
+    ing, Optics Express 20 (3) (2012) 32413249.      doi:10.1364/OE.20.
+    003241.
+[77] Y. Paquot, F. Duport, A. Smerieri, J. Dambre, B. Schrauwen, M. Hael-
+    terman, S. Massar, Optoelectronic reservoir computing, Scientic Re-
+    ports 2 (2012) 287. doi:10.1038/srep00287.
+
+
+[78] F. Duport, B. Schneider, A. Smerieri, M. Haelterman, S. Massar, All-
+    optical reservoir computing, Optics Express 20 (20) (2012) 22783
+    22795. doi:10.1364/OE.20.022783.
+
+
+[79] C. Gallicchio, A. Micheli, L. Pedrelli, Deep reservoir computing:     a
+    critical experimental analysis, Neurocomputing 268 (2017) 8799. doi:
+    10.1016/j.neucom.2016.12.089.
+[80] C. Gallicchio, A. Micheli, L. Pedrelli, Design of deep echo state net-
+    works, Neural Networks 108 (2018) 3347.       doi:10.1016/j.neunet.
+    2018.08.002.
+[81] C. Gallicchio, A. Micheli, Echo state property of deep reservoir com-
+    puting networks, Cognitive Computation 9 (3) (2017) 337350.        doi:
+    10.1007/s12559-017-9461-9.
+[82] C. Gallicchio, A. Micheli, L. Silvestri, Local Lyapunov exponents of
+    deep echo state networks, Neurocomputing 298 (2018) 3445.          doi:
+    10.1016/j.neucom.2017.11.073.
+[83] C. Gallicchio, A. Micheli, Architectural richness in deep reservoir com-
+    puting, Neural Computing and Applications 35 (34) (2023) 24525
+    24542. doi:10.1007/s00521-021-06760-7.
+
+
+[84] C. Gallicchio, A. Micheli, Architectural and Markovian factors of echo
+    state networks, Neural Networks 24 (5) (2011) 440456. doi:10.1016/
+    j.neunet.2011.02.002.
+[85] A. Ceni, C. Gallicchio, Edge of stability echo state network, IEEE
+    Transactions on Neural Networks and Learning Systems 36 (4) (2025)
+    75557564. doi:10.1109/TNNLS.2024.3400045.
+
+
+                                    34
+[86] C. Gallicchio, Euler state networks:   Non-dissipative reservoir com-
+    puting, Neurocomputing 579 (2024) 127411. doi:10.1016/j.neucom.
+    2024.127411.
+[87] A. Ceni, C. Gallicchio, Residual echo state networks: Residual recur-
+    rent neural networks with stable dynamics and fast learning, Neuro-
+    computing 597 (2024) 127966. doi:10.1016/j.neucom.2024.127966.
+
+[88] C. Gallicchio, A. Micheli, Tree echo state networks, Neurocomputing
+    101 (2013) 319337. doi:10.1016/j.neucom.2012.08.017.
+
+[89] C. Gallicchio, A. Micheli, Deep reservoir neural networks for trees,
+    Information Sciences 480 (2019) 174193. doi:10.1016/j.ins.2018.
+    12.052.
+[90] F. M. Bianchi, C. Gallicchio, A. Micheli, Pyramidal reservoir graph
+    neural network, Neurocomputing 470 (2022) 389404.       doi:10.1016/
+    j.neucom.2021.04.131.
+[91] F. Palumbo, C. Gallicchio, R. Pucci, A. Micheli, Human activity recog-
+    nition using multisensor data fusion based on reservoir computing,
+    Journal of Ambient Intelligence and Smart Environments 8 (2) (2016)
+    87107. doi:10.3233/AIS-160372.
+
+[92] D. Bacciu, P. Barsocchi, S. Chessa, C. Gallicchio, A. Micheli, An ex-
+    perimental characterization of reservoir computing in ambient assisted
+    living applications, Neural Computing and Applications 24 (6) (2014)
+    14511464. doi:10.1007/s00521-013-1364-4.
+
+[93] J. R. Rodríguez-Ossorio, C. Gallicchio, A. Morán, I. Díaz Blanco, J. J.
+    Fuertes, M. Domínguez, Embedded deep reservoir computing for mod-
+    elling complex industrial systems, Integrated Computer-Aided Engi-
+    neering 33 (1) (2026) 5571. doi:10.1177/10692509251376129.
+
+[94] V. De Caro, C. Gallicchio, D. Bacciu, Continual adaptation of feder-
+    ated reservoirs in pervasive environments, Neurocomputing 556 (2023)
+    126638. doi:10.1016/j.neucom.2023.126638.
+
+[95] L. Cerina, M. D. Santambrogio, G. Franco, C. Gallicchio, A. Micheli,
+    EchoBay: Design and optimization of echo state networks under mem-
+    ory and time constraints, ACM Transactions on Architecture and Code
+    Optimization 17 (3) (2020) 22:122:24. doi:10.1145/3404993.
+
+
+                                    35
+ [96] C. Gallicchio, M. C. Soriano, Hardware friendly deep reservoir com-
+     puting, Neural Networks 193 (2026) 108079. doi:10.1016/j.neunet.
+     2025.108079.
+ [97] S. Wang, Y. Li, D. Wang, W. Zhang, X. Chen, D. Dong, S. Wang,
+     X. Zhang, P. Lin, C. Gallicchio, X. Xu, Q. Liu, K.-T. Cheng, Z. Wang,
+     D. Shang, M. Liu, Echo state graph neural networks with analogue
+     random resistive memory arrays, Nature Machine Intelligence 5 (2)
+     (2023) 104113. doi:10.1038/s42256-023-00609-5.
+
+
+ [98] D. J. Gauthier, E. Bollt, A. Grith, W. A. S. Barbosa, Next generation
+     reservoir computing, Nature Communications 12 (2021) 5564.                   doi:
+     10.1038/s41467-021-25801-2.
+ [99] Y.   Shen,   N.   C.   Harris,   S.   Skirlo,   M.   Prabhu,   T.    Baehr-Jones,
+     M. Hochberg, X. Sun, S. Zhao, H. Larochelle, D. Englund, M. Solja£i¢,
+     Deep learning with coherent nanophotonic circuits, Nature Photonics
+     11 (7) (2017) 441446. doi:10.1038/nphoton.2017.93.
+
+
+[100] X. Lin, Y. Rivenson, N. T. Yardimci, M. Veli, Y. Luo, M. Jarrahi,
+     A. Ozcan, All-optical machine learning using diractive deep neu-
+     ral networks, Science 361 (6406) (2018) 10041008.                   doi:10.1126/
+     science.aat8084.
+[101] Z. Tong, G. Tanaka, Reservoir computing with untrained convolutional
+     neural networks for image recognition, in:             Proceedings of the 24th
+     International Conference on Pattern Recognition (ICPR), 2018, pp.
+     12891294.
+
+
+[102] N. Schaetti, M. Salomon, R. Couturier, Echo state networks-based
+     reservoir computing for MNIST handwritten digits recognition, in:
+     Proc. IEEE Int. Conf. Computational Science and Engineering (CSE),
+     2016, pp. 484491. doi:10.1109/CSE-EUC-DCABES.2016.229.
+
+
+[103] A. Jalalvand, K. Demuynck, W. De Neve, J.-P. Martens, On the ap-
+     plication of reservoir computing networks for noisy image recognition,
+     Neurocomputing 277 (2018) 237248.               doi:10.1016/j.neucom.2016.
+     11.100.
+
+
+
+                                            36
+[104] E. J. López-Ortiz, M. Perea-Trigo, L. M. Soria-Morillo, J. A. Álvarez-
+      García, J. J. Vegas-Olmos, Energy-ecient edge and cloud image clas-
+      sication with multi-reservoir echo state network and data processing
+      units, Sensors 24 (11) (2024) 3640. doi:10.3390/s24113640.
+
+
+[105] A. Dempster, F. Petitjean, G. I. Webb, ROCKET: exceptionally fast
+      and accurate time series classication using random convolutional ker-
+      nels, Data Mining and Knowledge Discovery 34 (5) (2020) 14541495.
+      doi:10.1007/s10618-020-00701-z.
+[106] K. Jarrett, K. Kavukcuoglu, M. Ranzato, Y. LeCun, What is the best
+      multi-stage architecture for object recognition?, in: IEEE 12th Inter-
+      national Conference on Computer Vision (ICCV), 2009, pp. 21462153.
+      doi:10.1109/ICCV.2009.5459469.
+[107] A. Coates, A. Y. Ng, H. Lee, An analysis of single-layer networks in un-
+      supervised feature learning, in: Proceedings of the Fourteenth Interna-
+      tional Conference on Articial Intelligence and Statistics (AISTATS),
+      Vol. 15 of PMLR, 2011, pp. 215223.
+
+
+[108] A. Rahimi, B. Recht, Random features for large-scale kernel machines,
+      in:   Advances in Neural Information Processing Systems 20 (NIPS),
+      2007, pp. 11771184.
+
+
+[109] A. Saade, F. Caltagirone, I. Carron, L. Daudet, A. Drémeau, S. Gigan,
+      F. Krzakala, Random projections through multiple optical scattering:
+      approximating kernels at the speed of light, in:   IEEE International
+      Conference on Acoustics, Speech and Signal Processing (ICASSP),
+      2016, pp. 62156219. doi:10.1109/ICASSP.2016.7472872.
+
+
+[110] G.-B. Huang,    Q.-Y. Zhu,   C.-K. Siew,   Extreme learning machine:
+      Theory and applications, Neurocomputing 70 (13) (2006) 489501.
+      doi:10.1016/j.neucom.2005.12.126.
+[111] M. Pinna,    A. Ceni,   C. Gallicchio,   Randomized residual convolu-
+      tional neural networks, Computers and Electrical Engineering (2026)
+      111363doi:10.1016/j.compeleceng.2026.111363.
+
+
+[112] A. M. Saxe, P. W. Koh, Z. Chen, M. Bhand, B. Suresh, A. Y. Ng, On
+      random weights and unsupervised feature learning, in: Proceedings of
+      the 28th International Conference on Machine Learning (ICML), 2011.
+
+
+                                     37
+[113] D. Kleyko, E. P. Frady, M. Kheache, E. Osipov, Integer echo state net-
+      works: ecient reservoir computing for digital hardware, IEEE Trans-
+      actions on Neural Networks and Learning Systems 33 (4) (2022) 1688
+      1701. doi:10.1109/TNNLS.2020.3043309.
+
+
+[114] J. Lin, W.-M. Chen, Y. Lin, J. Cohn, C. Gan, S. Han, MCUNet: tiny
+      deep learning on IoT devices, in: Advances in Neural Information Pro-
+      cessing Systems 33 (NeurIPS), 2020.
+
+
+[115] J. Buckman, A. Roy, C. Rael, I. Goodfellow, Thermometer encoding:
+      One hot way to resist adversarial examples, in: International Confer-
+      ence on Learning Representations (ICLR), 2018.
+
+
+[116] H. Jaeger, M. Luko²evi£ius, D. Popovici, U. Siewert, Optimization and
+      applications of echo state networks with leaky-integrator neurons, Neu-
+      ral Networks 20 (3) (2007) 335352.       doi:10.1016/j.neunet.2007.
+      04.016.
+[117] M. Luko²evi£ius, A practical guide to applying echo state networks,
+      in: Neural Networks: Tricks of the Trade, Vol. 7700 of Lecture Notes
+      in Computer Science, Springer, 2012, pp. 659686.          doi:10.1007/
+      978-3-642-35289-8_36.
+[118] I. B. Yildiz, H. Jaeger, S. J. Kiebel, Re-visiting the echo state property,
+      Neural Networks 35 (2012) 19.          doi:10.1016/j.neunet.2012.07.
+      005.
+[119] A.     Hnilov,   FuzzyPatternTM:      reference   implementation   of   the
+      fuzzy-pattern     Tsetlin   machine,      https://github.com/BooBSD/
+      FuzzyPatternTM, accessed December 2026.
+[120] Centre for Articial Intelligence Research (CAIR), TMU: Tsetlin ma-
+      chine unied, https://github.com/cair/tmu, version 0.7.1, accessed
+      December 2026.
+
+
+[121] H. Xiao,     K. Rasul,   R. Vollgraf,    Fashion-MNIST: a novel image
+      dataset for benchmarking machine learning algorithms, arXiv preprint
+      arXiv:1708.07747 (2017). doi:10.48550/arXiv.1708.07747.
+
+
+
+
+                                       38
+[122] D. P. Hughes, M. Salathé, An open access repository of images on plant
+     health to enable the development of mobile disease diagnostics, arXiv
+     preprint arXiv:1511.08060 (2015). doi:10.48550/arXiv.1511.08060.
+
+
+[123] H. Mure³an, M. Oltean, Fruit recognition from images using deep learn-
+     ing, Acta Universitatis Sapientiae, Informatica 10 (1) (2018) 2642.
+     doi:10.2478/ausi-2018-0002.
+[124] Y. Huang, C. Qiu, K. Yuan, Surface defect saliency of magnetic
+     tile,    The Visual Computer 36 (1) (2020) 8596.          doi:10.1007/
+     s00371-018-1588-5.
+[125] A. Mavi, A new dataset and proposed convolutional neural network
+     architecture for classication of American sign language digits, arXiv
+     preprint arXiv:2011.08927 (2020). doi:10.48550/arXiv.2011.08927.
+
+
+[126] C.     Deb,   Face   mask   detection,   GitHub   repository,   https://
+     github.com/chandrikadeb7/Face-Mask-Detection,               accessed   De-
+     cember 2026.
+
+
+[127] K. de Moraes Vestena, S. P. Camboim, M. A. Brovelli, D. R. dos San-
+     tos, Investigating the performance of open-vocabulary classication al-
+     gorithms for pathway and surface material detection in urban environ-
+     ments, ISPRS International Journal of Geo-Information 13 (12) (2024)
+     422. doi:10.3390/ijgi13120422.
+
+
+[128] O. M. Parkhi, A. Vedaldi, A. Zisserman, C. V. Jawahar, Cats and dogs,
+     in:     IEEE Conference on Computer Vision and Pattern Recognition
+     (CVPR), 2012.
+
+
+[129] C. Wah, S. Branson, P. Welinder, P. Perona, S. Belongie, The Caltech-
+     UCSD birds-200-2011 dataset, Tech. Rep. CNS-TR-2011-001, Califor-
+     nia Institute of Technology (2011).
+
+
+[130] A. Silenzi, V. Castorani, S. Tomassini, N. Falcionelli, P. Contardo,
+     A. Bonci, A. F. Dragoni, P. Sernani, Quality control of carbon look
+     components via surface defect classication with deep neural networks,
+     Sensors 23 (17) (2023) 7607. doi:10.3390/s23177607.
+
+
+
+
+                                       39
+[131] M.    Nickparvar,     Brain     tumor     MRI     dataset,     Kaggle,
+     https://www.kaggle.com/datasets/masoudnickparvar/
+     brain-tumor-mri-dataset, accessed December 2026.
+[132] Intel, Intel image classication (natural scenes), Kaggle, https://www.
+     kaggle.com/datasets/puneet6060/intel-image-classification
+     (2018).
+
+
+[133] P. Helber, B. Bischke, A. Dengel, D. Borth, EuroSAT: A novel dataset
+     and deep learning benchmark for land use and land cover classication,
+     IEEE Journal of Selected Topics in Applied Earth Observations and
+     Remote Sensing 12 (7) (2019) 22172226. doi:10.1109/JSTARS.2019.
+     2918242.
+[134] S. Rajaraman, S. K. Antani, M. Poostchi, K. Silamut, M. A. Hos-
+     sain, R. J. Maude, S. Jaeger, G. R. Thoma, Pre-trained convolutional
+     neural networks as feature extractors toward improved malaria par-
+     asite detection in thin blood smear images, PeerJ 6 (2018) e4568.
+     doi:10.7717/peerj.4568.
+[135] Ç. F. Özgenel, Concrete crack images for classication, Mendeley Data,
+     V2 (2019). doi:10.17632/5y9wdsg2zt.2.
+
+
+[136] J. Stallkamp, M. Schlipsing, J. Salmen, C. Igel, Man vs. computer:
+     Benchmarking machine learning algorithms for trac sign recognition,
+     Neural Networks 32 (2012) 323332.       doi:10.1016/j.neunet.2012.
+     02.016.
+[137] G. Ajayi, Multi-class weather dataset for image classication, Mendeley
+     Data, V1 (2018). doi:10.17632/4drtyfjtfy.1.
+
+
+[138] P. Tschandl, C. Rosendahl, H. Kittler, The HAM10000 dataset, a large
+     collection of multi-source dermatoscopic images of common pigmented
+     skin lesions, Scientic Data 5 (2018) 180161.     doi:10.1038/sdata.
+     2018.161.
+[139] I. J. Goodfellow, D. Erhan, P. L. Carrier, A. Courville, M. Mirza,
+     B. Hamner, W. Cukierski, Y. Tang, D. Thaler, D.-H. Lee, et al., Chal-
+     lenges in representation learning: A report on three machine learning
+     contests, in: Neural Information Processing (ICONIP 2013), Vol. 8228
+
+
+
+                                     40
+      of Lecture Notes in Computer Science, Springer, 2013, pp. 117124.
+      doi:10.1007/978-3-642-42051-1_16.
+[140] F. Pedregosa, G. Varoquaux, A. Gramfort, V. Michel, B. Thirion,
+      O. Grisel, M. Blondel, P. Prettenhofer, R. Weiss, V. Dubourg, J. Van-
+      derplas, A. Passos, D. Cournapeau, M. Brucher, M. Perrot, É. Duch-
+      esnay, Scikit-learn: Machine learning in Python, Journal of Machine
+      Learning Research 12 (2011) 28252830.
+
+
+[141] F. Wilcoxon, Individual comparisons by ranking methods, Biometrics
+      Bulletin 1 (6) (1945) 8083.
+
+
+[142] J. Dem²ar, Statistical comparisons of classiers over multiple data sets,
+      Journal of Machine Learning Research 7 (2006) 130.
+
+
+
+
+                                      41
+

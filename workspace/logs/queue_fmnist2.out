@@ -1,0 +1,41 @@
+{'tag': 'fmnist_raw', 'cfg': 'c200', 'seed': 1, 'epochs': 15, 'wall_s': 137.5, 'best_val': '0.90083', 'epoch': '13', 'test_at_best_val': '0.88740', 'literals': '47511', 'train_s_to_epoch': '107.29', 'best_test_any_epoch': '0.89000', 'd': '3136'}
+best=F32k5p4L3
+{'tag': 'fmnist_raw_F32k5p4L3', 'cfg': 'c20', 'seed': 1, 'epochs': 30, 'wall_s': 72.1, 'best_val': '0.89317', 'epoch': '19', 'test_at_best_val': '0.88180', 'literals': '34712', 'train_s_to_epoch': '34.98', 'best_test_any_epoch': '0.88270', 'd': '3136'}
+{'tag': 'fmnist_res_F32k5p4L3', 'cfg': 'c20', 'seed': 1, 'epochs': 30, 'wall_s': 70.6, 'best_val': '0.90067', 'epoch': '21', 'test_at_best_val': '0.89700', 'literals': '35916', 'train_s_to_epoch': '36.90', 'best_test_any_epoch': '0.89750', 'd': '3456'}
+{'tag': 'fmnist_hyb_F32k5p4L3', 'cfg': 'c20', 'seed': 1, 'epochs': 30, 'wall_s': 107.6, 'best_val': '0.91100', 'epoch': '17', 'test_at_best_val': '0.89750', 'literals': '37442', 'train_s_to_epoch': '40.12', 'best_test_any_epoch': '0.90130', 'd': '6592'}
+{'tag': 'fmnist_raw_F32k5p4L3', 'cfg': 'c512', 'seed': 1, 'epochs': 30, 'wall_s': 619.3, 'best_val': '0.90617', 'epoch': '29', 'test_at_best_val': '0.89690', 'literals': '120646', 'train_s_to_epoch': '580.80', 'best_test_any_epoch': '0.90090', 'd': '3136'}
+{'tag': 'fmnist_res_F32k5p4L3', 'cfg': 'c512', 'seed': 1, 'epochs': 30, 'wall_s': 617.7, 'best_val': '0.91250', 'epoch': '18', 'test_at_best_val': '0.90380', 'literals': '123580', 'train_s_to_epoch': '397.52', 'best_test_any_epoch': '0.90640', 'd': '3456'}
+{'tag': 'fmnist_hyb_F32k5p4L3', 'cfg': 'c512', 'seed': 1, 'epochs': 30, 'wall_s': 836.2, 'best_val': '0.91800', 'epoch': '27', 'test_at_best_val': '0.90850', 'literals': '127781', 'train_s_to_epoch': '732.45', 'best_test_any_epoch': '0.91060', 'd': '6592'}
+{'tag': 'fmnist_hyb_F32k5p4L3', 'cfg': 'c200', 'seed': 1, 'epochs': 15, 'wall_s': 234.1, 'best_val': '0.91550', 'epoch': '14', 'test_at_best_val': '0.90840', 'literals': '50216', 'train_s_to_epoch': '179.69', 'best_test_any_epoch': '0.90840', 'd': '6592'}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 2.5160572292293182e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 3.646200141815825e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'fmnist_F32k5p4L3', 'readout': 'ridge_states', 'param': 0.1, 'val_acc': 0.8795, 'test_acc': 0.871, 'test_macroF1': 0.86904, 'fit_s': 2.3, 'd': 1152}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 8.935470141580026e-09.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 9.148687496463026e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'fmnist_F32k5p4L3', 'readout': 'ridge_bits', 'param': 10, 'val_acc': 0.8805, 'test_acc': 0.8782, 'test_macroF1': 0.87686, 'fit_s': 7.4, 'd': 3456}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 300 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=300).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+{'tag': 'fmnist_F32k5p4L3', 'readout': 'logreg_bits', 'param': 0.01, 'val_acc': 0.89217, 'test_acc': 0.8869, 'test_macroF1': 0.88615, 'fit_s': 90.1, 'd': 3456}
+/usr/local/lib/python3.13/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (60) reached and the optimization hasn't converged yet.
+  warnings.warn(
+{'tag': 'fmnist_F32k5p4L3', 'readout': 'mlp_states', 'param': 1024, 'val_acc': 0.89217, 'test_acc': 0.8923, 'test_macroF1': 0.89289, 'fit_s': 698.2, 'd': 1152}

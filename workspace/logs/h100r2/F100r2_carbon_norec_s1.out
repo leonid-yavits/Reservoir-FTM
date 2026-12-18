@@ -1,0 +1,1 @@
+{'tag': 'F100r2_carbon_norec_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 7.9, 'best_val': '0.62500', 'epoch': '95', 'test_at_best_val': '0.64000', 'literals': '8366', 'train_s_to_epoch': '5.02', 'best_test_any_epoch': '0.64000', 'd': '4704'}

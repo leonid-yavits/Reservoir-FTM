@@ -1,0 +1,1 @@
+{'tag': 'F100_signdigits_raw_s3', 'cfg': 'c100', 'seed': 3, 'epochs': 100, 'wall_s': 14.3, 'best_val': '0.84848', 'epoch': '95', 'test_at_best_val': '0.83863', 'literals': '33007', 'train_s_to_epoch': '10.62', 'best_test_any_epoch': '0.85330', 'd': '6144'}

@@ -1,0 +1,1 @@
+{"ds": "fruits360", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 3, "reservoir_s": 41.15221381187439, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}

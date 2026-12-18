@@ -1,0 +1,33 @@
+% requires \usepackage{xcolor}
+\begin{table*}[t]
+\centering
+\caption{Test accuracy (\%) on image datasets. Best result per dataset in red.}
+\label{tab:image_comparison}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccc}
+\hline
+Dataset & FPTM & RvFTM & RvFTM-H & TM & TM (res.) & CoTM & CoTM (res.) & RC (ridge) & LogReg (res.) \\
+\hline
+Fashion-MNIST & 88.74 & 90.02 & \textcolor{red}{\textbf{90.84}} & 73.78 & 74.70 & 85.69 & 86.71 & 87.10 & 88.69 \\
+PlantVillage & 74.38 & 87.13 & \textcolor{red}{\textbf{88.52}} & 43.96 & 54.11 & 55.52 & 68.31 & 69.64 & 85.93 \\
+Fruits-360 & 91.66 & 94.31 & 93.56 & 45.07 & 40.08 & 72.12 & 77.94 & 87.83 & \textcolor{red}{\textbf{94.72}} \\
+Magnetic tile defects & 71.16 & 88.02 & 83.15 & 69.66 & 68.16 & 71.16 & 71.16 & 93.26 & \textcolor{red}{\textbf{97.38}} \\
+Sign-language digits & 72.37 & 83.37 & 78.73 & 56.23 & 70.17 & 61.12 & 76.28 & 77.26 & \textcolor{red}{\textbf{88.02}} \\
+Face mask & 91.32 & \textcolor{red}{\textbf{95.60}} & 94.25 & 86.67 & 89.00 & 91.44 & 94.38 & 90.59 & 94.01 \\
+Pavement types & 41.40 & 51.20 & \textcolor{red}{\textbf{58.70}} & 34.10 & 44.00 & 36.80 & 48.60 & 42.00 & 48.90 \\
+Oxford-IIIT Pets & 11.24 & 11.58 & 11.44 & 9.14 & 9.41 & 9.88 & 8.87 & 10.97 & \textcolor{red}{\textbf{13.74}} \\
+Animals (6) & 54.58 & 57.94 & \textcolor{red}{\textbf{58.92}} & 42.98 & 45.04 & 49.21 & 50.03 & 53.98 & 55.83 \\
+CUB birds & 3.34 & 3.59 & 3.50 & 0.98 & 1.30 & 2.04 & 2.36 & 4.48 & \textcolor{red}{\textbf{6.36}} \\
+Carbon defects & 51.33 & 55.67 & \textcolor{red}{\textbf{58.00}} & 51.33 & 51.00 & 48.33 & 53.67 & 50.00 & 54.33 \\
+Brain MRI & 86.65 & 93.59 & \textcolor{red}{\textbf{94.66}} & 65.98 & 73.30 & 76.28 & 84.36 & 90.01 & 92.98 \\
+Intel scenes & 61.07 & 66.37 & \textcolor{red}{\textbf{67.40}} & 53.07 & 55.43 & 58.90 & 62.50 & 60.23 & 64.73 \\
+EuroSAT & 51.00 & 70.46 & \textcolor{red}{\textbf{73.09}} & 41.61 & 54.19 & 45.13 & 64.61 & 55.41 & 67.91 \\
+Malaria cells & 71.72 & 82.22 & 82.00 & 71.03 & 76.09 & 76.91 & \textcolor{red}{\textbf{82.40}} & 78.83 & 78.39 \\
+Concrete crack & 96.21 & 97.66 & \textcolor{red}{\textbf{98.35}} & 81.67 & 89.56 & 96.08 & 97.26 & 95.31 & 95.97 \\
+GTSRB & 55.49 & \textcolor{red}{\textbf{88.45}} & 86.50 & 28.34 & 47.70 & 37.90 & 71.10 & 82.94 & 86.48 \\
+Weather & 83.48 & 87.05 & 84.82 & 72.77 & 78.12 & 78.12 & 83.93 & 79.02 & \textcolor{red}{\textbf{88.84}} \\
+HAM10000 (subset) & 70.07 & 71.87 & \textcolor{red}{\textbf{72.67}} & 55.45 & 59.46 & 67.57 & 68.87 & 68.97 & 70.67 \\
+FER-2013 & 39.22 & 43.19 & \textcolor{red}{\textbf{44.48}} & 31.14 & 37.92 & 37.11 & 39.41 & 44.01 & 42.34 \\
+\hline
+\end{tabular}}
+\end{table*}

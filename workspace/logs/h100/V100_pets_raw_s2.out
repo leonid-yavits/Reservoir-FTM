@@ -1,0 +1,1 @@
+{'tag': 'V100_pets_raw_s2', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 2, 'epochs': 100, 'best_val': 0.13367, 'epoch': 99, 'test_at_best_val': 0.10494, 'test_macroF1': 0.1005, 'train_s_to_epoch': 298.3, 'literals': 147946, 'd': 6144, 'platform': 'CPU'}

@@ -1,0 +1,1 @@
+{'tag': 'F100r3_eurosat_edge_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 378.2, 'best_val': '0.55556', 'epoch': '57', 'test_at_best_val': '0.53870', 'literals': '23188', 'train_s_to_epoch': '225.29', 'best_test_any_epoch': '0.54315', 'd': '4050'}

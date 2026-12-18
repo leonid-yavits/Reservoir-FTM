@@ -1,0 +1,1 @@
+{'tag': 'C100_brainmri_raw_s2', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 2, 'epochs': 100, 'best_val': 0.91068, 'epoch': 87, 'test_at_best_val': 0.8955, 'test_macroF1': 0.88822, 'train_s_to_epoch': 1153.6, 'literals': 299154, 'd': 6144, 'platform': 'CPU'}

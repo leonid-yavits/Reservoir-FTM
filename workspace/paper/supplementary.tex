@@ -1,0 +1,367 @@
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{comment}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thesection}{S\arabic{section}}
+% Set \ablationtrue to include the optional linear reservoir ablation (Section S7).
+\newif\ifablation
+\ablationfalse
+
+\journal{Knowledge-Based Systems}
+
+\begin{document}
+
+\begin{frontmatter}
+\title{Supplementary material for: Reservoir Fuzzy-Pattern Tsetlin Machine for Memory Efficient Image Classification}
+\author{Harel Shrot}
+\author{Leonid Yavits}
+\address{Faculty of Engineering and EnICS Labs, Bar-Ilan University, Ramat Gan, Israel}
+\end{frontmatter}
+
+\section{Datasets}
+\label{sec:s-data}
+
+All images are converted to RGB and resized to $32\times32$ pixels with bilinear interpolation. Fashion-MNIST keeps its $28\times28$ grayscale format. Pixel values are scaled to $[0,1]$.
+
+Fashion-MNIST~\cite{xiao2017fmnist}, Fruits-360~\cite{muresan2018fruits}, Intel scenes~\cite{intel2018scenes}, Brain MRI~\cite{nickparvar2021brain} and FER-2013~\cite{goodfellow2013fer} use their official training and test splits. CUB birds and Animals (6) use the training and test folders of their distributions. CUB birds is a distribution of CUB-200-2011~\cite{wah2011cub} with 9,417 images of 199 classes. GTSRB~\cite{stallkamp2012gtsrb} uses the official training set, split 80/20 by physical track within each class, so that no track appears in both splits. All other datasets use a stratified 80/20 split drawn with seed 0. In every dataset, a random 10\% of the training split forms the validation split.
+
+Face mask~\cite{deb2020facemask} contains faces with and without a mask (two classes). Pavement types is the Deep Pavements dataset~\cite{vestena2024pavements}. It holds 500 street surface images for each of ten OpenStreetMap surface classes: asphalt, cobblestone, compacted, concrete, concrete plates, grass, gravel, ground, paving stones and sett. Carbon defects~\cite{silenzi2023carbon} contains 500 images of carbon look components for each of three classes: no defect, recoverable defects and non recoverable defects. Animals (6) contains six animal classes: butterflies, chickens, elephants, horses, spiders and squirrels. HAM10000~\cite{tschandl2018ham} is used as a 5,008 image subset with all seven diagnostic classes. Each class holds about half of its images in the full dataset of 10,015 images. Magnetic tile~\cite{huang2020mtile} uses the six classes of the defect dataset: blowhole, break, crack, fray, free and uneven. Concrete crack~\cite{ozgenel2019crack} and Malaria cells~\cite{rajaraman2018malaria} are binary. Weather~\cite{ajayi2018weather} has four classes: cloudy, rain, shine and sunrise.
+
+\section{Hyperparameters}
+\label{sec:s-hyper}
+
+\begin{table}[h]
+\centering
+\caption{Settings. Exceptions for individual datasets are stated in the table.}
+\label{tab:s-hyper}
+\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{ll}
+\toprule
+Component & Setting\\
+\midrule
+Reservoir & leaky echo state network read column by column, $F=32$ units per position, $5\times5\times C$ input filters\\
+ & (standard normal, zero mean, unit norm), recurrent $32\times32$ matrices to positions $i-1,i,i+1$,\\
+ & spectral radius $\rho=0.9$, leak rate $a=0.3$, input scaling $g=4$, bias $\sim\mathcal{N}(0,0.1^2)$,\\
+ & $4\times4$ average pooling over positions and time steps, reservoir seeds 1, 2 and 3\\
+Reservoir booleanization & 3 bit thermometer, thresholds at the training quartiles of each state\\
+Pixel booleanization & 2 bit thermometer at 0.33 and 0.66 ($32\times32\times3$ datasets),\\
+ & 4 bit thermometer at 0, 0.25, 0.5, 0.75 (Fashion-MNIST)\\
+FPTM, RvFTM, RvFTM-H & 100 clauses per class, half positive and half negative (200 for Fashion-MNIST),\\
+ & $T=20$, $S=200$, $L=16$, $L_F=8$, 256 automaton states, include limit 200,\\
+ & 100 epochs, seeds 1, 2 and 3\\
+Vanilla TM, TM$_\mathrm{R}$ & 100 clauses per class (200 for Fashion-MNIST), $T=25$ (50 for Fashion-MNIST),\\
+ & $s=10$, 100 epochs\\
+CoTM, CoTM$_\mathrm{R}$ & 2000 shared clauses, $T=2000$, $s=10$, 100 epochs\\
+Ridge$_\mathrm{S}$ & $\alpha\in\{0.01,0.1,1,10,100,1000\}$, selected on validation, states standardized\\
+LogReg$_\mathrm{R}$ & $C\in\{10^{-3},0.01,0.1,1\}$, selected on validation, 300 iterations\\
+Both & where validation selects an edge value, the grid extends by one decade at a time,\\
+ & up to three decades, while the new edge value improves the validation accuracy.\\
+ & On ties in validation accuracy, the value evaluated first is kept.\\
+Doubled budget TM$_\mathrm{R}$ & 200 clauses per class (400 for Fashion-MNIST), $T=50$ (100 for Fashion-MNIST), $s=10$,\\
+ & 100 epochs\\
+Fashion-MNIST clause sweep & 20 clauses per class: $T=20$, $S=200$, $L=150$, $L_F=75$, 100 epochs,\\
+ & 512 clauses per class: $T=32$, $S=200$, $L=16$, $L_F=8$, 100 epochs\\
+Epoch selection & highest validation accuracy, test accuracy reported at that epoch\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Regularization selected on the validation split, for seeds 1, 2 and 3.}
+\label{tab:s-reg}
+\footnotesize
+\begin{tabular}{lrr}
+\toprule
+Dataset & Ridge$_\mathrm{S}$ $\alpha$ & LogReg$_\mathrm{R}$ $C$\\
+\midrule
+Fashion-MNIST & 0.1 / 0.1 / 1 & 0.01 / 0.01 / 0.01 \\
+PlantVillage & 0.1 / 1 / 0.1 & 0.1 / 0.1 / 0.1 \\
+Fruits-360 & 0.1 / 0.1 / 0.1 & 0.1 / 0.01 / 0.1 \\
+Magnetic tile & 1 / 1 / 0.1 & 1 / 1 / 1 \\
+Sign digits & 10 / 10 / 100 & 0.1 / 0.01 / 0.1 \\
+Face mask & 10 / 10 / 100 & 0.1 / 1 / 100 \\
+Pavement types & 10 / 10 / 100 & 0.01 / 0.01 / 0.01 \\
+Oxford-IIIT Pet & 1000 / 10000 / 10000 & 0.001 / 0.01 / 0.01 \\
+Animals (6) & 100 / 100 / 10 & 0.001 / 0.01 / 0.01 \\
+CUB birds & 10 / 100 / 100 & 1 / 1 / 1 \\
+Carbon defects & 1000 / 1000 / 100 & 0.001 / 1 / 0.01 \\
+Brain MRI & 0.001 / 1 / 1 & 1 / 0.1 / 10 \\
+Intel scenes & 100 / 100 / 100 & 0.001 / 0.001 / 0.001 \\
+EuroSAT & 10 / 1 / 10 & 0.01 / 0.01 / 0.01 \\
+Malaria cells & 10 / 10 / 1 & 0.01 / 0.01 / 0.01 \\
+Concrete crack & 0.1 / 0.1 / 0.1 & 1 / 0.01 / 0.01 \\
+GTSRB & 0.1 / 0.01 / 0.1 & 0.1 / 0.1 / 0.1 \\
+Weather & 10 / 10 / 100 & 1 / 0.01 / 0.01 \\
+HAM10000 & 100 / 100 / 100 & 0.01 / 0.01 / 0.01 \\
+FER-2013 & 10 / 10 / 10 & 0.01 / 0.001 / 0.001 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Macro-F1}
+\label{sec:s-f1}
+Table~\ref{tab:s-f1} lists the test macro-F1 of every model and dataset, as a mean over the three seeds.
+
+\begin{table}[h]
+\centering
+\caption{Test macro-F1 (\%). Bold marks the best model of each dataset.}
+\label{tab:s-f1}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Dataset & FPTM & RvFTM & RvFTM-H & TM & TM$_\mathrm{R}$ & CoTM & CoTM$_\mathrm{R}$ & Ridge$_\mathrm{S}$ & LogReg$_\mathrm{R}$\\
+\midrule
+Fashion-MNIST & 89.42 & 90.07 & \textbf{90.76} & 74.11 & 75.95 & 86.83 & 87.60 & 87.90 & 88.92 \\
+PlantVillage & 69.63 & 84.84 & \textbf{86.27} & 39.47 & 49.53 & 48.78 & 66.90 & 64.28 & 82.09 \\
+Fruits-360 & 90.72 & 92.74 & 93.29 & 45.42 & 45.46 & 89.51 & 92.81 & 91.35 & \textbf{94.91} \\
+Magnetic tile & 21.26 & \textbf{92.48} & 86.44 & 14.73 & 51.06 & 20.70 & 86.97 & 92.17 & 90.36 \\
+Sign digits & 82.02 & 88.90 & 90.17 & 55.80 & 69.54 & 80.13 & 89.09 & \textbf{90.93} & 89.70 \\
+Face mask & 93.38 & \textbf{95.99} & 95.67 & 86.46 & 88.91 & 93.24 & 94.97 & 93.35 & 94.20 \\
+Pavement types & 40.28 & 54.36 & \textbf{62.31} & 36.04 & 46.59 & 40.28 & 52.13 & 44.35 & 52.65 \\
+Oxford-IIIT Pet & 11.95 & 12.60 & 13.80 & 10.11 & 10.34 & 10.83 & 11.34 & 12.66 & \textbf{14.53} \\
+Animals (6) & 52.18 & 57.80 & \textbf{58.39} & 40.93 & 44.18 & 46.27 & 49.93 & 51.26 & 52.93 \\
+CUB birds & 3.12 & 3.60 & 3.48 & 1.29 & 1.82 & 2.13 & 3.25 & \textbf{5.72} & 5.69 \\
+Carbon defects & 57.20 & 59.22 & \textbf{63.58} & 54.76 & 54.13 & 57.91 & 62.00 & 51.49 & 55.63 \\
+Brain MRI & 89.94 & \textbf{96.05} & 95.44 & 65.96 & 71.16 & 89.31 & 95.22 & 92.29 & 93.44 \\
+Intel scenes & 61.90 & 66.29 & \textbf{67.66} & 52.93 & 56.12 & 59.28 & 62.08 & 62.48 & 63.28 \\
+EuroSAT & 50.19 & 70.26 & \textbf{73.93} & 40.40 & 54.14 & 44.10 & 64.52 & 58.95 & 68.54 \\
+Malaria cells & 75.49 & 81.51 & 81.52 & 71.41 & 74.48 & 77.29 & 79.96 & \textbf{82.11} & 77.76 \\
+Concrete crack & 96.60 & 98.19 & \textbf{98.57} & 82.32 & 89.41 & 96.63 & 97.75 & 97.36 & 96.99 \\
+GTSRB & 50.19 & 72.56 & 73.74 & 22.08 & 34.14 & 39.15 & 68.82 & \textbf{78.18} & 70.94 \\
+Weather & 84.11 & 86.26 & \textbf{87.12} & 69.57 & 73.34 & 85.94 & 85.68 & 84.09 & 86.78 \\
+HAM10000 & 27.77 & \textbf{37.61} & 36.15 & 25.18 & 26.81 & 27.56 & 32.52 & 27.33 & 35.64 \\
+FER-2013 & 37.61 & 43.85 & \textbf{44.16} & 29.25 & 32.19 & 28.63 & 31.00 & 36.35 & 35.98 \\
+\midrule
+Mean & 59.25 & 69.26 & \textbf{70.12} & 45.91 & 52.46 & 56.22 & 65.73 & 65.23 & 67.55 \\
+Mean rank & 5.58 & 2.40 & \textbf{1.75} & 8.85 & 7.50 & 6.83 & 4.40 & 4.35 & 3.35 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Input width and included literals}
+\label{sec:s-lit}
+Table~\ref{tab:s-lit} lists the input width of each encoding and the included literals of the FPTM models.
+
+\begin{table}[h]
+\centering
+\caption{Included literals of the trained FPTM models and input width in bits. The last column divides the RvFTM literals by the $nK$ clauses.}
+\label{tab:s-lit}
+\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Included literals} & \multicolumn{3}{c}{Input bits} & Literals per\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Dataset & FPTM & RvFTM & RvFTM-H & pixels & reservoir & hybrid & RvFTM clause\\
+\midrule
+Fashion-MNIST & 48,719 & 49,976 & 51,545 & 3,136 & 3,456 & 6,592 & 25.0 \\
+PlantVillage & 119,540 & 113,793 & 122,751 & 6,144 & 4,704 & 10,848 & 29.9 \\
+Fruits-360 & 431,734 & 487,222 & 1,193,221 & 6,144 & 4,704 & 10,848 & 37.2 \\
+Magnetic tile & 56,735 & 22,239 & 27,897 & 6,144 & 4,704 & 10,848 & 37.1 \\
+Sign digits & 32,480 & 30,566 & 32,107 & 6,144 & 4,704 & 10,848 & 30.6 \\
+Face mask & 5,911 & 5,920 & 6,236 & 6,144 & 4,704 & 10,848 & 29.6 \\
+Pavement types & 26,425 & 26,215 & 28,168 & 6,144 & 4,704 & 10,848 & 26.2 \\
+Oxford-IIIT Pet & 103,672 & 102,375 & 106,003 & 6,144 & 4,704 & 10,848 & 27.7 \\
+Animals (6) & 15,071 & 15,240 & 16,356 & 6,144 & 4,704 & 10,848 & 25.4 \\
+CUB birds & 3,812,233 & 1,069,162 & 17,444,057 & 6,144 & 4,704 & 10,848 & 53.7 \\
+Carbon defects & 8,455 & 8,440 & 8,835 & 6,144 & 4,704 & 10,848 & 28.1 \\
+Brain MRI & 13,657 & 12,065 & 12,547 & 6,144 & 4,704 & 10,848 & 30.2 \\
+Intel scenes & 15,228 & 15,693 & 16,650 & 6,144 & 4,704 & 10,848 & 26.2 \\
+EuroSAT & 24,379 & 25,429 & 28,052 & 6,144 & 4,704 & 10,848 & 25.4 \\
+Malaria cells & 5,305 & 4,656 & 4,833 & 6,144 & 4,704 & 10,848 & 23.3 \\
+Concrete crack & 13,131 & 5,872 & 7,976 & 6,144 & 4,704 & 10,848 & 29.4 \\
+GTSRB & 99,302 & 119,314 & 121,913 & 6,144 & 4,704 & 10,848 & 27.7 \\
+Weather & 13,723 & 12,217 & 12,863 & 6,144 & 4,704 & 10,848 & 30.5 \\
+HAM10000 & 19,304 & 19,510 & 20,757 & 6,144 & 4,704 & 10,848 & 27.9 \\
+FER-2013 & 15,409 & 15,455 & 15,883 & 6,144 & 4,704 & 10,848 & 22.1 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Reservoir configuration on Fashion-MNIST}
+\label{sec:s-sweep}
+
+The reservoir configuration was chosen on the Fashion-MNIST validation split and then fixed for all datasets. The filter count, filter size and pooling window ($F$, $k$, $p$) were chosen first on the same validation split, among four combinations with $F$ from 16 to 64, $k=3$ or 5 and $p=4$ or 6, with a non recurrent random filter front end and the FPTM readout. Two reservoir structures were screened with a ridge readout on the states. The first is an echo state network with 100 units and a sparse random or ring shaped recurrent matrix~\cite{rodan2011minimum}. It reads the image once column by column and once row by row, through dense random input weights. The second is the locally connected echo state network of Section 3.1 of the main paper. The screening covered spectral radii from 0.5 to 0.99, leak rates from 0.1 to 0.7 and input scalings from 0.25 to 12. Table~\ref{tab:s-sweep} lists the configurations that were then tested with RvFTM at 200 clauses per class. The selected configuration has the highest validation accuracy. These screening runs train for 15 epochs and are separate from the 100 epoch runs of the main paper.
+
+\begin{table}[h]
+\centering
+\caption{RvFTM validation and test accuracy on Fashion-MNIST for several echo state reservoirs, 200 clauses per class, 15 epochs. $\rho$: spectral radius, $a$: leak rate, $g$: input scaling.}
+\label{tab:s-sweep}
+\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Reservoir & $\rho$ & $a$ & $g$ & Bits & Val. (\%) & Test (\%)\\
+\midrule
+Column and row scan, sparse random $\mathbf{W}$, 100 units & 0.9 & 0.3 & 0.5 & 4200 & 89.78 & 88.53 \\
+Column and row scan, sparse random $\mathbf{W}$, 100 units & 0.9 & 0.7 & 0.25 & 4200 & 90.05 & 88.78 \\
+Local, $F=32$, $5\times5$ & 0.9 & 0.3 & 6 & 3456 & 90.72 & 90.02 \\
+Local, $F=32$, $5\times5$ & 0.9 & 0.3 & 4 & 3456 & \textbf{90.92} & 89.66 \\
+Local, $F=32$, $5\times5$ & 0.99 & 0.3 & 4 & 3456 & 90.58 & 89.95 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Training and reservoir time}
+\label{sec:s-time}
+Table~\ref{tab:s-time} lists the reservoir, training and inference times of the timing run.
+
+\begin{table}[h]
+\centering
+\caption{Wall clock time on an Intel Xeon processor at 2.1~GHz with two cores. Reservoir: time per image measured on 2000 images, times the number of images of the dataset, including the training, validation and test splits. FPTM and RvFTM training: mean time per training epoch, measured over epochs 2 and 3 of a timing run in which the two models run back to back. LogReg$_\mathrm{R}$: one fit on the seed 1 reservoir bits, from an earlier run on the same processor with its own validation selected regularization value. RvFTM inference: readout time per test image in the same timing run, batches of 64 images, two threads.}
+\label{tab:s-time}
+\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Dataset & Reservoir (s) & FPTM epoch (s) & RvFTM epoch (s) & LogReg$_\mathrm{R}$ fit (s) & RvFTM inference ($\mu$s per image)\\
+\midrule
+Fashion-MNIST & 37.1 & 10.2 & 11.6 & 81.6 & 3.8 \\
+PlantVillage & 54.3 & 26.1 & 18.8 & 122.1 & 21.8 \\
+Fruits-360 & 90.4 & 75.4 & 69.0 & 259.6 & 134.2 \\
+Magnetic tile & 1.3 & 1.5 & 1.1 & 0.4 & 76.8 \\
+Sign digits & 2.1 & 2.9 & 2.3 & 0.8 & 79.5 \\
+Face mask & 4.1 & 0.6 & 0.4 & 0.3 & 1.2 \\
+Pavement types & 5.0 & 3.1 & 2.2 & 5.6 & 17.0 \\
+Oxford-IIIT Pet & 7.4 & 10.7 & 8.5 & 7.2 & 124.6 \\
+Animals (6) & 15.3 & 5.4 & 4.2 & 17.6 & 1.9 \\
+CUB birds & 9.4 & 37.0 & 33.5 & 33.4 & 2,037.1 \\
+Carbon defects & 1.5 & 1.0 & 0.8 & 0.8 & 8.3 \\
+Brain MRI & 7.0 & 1.7 & 0.9 & 3.1 & 1.9 \\
+Intel scenes & 17.0 & 5.0 & 3.8 & 19.0 & 3.0 \\
+EuroSAT & 27.0 & 8.6 & 5.8 & 41.8 & 3.3 \\
+Malaria cells & 27.6 & 5.7 & 4.2 & 13.0 & 1.2 \\
+Concrete crack & 40.0 & 2.3 & 1.4 & 12.2 & 1.0 \\
+GTSRB & 39.2 & 23.1 & 16.3 & 78.0 & 51.4 \\
+Weather & 1.1 & 1.3 & 1.1 & 0.2 & 26.8 \\
+HAM10000 & 5.0 & 2.0 & 1.4 & 7.1 & 28.0 \\
+FER-2013 & 35.9 & 13.2 & 10.5 & 54.0 & 2.2 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Test accuracy (\%) over three seeds, mean $\pm$ standard deviation. Each seed draws a new reservoir and repeats the training of every readout. For the FPTM, it also sets the sample order and the random feedback draws. Bold marks the best FPTM model.}
+\label{tab:s-seeds}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Dataset & FPTM & RvFTM & RvFTM-H & CoTM$_\mathrm{R}$ & Ridge$_\mathrm{S}$ & LogReg$_\mathrm{R}$\\
+\midrule
+Fashion-MNIST & 89.43 $\pm$ 0.05 & 90.11 $\pm$ 0.18 & \textbf{90.77 $\pm$ 0.20} & 87.65 $\pm$ 0.27 & 88.04 $\pm$ 0.05 & 88.95 $\pm$ 0.40 \\
+PlantVillage & 77.20 $\pm$ 0.39 & 89.12 $\pm$ 0.02 & \textbf{90.47 $\pm$ 0.57} & 74.87 $\pm$ 0.28 & 76.26 $\pm$ 0.31 & 86.33 $\pm$ 0.38 \\
+Fruits-360 & 91.20 $\pm$ 0.51 & 93.13 $\pm$ 0.42 & \textbf{93.65 $\pm$ 0.60} & 93.22 $\pm$ 0.49 & 91.86 $\pm$ 0.39 & 95.16 $\pm$ 0.18 \\
+Magnetic tile & 71.41 $\pm$ 0.78 & \textbf{96.13 $\pm$ 0.43} & 93.26 $\pm$ 0.99 & 93.63 $\pm$ 0.65 & 96.50 $\pm$ 0.57 & 94.76 $\pm$ 1.30 \\
+Sign digits & 82.15 $\pm$ 1.60 & 88.92 $\pm$ 0.62 & \textbf{90.14 $\pm$ 0.62} & 89.08 $\pm$ 0.28 & 90.95 $\pm$ 0.85 & 89.65 $\pm$ 0.14 \\
+Face mask & 93.40 $\pm$ 0.44 & \textbf{96.01 $\pm$ 0.49} & 95.68 $\pm$ 0.31 & 94.99 $\pm$ 0.21 & 93.36 $\pm$ 1.07 & 94.21 $\pm$ 0.37 \\
+Pavement types & 42.07 $\pm$ 1.12 & 54.93 $\pm$ 1.01 & \textbf{62.70 $\pm$ 0.17} & 52.67 $\pm$ 1.10 & 46.70 $\pm$ 1.82 & 53.33 $\pm$ 1.44 \\
+Oxford-IIIT Pet & 12.37 $\pm$ 0.84 & 12.77 $\pm$ 0.63 & \textbf{14.33 $\pm$ 0.33} & 11.83 $\pm$ 0.56 & 13.77 $\pm$ 1.26 & 15.19 $\pm$ 0.91 \\
+Animals (6) & 56.21 $\pm$ 0.85 & 62.19 $\pm$ 1.55 & \textbf{62.64 $\pm$ 1.04} & 54.78 $\pm$ 0.87 & 57.29 $\pm$ 0.67 & 57.80 $\pm$ 1.33 \\
+CUB birds & 3.21 $\pm$ 0.34 & \textbf{3.88 $\pm$ 0.26} & 3.83 $\pm$ 1.02 & 4.10 $\pm$ 0.29 & 6.30 $\pm$ 0.33 & 5.92 $\pm$ 0.59 \\
+Carbon defects & 57.22 $\pm$ 0.96 & 59.33 $\pm$ 0.67 & \textbf{63.56 $\pm$ 2.17} & 62.00 $\pm$ 2.89 & 52.44 $\pm$ 2.52 & 55.89 $\pm$ 1.64 \\
+Brain MRI & 90.59 $\pm$ 0.63 & \textbf{96.29 $\pm$ 0.04} & 95.70 $\pm$ 0.12 & 95.53 $\pm$ 0.12 & 92.75 $\pm$ 0.20 & 93.90 $\pm$ 0.20 \\
+Intel scenes & 62.29 $\pm$ 0.75 & 66.46 $\pm$ 0.60 & \textbf{67.83 $\pm$ 0.56} & 62.28 $\pm$ 2.32 & 63.17 $\pm$ 1.17 & 63.86 $\pm$ 0.59 \\
+EuroSAT & 51.59 $\pm$ 0.17 & 71.07 $\pm$ 0.58 & \textbf{74.88 $\pm$ 0.05} & 65.43 $\pm$ 0.34 & 60.11 $\pm$ 1.65 & 69.14 $\pm$ 0.37 \\
+Malaria cells & 75.56 $\pm$ 0.20 & 81.52 $\pm$ 0.38 & \textbf{81.53 $\pm$ 0.40} & 79.97 $\pm$ 0.92 & 82.17 $\pm$ 0.18 & 77.76 $\pm$ 0.24 \\
+Concrete crack & 96.60 $\pm$ 0.06 & 98.19 $\pm$ 0.02 & \textbf{98.57 $\pm$ 0.08} & 97.75 $\pm$ 0.20 & 97.36 $\pm$ 0.14 & 96.99 $\pm$ 0.24 \\
+GTSRB & 58.32 $\pm$ 0.16 & \textbf{83.56 $\pm$ 0.10} & 82.41 $\pm$ 0.55 & 78.51 $\pm$ 0.90 & 86.87 $\pm$ 0.74 & 82.72 $\pm$ 0.78 \\
+Weather & 85.42 $\pm$ 1.80 & 87.50 $\pm$ 1.18 & \textbf{88.10 $\pm$ 0.26} & 87.05 $\pm$ 0.45 & 85.42 $\pm$ 2.25 & 87.95 $\pm$ 0.45 \\
+HAM10000 & 69.27 $\pm$ 0.82 & 72.07 $\pm$ 1.02 & \textbf{72.17 $\pm$ 0.56} & 70.70 $\pm$ 1.10 & 71.07 $\pm$ 0.17 & 72.27 $\pm$ 0.52 \\
+FER-2013 & 40.40 $\pm$ 0.35 & 45.50 $\pm$ 0.80 & \textbf{45.77 $\pm$ 0.46} & 38.47 $\pm$ 0.45 & 45.50 $\pm$ 0.19 & 42.25 $\pm$ 1.21 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Convolutional CoTM}
+\label{sec:s-conv}
+Table~\ref{tab:s-conv} compares a convolutional CoTM on the pixel bits with the FPTM models, all with seed 1 and 100 epochs. The convolutional CoTM uses 2000 clauses, $T=2000$, $s=10$ and $10\times10$ patches, and runs on the TMU library.
+
+\begin{table}[h]
+\centering
+\caption{Test accuracy (\%) with seed 1 of the FPTM on pixel bits, the convolutional CoTM on pixel bits (Conv.\ CoTM), RvFTM and RvFTM-H. Bold marks the best model.}
+\label{tab:s-conv}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Dataset & FPTM & Conv.\ CoTM & RvFTM & RvFTM-H\\
+\midrule
+Fashion-MNIST & 89.48 & 87.38 & 90.11 & \textbf{91.00} \\
+PlantVillage & 77.22 & 66.41 & 89.10 & \textbf{91.04} \\
+Fruits-360 & 91.43 & 93.05 & \textbf{93.38} & 92.98 \\
+Magnetic tile & 72.29 & 70.79 & \textbf{95.88} & 93.63 \\
+Sign digits & 80.69 & 87.78 & 88.26 & \textbf{90.22} \\
+Face mask & 93.03 & 94.74 & \textbf{96.09} & 95.97 \\
+Pavement types & 42.90 & 54.60 & 56.00 & \textbf{62.80} \\
+Oxford-IIIT Pet & 11.44 & 13.34 & 13.07 & \textbf{14.49} \\
+Animals (6) & 55.45 & 59.89 & 60.43 & \textbf{61.79} \\
+CUB birds & 2.93 & 2.53 & 3.59 & \textbf{3.91} \\
+Carbon defects & 58.33 & \textbf{71.67} & 58.67 & 65.67 \\
+Brain MRI & 90.08 & 90.31 & \textbf{96.34} & 95.81 \\
+Intel scenes & 61.57 & 67.33 & 66.00 & \textbf{67.43} \\
+EuroSAT & 51.41 & 58.50 & 71.54 & \textbf{74.83} \\
+Malaria cells & 75.49 & \textbf{91.31} & 81.62 & 81.97 \\
+Concrete crack & 96.66 & 97.83 & 98.18 & \textbf{98.64} \\
+GTSRB & 58.46 & 47.71 & \textbf{83.51} & 82.22 \\
+Weather & 85.71 & 87.05 & \textbf{88.39} & 87.95 \\
+HAM10000 & 68.37 & 68.17 & \textbf{72.97} & 72.27 \\
+FER-2013 & 40.71 & 39.73 & \textbf{45.60} & 45.49 \\
+\midrule
+Mean & 65.18 & 67.51 & 72.44 & 73.50 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{FPTM on edge filtered pixels}
+\label{sec:s-edge}
+Table~\ref{tab:s-edge} compares the FPTM on edge filtered pixels with the FPTM models, all with seed 1 and 100 epochs. The edge front end applies $3\times3$ Sobel filters in the horizontal and vertical directions to every channel with valid convolution, averages over $2\times2$ windows and encodes each feature with a 3 level thermometer code at the training quartiles. It produces 4,050 bits for $32\times32\times3$ images and 1,014 bits for Fashion-MNIST. The edge and pixel model concatenates these bits with the pixel bits of the FPTM. All models use the FPTM settings of Section~5 of the main text.
+
+\begin{table}[h]
+\centering
+\caption{Test accuracy (\%) with seed 1 of the FPTM on pixel bits, the FPTM on edge bits (Edge), the FPTM on edge and pixel bits (Edge+pixel), RvFTM and RvFTM-H. Bold marks the best model.}
+\label{tab:s-edge}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Dataset & FPTM & Edge & Edge+pixel & RvFTM & RvFTM-H\\
+\midrule
+Fashion-MNIST & 89.48 & 89.96 & \textbf{91.34} & 90.11 & 91.00 \\
+PlantVillage & 77.22 & 75.42 & 82.79 & 89.10 & \textbf{91.04} \\
+Fruits-360 & 91.43 & 87.73 & 91.22 & \textbf{93.38} & 92.98 \\
+Magnetic tile & 72.29 & \textbf{97.75} & 95.88 & 95.88 & 93.63 \\
+Sign digits & 80.69 & 81.42 & 82.15 & 88.26 & \textbf{90.22} \\
+Face mask & 93.03 & 91.32 & 95.23 & \textbf{96.09} & 95.97 \\
+Pavement types & 42.90 & 30.60 & 51.90 & 56.00 & \textbf{62.80} \\
+Oxford-IIIT Pet & 11.44 & 10.09 & 12.93 & 13.07 & \textbf{14.49} \\
+Animals (6) & 55.45 & 55.01 & 58.21 & 60.43 & \textbf{61.79} \\
+CUB birds & 2.93 & 1.96 & 3.18 & 3.59 & \textbf{3.91} \\
+Carbon defects & 58.33 & 44.00 & 55.33 & 58.67 & \textbf{65.67} \\
+Brain MRI & 90.08 & 94.97 & 94.51 & \textbf{96.34} & 95.81 \\
+Intel scenes & 61.57 & 60.43 & \textbf{69.57} & 66.00 & 67.43 \\
+EuroSAT & 51.41 & 53.87 & 64.24 & 71.54 & \textbf{74.83} \\
+Malaria cells & 75.49 & 81.95 & \textbf{83.35} & 81.62 & 81.97 \\
+Concrete crack & 96.66 & 94.76 & 98.14 & 98.18 & \textbf{98.64} \\
+GTSRB & 58.46 & \textbf{94.36} & 92.87 & 83.51 & 82.22 \\
+Weather & 85.71 & 83.04 & \textbf{88.84} & 88.39 & 87.95 \\
+HAM10000 & 68.37 & 69.87 & 70.67 & \textbf{72.97} & 72.27 \\
+FER-2013 & 40.71 & 44.71 & 45.32 & \textbf{45.60} & 45.49 \\
+\midrule
+Mean & 65.18 & 67.16 & 71.38 & 72.44 & 73.50 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,2 @@
+{'tag': 'tprobe_fm_raw_T500', 'model': 'coalesced', 'clauses': 2000, 'T': 500, 's': 10.0, 'seed': 1, 'epochs': 3, 'best_val': np.float64(0.85583), 'epoch': 3, 'test_at_best_val': np.float64(0.8483), 'test_macroF1': 0.84507, 'train_s_to_epoch': 392.5, 'd': 3136}
+{'tag': 'tprobe_fm_raw_T2000', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 3, 'best_val': np.float64(0.85817), 'epoch': 3, 'test_at_best_val': np.float64(0.8478), 'test_macroF1': 0.84597, 'train_s_to_epoch': 291.0, 'd': 3136}

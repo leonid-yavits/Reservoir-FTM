@@ -1,0 +1,1 @@
+{'tag': 'C100_signdigits_res_s1', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 100, 'best_val': 0.90909, 'epoch': 57, 'test_at_best_val': 0.89242, 'test_macroF1': 0.89253, 'train_s_to_epoch': 167.9, 'literals': 26307, 'd': 4704, 'platform': 'CPU'}

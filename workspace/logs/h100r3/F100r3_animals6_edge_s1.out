@@ -1,0 +1,1 @@
+{'tag': 'F100r3_animals6_edge_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 183.8, 'best_val': '0.56898', 'epoch': '90', 'test_at_best_val': '0.55014', 'literals': '14819', 'train_s_to_epoch': '161.90', 'best_test_any_epoch': '0.57019', 'd': '4050'}

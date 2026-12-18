@@ -1,0 +1,5 @@
+{'tag': 'L_crack_s1', 'readout': 'ridge_states', 'param': 0.1, 'val_acc': 0.97031, 'test_acc': 0.97525, 'test_macroF1': 0.97524, 'fit_s': 0.5, 'd': 1568}
+{'tag': 'L_crack_s1', 'readout': 'ridge_bits', 'param': 100, 'val_acc': 0.97437, 'test_acc': 0.96888, 'test_macroF1': 0.96887, 'fit_s': 1.9, 'd': 4704}
+{'tag': 'L_crack_s1', 'readout': 'logreg_bits', 'param': 1, 'val_acc': 0.97562, 'test_acc': 0.97175, 'test_macroF1': 0.97175, 'fit_s': 6.5, 'd': 4704}
+{'tag': 'L_crack_s1', 'readout': 'ridge_states', 'param': 0.01, 'val_acc': 0.97031, 'test_acc': 0.97525, 'test_macroF1': 0.97524, 'fit_s': 0.3, 'd': 1568, 'converged': 1}
+{'tag': 'L_crack_s1', 'readout': 'logreg_bits', 'param': 0.001, 'val_acc': 0.9625, 'test_acc': 0.96488, 'test_macroF1': 0.96487, 'fit_s': 3.3, 'd': 4704, 'converged': 1}

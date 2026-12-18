@@ -1,0 +1,133 @@
+{"ds": "plantvillage", "F": 32, "k": 5, "pool": 4, "levels": 3, "seed": 1, "reservoir_s": 15.23159670829773, "bits": {"raw": 6144, "res": 4704}}
+{'tag': 'plantvillage_raw_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 295.7, 'best_val': '0.74707', 'epoch': '15', 'test_at_best_val': '0.74376', 'literals': '103488', 'train_s_to_epoch': '265.87', 'best_test_any_epoch': '0.74376', 'd': '6144'}
+{'tag': 'plantvillage_res_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 219.0, 'best_val': '0.86812', 'epoch': '15', 'test_at_best_val': '0.87132', 'literals': '105044', 'train_s_to_epoch': '196.55', 'best_test_any_epoch': '0.87132', 'd': '4704'}
+{'tag': 'plantvillage_hyb_F32k5p4L3', 'cfg': 'c100', 'seed': 1, 'epochs': 15, 'wall_s': 367.9, 'best_val': '0.88400', 'epoch': '15', 'test_at_best_val': '0.88515', 'literals': '109722', 'train_s_to_epoch': '319.86', 'best_test_any_epoch': '0.88543', 'd': '10848'}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 9.33879995557163e-09.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 1.5936450381559553e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 7.63420118232716e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'plantvillage_F32k5p4L3', 'readout': 'ridge_states', 'param': 0.1, 'val_acc': 0.68953, 'test_acc': 0.69638, 'test_macroF1': 0.55739, 'fit_s': 1.4, 'd': 1568}
+{'tag': 'plantvillage_F32k5p4L3', 'readout': 'ridge_bits', 'param': 100, 'val_acc': 0.7855, 'test_acc': 0.77344, 'test_macroF1': 0.66493, 'fit_s': 9.7, 'd': 4704}
+{'tag': 'plantvillage_F32k5p4L3', 'readout': 'logreg_bits', 'param': 0.1, 'val_acc': 0.8603, 'test_acc': 0.85934, 'test_macroF1': 0.81269, 'fit_s': 125.0, 'd': 4704}
+{"ds": "fruits360", "F": 32, "k": 5, "pool": 4, "levels": 3, "seed": 1, "reservoir_s": 24.969525575637817, "bits": {"raw": 6144, "res": 4704}}
+
+[10105] signal 15: Terminated
+in expression starting at /home/claude/rvftm/src/run_fptm.jl:57
+unknown function (ip: 0x7f5d68e98e2f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+jl_parallel_gc_threadfun at /usr/local/src/conda/julia-1.13.4/src/gc-stock.c:3744
+unknown function (ip: 0x7f5d68e9cb63) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: 0x7f5d68f29e8b) at /lib/x86_64-linux-gnu/libc.so.6
+unknown function (ip: (nil)) at (unknown file)
+getindex at ./abstractarray.jl:0 [inlined]
+#feedback!##6 at ./none (unknown line) [inlined]
+iterate at ./iterators.jl:547 [inlined]
+iterate at ./generator.jl:45 [inlined]
+grow_to! at ./array.jl:932
+grow_to! at ./array.jl:905
+collect at ./array.jl:825 [inlined]
+feedback! at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:289
+#train!#50 at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:419
+train! at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:413 [inlined]
+macro expansion at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:435 [inlined]
+#55 at ./threadingconstructs.jl:291
+#53 at ./threadingconstructs.jl:258
+unknown function (ip: 0x7f5d55121e63) at (unknown file)
+_threads_call at ./threadingconstructs.jl:180
+#threading_run##0 at ./threadingconstructs.jl:190
+jfptr_YY.threading_runYY.YY.0_12413.1 at /opt/jl/lib/julia/sys.so (unknown line)
+jl_apply at /usr/local/src/conda/julia-1.13.4/src/julia.h:2319 [inlined]
+start_task at /usr/local/src/conda/julia-1.13.4/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
++ at ./int.jl:87 [inlined]
+simd_index at ./simdloop.jl:54 [inlined]
+macro expansion at ./simdloop.jl:76 [inlined]
+check_clause at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:178
+#vote##2 at ./none (unknown line) [inlined]
+MappingRF at ./reduce.jl:98 [inlined]
+_foldl_impl at ./reduce.jl:60 [inlined]
+foldl_impl at ./reduce.jl:46 [inlined]
+mapfoldl_impl at ./reduce.jl:42 [inlined]
+#mapfoldl#271 at ./reduce.jl:173 [inlined]
+mapfoldl at ./reduce.jl:173 [inlined]
+#mapreduce#275 at ./reduce.jl:306 [inlined]
+mapreduce at ./reduce.jl:306 [inlined]
+#sum#278 at ./reduce.jl:535 [inlined]
+sum at ./reduce.jl:535 [inlined]
+#sum#279 at ./reduce.jl:564 [inlined]
+sum at ./reduce.jl:564 [inlined]
+vote at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:196
+feedback! at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:249
+#train!#50 at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:423
+train! at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:413 [inlined]
+macro expansion at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:435 [inlined]
+#55 at ./threadingconstructs.jl:291
+#53 at ./threadingconstructs.jl:258
+unknown function (ip: 0x7f5d55121e63) at (unknown file)
+_threads_call at ./threadingconstructs.jl:180
+#threading_run##0 at ./threadingconstructs.jl:190
+jfptr_YY.threading_runYY.YY.0_12413.1 at /opt/jl/lib/julia/sys.so (unknown line)
+jl_apply at /usr/local/src/conda/julia-1.13.4/src/julia.h:2319 [inlined]
+start_task at /usr/local/src/conda/julia-1.13.4/src/task.c:1287
+unknown function (ip: (nil)) at (unknown file)
+unknown function (ip: 0x7f5d68e98e2f) at /lib/x86_64-linux-gnu/libc.so.6
+pthread_cond_wait at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+uv_cond_wait at /workspace/srcdir/libuv/src/unix/thread.c:822
+ijl_task_get_next at /usr/local/src/conda/julia-1.13.4/src/scheduler.c:630
+wait at ./task.jl:1297
+#wait#392 at ./condition.jl:141
+wait at ./condition.jl:136 [inlined]
+_wait at ./task.jl:312
+threading_run at ./threadingconstructs.jl:204
+macro expansion at ./threadingconstructs.jl:228 [inlined]
+#train!#51 at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:434
+train! at /home/claude/rvftm/fptm_ref/src/FuzzyPatternTM.jl:429 [inlined]
+macro expansion at ./timing.jl:463 [inlined]
+#main##0 at /home/claude/rvftm/src/run_fptm.jl:40
+#open#324 at ./io.jl:429 [inlined]
+open at ./io.jl:426 [inlined]
+main at /home/claude/rvftm/src/run_fptm.jl:37
+unknown function (ip: 0x7f5d5510d0df) at (unknown file)
+jl_apply at /usr/local/src/conda/julia-1.13.4/src/julia.h:2319 [inlined]
+do_call at /usr/local/src/conda/julia-1.13.4/src/interpreter.c:123
+eval_value at /usr/local/src/conda/julia-1.13.4/src/interpreter.c:243
+eval_stmt_value at /usr/local/src/conda/julia-1.13.4/src/interpreter.c:194 [inlined]
+eval_body at /usr/local/src/conda/julia-1.13.4/src/interpreter.c:693
+jl_interpret_toplevel_thunk at /usr/local/src/conda/julia-1.13.4/src/interpreter.c:884
+jl_toplevel_eval_flex at /usr/local/src/conda/julia-1.13.4/src/toplevel.c:742
+jl_eval_toplevel_stmts at /usr/local/src/conda/julia-1.13.4/src/toplevel.c:585
+jl_toplevel_eval_flex at /usr/local/src/conda/julia-1.13.4/src/toplevel.c:683
+ijl_toplevel_eval at /usr/local/src/conda/julia-1.13.4/src/toplevel.c:754
+ijl_toplevel_eval_in at /usr/local/src/conda/julia-1.13.4/src/toplevel.c:799
+eval at ./boot.jl:489
+include_string at ./loading.jl:3091
+_include at ./loading.jl:3151
+include at ./Base.jl:309
+exec_options at ./client.jl:344
+_start at ./client.jl:577
+jfptr__start_52264.1 at /opt/jl/lib/julia/sys.so (unknown line)
+jl_apply at /usr/local/src/conda/julia-1.13.4/src/julia.h:2319 [inlined]
+true_main at /usr/local/src/conda/julia-1.13.4/src/jlapi.c:985
+jl_repl_entrypoint at /usr/local/src/conda/julia-1.13.4/src/jlapi.c:1152
+main at /home/conda/feedstock_root/build_artifacts/julia_1794710522159/work/cli/loader_exe.c:58
+unknown function (ip: 0x7f5d68e2a1c9) at /lib/x86_64-linux-gnu/libc.so.6
+__libc_start_main at /lib/x86_64-linux-gnu/libc.so.6 (unknown line)
+_start at /opt/jl/bin/julia (unknown line)
+unknown function (ip: (nil)) at (unknown file)
+Allocations: 942672584 (Pool: 942672498; Big: 86); GC: 4339
+Traceback (most recent call last):
+  File "/home/claude/rvftm/src/fptm_run.py", line 25, in <module>
+    run(sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5], sys.argv[6])
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/rvftm/src/fptm_run.py", line 13, in run
+    subprocess.run(['/opt/jl/bin/julia', '-t', '2', os.path.join(ROOT, 'src', 'run_fptm.jl'), datadir, *map(str, c),
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    str(epochs), str(seed), log, str(incl)], check=True)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/opt/jl/bin/julia', '-t', '2', '/home/claude/rvftm/src/../src/run_fptm.jl', 'work/fruits360_F32k5p4L3/raw', '100', '20', '200', '16', '8', '15', '1', '/home/claude/rvftm/src/../logs/fruits360_raw_F32k5p4L3_c100_s1.csv', '200']' died with <Signals.SIGTERM: 15>.

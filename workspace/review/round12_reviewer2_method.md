@@ -1,0 +1,124 @@
+# Round 12 Reviewer 2 (Methodology) Review
+
+Manuscript: main_anon.pdf (FGCS submission, confidential)
+Reviewer focus: ML evaluation methodology, reservoir computing, random feature models.
+Status: in progress, findings appended incrementally.
+
+## Findings
+
+### F1 (major) Hyperparameter fairness between the proposed model and the TM baselines
+- Location: Sec. 5.3, Table S1, Table 3, Sec. 6.4, Table 7.
+- Issue: The linear readouts tune their regularization on the validation split, but all TMs use one fixed setting. The CoTM baselines train for 5 epochs while the FPTM models train for 15. Recomputed from Tables 3 and 7: on the 10 datasets where both exist, 15 epochs raise CoTM_R by 3.0% on average and shrink the RvFTM vs CoTM_R gap from 4.8% to 1.8%, i.e., Table 3 overstates this gap by a factor of about 2.7. The 15 epoch CoTM_R is missing on the other 10 datasets (PlantVillage, Fruits-360, GTSRB, EuroSAT, Malaria, ...), where the 5 epoch gap is largest (7.8%). On Malaria cells the 5 epoch CoTM_R already beats RvFTM. The origin of the FPTM setting (T=20, S=200, L=16, LF=8) is not stated. If it was tuned on the reservoir bits of Fashion-MNIST, the FPTM on pixels and the TM baselines did not receive equal tuning effort. The vanilla TM s=10, T=25 setting is not adapted to 4704 or 6144 input bits.
+- Fix: Give every TM the same small validation-based grid (e.g., T, s or S, epochs up to 15, same clause budget in literals or bytes), state the origin of the FPTM setting, and run the 15 epoch CoTM_R on all 20 datasets. Report Table 3 with the tuned baselines as the primary comparison.
+
+### Recomputation log (Table 3, Table 4/S3, Table 5)
+- Table 3 means, mean ranks, Friedman p (chi2 = 124.9, p = 3.3e-23), all Wilcoxon and Holm p values (1.5e-5, 9.7e-4, 0.70), the 95% paired t interval (-1.2% to 1.7%), the 7.6% mean gain, the 33.0% GTSRB gain, the five largest gains, TM_R - TM (5.2%) and CoTM_R - CoTM (6.8%) all reproduce. The 7.1% and 15.5% RvFTM_V gaps are consistent with the reported V mean of 71.77% (oracle upper bound 71.99%).
+- "17 wins and 2 ties against five baseline TMs" reproduces only when the 15 epoch CoTM_R replaces the 5 epoch CoTM_R on 10 datasets (ties on Face mask and Weather, loss on Malaria). Against Table 3 alone, RvFTM wins on 19 and loses on 1. The abstract does not say that the count mixes two CoTM_R versions.
+- In Table 3, the best overall model is LogReg_R on 6 datasets, RvFTM on 2, RvFTM-H on 11, CoTM_R on 1.
+- Table 4/S3: means reproduce. Mean macro-F1 ranks of TM_R (reported 6.85, recomputed 6.825) and Ridge_S (reported 5.05, recomputed 5.075) differ. The cause is a tie at the printed precision on EuroSAT (53.97 for both). The ranks were computed from unrounded values. Not an error, but readers cannot reproduce them from the table.
+- Table 5: mean gain 6.5%, Wilcoxon p = 2.0e-3, 7 of 10 vs LogReg_R, mean difference 0.38% in favor of LogReg_R, p = 0.92, and "gain exceeds the larger SD except Carbon defects" all reproduce.
+- Table 6: every entry and every geometric mean reproduces from Table 1 formulas and Table S4 literal counts (FPTM geo mean 83 vs printed 84 from rounding of per-dataset values). The 64/128/256 KB counts (9/13/16) and the 27.9 KB reservoir plus thresholds reproduce.
+
+### F2 (major) The memory advantage depends on storing the linear readouts in 32 bit floating point
+- Location: Sec. 4, Table 1, Table 6, Fig. 3, title ("Memory Efficient"), Sec. 6.6.
+- Issue: LogReg_R matches RvFTM in accuracy (Sec. 6.1, Table 5). The memory comparison stores its weights as 32 bit floats while TM literals use 16 bit indices. Int8 quantization of a linear classifier is routine on microcontrollers and usually costs little accuracy. Recomputed with Table 1 formulas and 8 bit weights, LogReg_R needs 84 KB as a geometric mean against 125 KB for RvFTM, and it is smaller than RvFTM on 18 of 20 datasets. If both models also store 8 bit thresholds, LogReg_R (65 KB) is smaller on 19 of 20 (RvFTM 102 KB). Ridge_S with 8 bit weights needs 28 KB. The sentence "with 8 bit weights, the storage of a linear readout shrinks by a factor of four" acknowledges this, but no accuracy for quantized readouts is given and no figure or claim is adjusted. As written, the title claim of memory efficiency is not supported against the strongest baseline.
+- Fix: Report int8 (and, if useful, int4 or binary) post-training quantized LogReg_R and Ridge_S accuracy and memory in Table 3, Table 6 and Fig. 3. Quantize the thresholds of all booleanizing models in the same way (e.g., 8 bit, or one shared threshold set per filter). Then restate the memory claim on this basis. If RvFTM keeps an advantage, it lies elsewhere (multiplier free inference, interpretability), and the paper should argue that with measured cost (operations, energy, latency) rather than bytes.
+- Table 7: RvFTM - TM_R(2n) = 13.9% on all 19, sparse memory ratio TM_R/RvFTM geo mean 1.35 (0.10 to 9.5), CoTM_R(15 ep) 8 wins, 2 ties, mean 1.8%, ratio 1.49 (0.27 to 2.5), and dense memories all reproduce. Note: sparse TM_R is smaller than RvFTM on 5 of 19 datasets, and on the 10 datasets that also have CoTM_R, the sparse TM_R/RvFTM ratio is only 1.02. Doubling the TM_R clauses raises its accuracy by only 1.1% on average, which suggests that its fixed T and s, not its clause count, limit it (supports F1).
+
+### F3 (major) "Matches logistic regression" is an equivalence claim without an equivalence test
+- Location: Abstract, Sec. 6.1 (reservoir readouts paragraph), Sec. 6.2, Sec. 6.6, Conclusion.
+- Issue: The claim rests on a nonsignificant Wilcoxon test (p = 0.35) and a paired t interval of -1.2% to 1.7% across 20 heterogeneous datasets. Nonsignificance is not evidence of equivalence. The sign of the difference also flips between the single seed run (+0.24% for RvFTM) and the three seed run (-0.38%). LogReg_R is the best of all nine models on 6 datasets, RvFTM on only 2. Further, the paired t interval assumes roughly normal differences across datasets whose accuracy ranges from 3% to 98%.
+- Fix: Predefine an equivalence margin (e.g., +-1% or +-2%) and run a TOST, or a Bayesian signed rank test with a region of practical equivalence (Benavoli et al., JMLR 2017). Report a bootstrap or Hodges-Lehmann interval instead of the t interval. Phrase the result as "no significant difference" unless equivalence is shown.
+
+### F4 (major) Win counts treat differences inside sampling noise as wins, and seeds cover too little
+- Location: Abstract ("most accurate on 17 datasets and ties on 2"), Sec. 6.1, Sec. 6.4, Sec. 6.6, Conclusion, Sec. 5.4, Table 5.
+- Issue: Main results use one seed. Several test sets are small (Weather 224, Magnetic tile 267, Carbon defects 300, Sign digits 409 images). Recomputed against the best baseline TM (with the 15 epoch CoTM_R where available), the RvFTM margin is 1 image on Sign digits, 4 images on Carbon defects, 5 on Oxford-IIIT Pet, 6 on Pavement types and 3 on CUB birds. Seven of the 17 "wins" lie inside an approximate 95% band for the difference of two proportions. So the data support about 10 clear wins, about 9 statistical ties and 1 loss. Seed repeats cover only 10 small datasets, only 3 seeds, and only the FPTM models and linear readouts. The TM baselines are never repeated. Three seeds cannot estimate a standard deviation reliably, so "the mean gain exceeds the larger SD" is a weak criterion.
+- Fix: (a) Use at least 5 to 10 seeds for all models on all datasets (or at least on all datasets with under 5,000 training images), and report mean, SD and a 95% interval. (b) Add per-dataset McNemar tests (or bootstrap intervals over test images) and count "significant wins / no significant difference / significant losses". (c) For the small datasets, use repeated stratified splits or 5-fold cross validation instead of one 80/20 split. (d) Restate the headline counts accordingly.
+
+### F5 (major) Group leakage across splits in several datasets, and correlated validation splits
+- Location: Sec. 5.1, Supplementary S1.
+- Issue: Most datasets use a stratified random 80/20 image split. Several of them contain groups of strongly correlated images, so a random image split places near copies in training and test:
+  - HAM10000 contains several images of the same lesion (lesion_id in its metadata, about 7,500 lesions for 10,015 images). The 5,008 image subset is drawn per class, not per lesion.
+  - Malaria cells are segmented from blood smears of a limited number of patients. A random cell split mixes patients.
+  - Concrete crack consists of crops cut from a few hundred source images. Magnetic tile and Carbon defects may also contain crops or views of the same part.
+  - The Brain MRI collection merges several sources and has been reported to contain duplicate images across its train and test folders.
+  - The validation split is a random 10% of the training split even on GTSRB and Fruits-360, where the paper states that the validation images share tracks or sequences with training images. Epoch selection and regularization selection then use an optimistic validation signal and favor weakly regularized, high capacity readouts (LogReg_R with large C, TMs with large clauses).
+  Since all models share the splits, the effect on the ranking is likely smaller than on absolute accuracy. It is not zero, because memorizing models benefit more from near duplicates.
+- Fix: Use group aware splits (lesion for HAM10000, patient or smear for Malaria, source image for Concrete crack and Magnetic tile, track for the GTSRB validation split, sequence for the Fruits-360 validation split). Run a perceptual hash deduplication between training and test sets for Brain MRI and other Kaggle sources, and report the number of removed images. Publish the split index files with the code.
+
+### F6 (major) The comparison with real valued readouts and fixed feature extractors does not isolate the contribution
+- Location: Sec. 5.2, Table 3, Sec. 6.1, Table S2.
+- Issue: (a) Ridge_S uses a squared loss on the states, LogReg_R a logistic loss on the bits. The missing cell, logistic regression on the real valued states (LogReg_S), is needed to separate the effect of thermometer coding from the effect of the loss. Without it, the 4.9% advantage over Ridge_S cannot be attributed to the readout. (b) Ridge_S selected the lowest grid value alpha = 0.01 on Fashion-MNIST, Fruits-360, CUB birds and EuroSAT (Table S2), but only the LogReg_R grid extends at an edge. Ridge_S may be under-tuned on exactly the large, many-class datasets. (c) No nonlinear readout of the same bits or states is reported (e.g., kernel SVM, small MLP, random forest or gradient boosting). Such a readout would show how much of the remaining error is due to the reservoir and how much to the linear or logic readout. (d) The paper attributes the gain over pixels to the random reservoir, but no deterministic fixed transform (HOG, Gabor bank, wavelet scattering, PCA filters) feeds the same FPTM. TM Composites [17] already show large gains from fixed deterministic transforms. Without this control, the claim that randomness or the reservoir principle matters is not tested. (e) No trained network of similar memory (e.g., a small CNN or BNN under 128 KB) is given as a reference, although the introduction motivates the work with BNNs. A reference point does not need to be beaten, but readers need it to judge the absolute accuracy level (e.g., 43% on FER-2013, 51% on Pavement types, 3.6% on CUB birds).
+- Fix: Add LogReg_S, extend the Ridge_S grid (e.g., down to 1e-4) with the same edge rule, add one nonlinear readout, add FPTM on at least one fixed deterministic filter bank with the same output width, and add one small trained CNN or BNN reference with its model memory.
+
+### F7 (major) Reservoir terminology and design justification
+- Location: Title, Sec. 1, Sec. 2.2, Sec. 3.1, Supplementary S5.
+- Issue: The feature extractor is a single feed forward random convolution with tanh and average pooling. It has no recurrence, no state dynamics, no fading memory and no echo state property. In the reservoir computing literature this is a random feature map, an extreme learning machine with local receptive fields, or a random convolutional network (the paper itself cites [103, 104, 108, 110] for this class). Calling it a reservoir may mislead readers from the reservoir computing community. The design rationale is mostly qualitative. Only four configurations were tried (Table S5), on one grayscale 28 x 28 dataset, and the choice was then applied to 19 RGB datasets. There is no ablation of the components the paper argues for: zero mean and unit norm normalization, bias scale, tanh vs. no nonlinearity or ReLU, average vs. max pooling, the number of thermometer bits (1, 2, 3, 7), quantile vs. uniform thresholds, and filter count F (scaling curve). Because the configuration was chosen on Fashion-MNIST validation data, Fashion-MNIST is not a clean test case for Table 8.
+- Fix: Either rename the component (e.g., "fixed random convolutional feature map") and keep the reservoir computing link as motivation, or justify the term with references that use it for feed forward random maps. Add an ablation table on a held out subset of datasets (not Fashion-MNIST) covering the items above, with three or more seeds. Report an F scaling curve (accuracy and memory vs. F). Mark Fashion-MNIST as the development dataset in Tables 3 and 8, or report statistics with and without it.
+
+### F8 (major) The fixed front end motivation is not supported by any robustness evidence
+- Location: Abstract (first sentence), Sec. 1, Sec. 6.6 (System perspective), Conclusion.
+- Issue: The paper motivates RvFTM by fixed physical (optical) front ends and states that the reservoir "suits physical realization". The reservoir uses signed real valued weights with zero mean, a per filter bias, tanh and averaging, and the readout depends on 4704 hard thresholds at exact quartiles. Physical front ends add noise, drift, limited weight precision and often nonnegative (intensity) weights. Hard thermometer thresholds are sensitive to such perturbations near each threshold. No experiment quantifies this.
+- Fix: Add a robustness study: (a) additive Gaussian noise on the states at test time at several SNR values, with and without noise during threshold fitting and training; (b) quantized reservoir weights (e.g., 4 and 2 bit) and a nonnegative weight variant; (c) quantized thresholds. Compare RvFTM with LogReg_R and Ridge_S under the same perturbations. Otherwise, reduce the physical realization statements to motivation only.
+
+### F9 (major) The claimed readout advantage over LogReg_R (no weights, no multiplications) also holds for LogReg_R
+- Location: Sec. 6.1 ("The FPTM readout stores no weights. It evaluates clauses with bit comparisons and small integer counts."), Sec. 6.6, Sec. 1.
+- Issue: LogReg_R reads binary inputs. Its score is the sum of the weights of the active bits, i.e., additions only, no multiplications. With int8 weights it is also an integer adder tree. The FPTM stores 16 bit literal indices, which are parameters too, and its clause evaluation needs per-literal gathers and per-clause counting with saturation (Eq. (3)). Which readout is cheaper in operations, memory accesses, latency or energy is therefore an empirical question that the paper does not answer. Table S6 shows the readout time of RvFTM only. It also shows that one LogReg_R fit is faster than RvFTM training on all 20 datasets (e.g., 39.6 s vs 898 s on CUB birds).
+- Fix: Report per-image readout operations (additions, comparisons, memory reads) and measured latency for RvFTM, LogReg_R (float and int8) and Ridge_S on the same processor, ideally also on a microcontroller. Restrict the "no weights" and "logic based" advantages to what these measurements support. Interpretability is a legitimate advantage of the FPTM, but then the paper should show an example of the learned clauses over reservoir bits and discuss whether rules over random features are interpretable.
+
+### F10 (minor) Fashion-MNIST macro-F1 comes from a different run than the reported accuracy
+- Location: Table S3 caption, Table 4.
+- Issue: The FPTM, RvFTM and RvFTM-H macro-F1 on Fashion-MNIST come from a repeated run with accuracies 88.59%, 89.71% and 90.34%, not the 88.74%, 90.02% and 90.84% of Table 3. Mixing runs in one table weakens traceability, and it shows a run-to-run spread of up to 0.5% on the largest test set.
+- Fix: Recompute macro-F1 from the saved predictions of the Table 3 run, or report both metrics from the repeated run.
+
+### F11 (minor) The literal budget L does not behave as described
+- Location: Sec. 3.3, Table S4.
+- Issue: L = 16 is described as a literal budget that limits clause growth. Yet the average RvFTM clause holds 21.2 to 34.1 literals on 17 datasets and 84.8, 254.6 and 375.6 literals on HAM10000, CUB birds and Magnetic tile. Every dataset exceeds L on average. The text says type II feedback can push a clause past L, but the size of the overshoot means that type II feedback, not L, sets the clause size and therefore the model memory. On the imbalanced and few-shot datasets the clauses degenerate.
+- Fix: Report the distribution of clause sizes, explain the mechanism quantitatively, and test a hard cap or a larger S on the three outlier datasets. Discuss the effect on model memory (CUB birds: 9,963 KB).
+
+### F12 (minor) Accuracy on imbalanced or near-chance datasets needs reference baselines
+- Location: Table 3, Sec. 6.1, Table 2.
+- Issue: On Magnetic tile (71% majority) and HAM10000 (about 67% majority) several models sit near the majority rate. On HAM10000 all models have macro-F1 below 38%, and RvFTM (30.9%) is below LogReg_R (37.5%). Oxford-IIIT Pet (37 classes, chance 2.7%) and CUB birds (199 classes, chance 0.5%) stay below 15% for all models at 32 x 32. These datasets add to the dataset count without discriminating between models.
+- Fix: Add majority-class accuracy and chance level per dataset to Table 2 or 3. Report balanced accuracy for imbalanced datasets. Either justify the inclusion of the two fine grained datasets at 32 x 32 or report the statistics with and without them.
+
+### F13 (minor) Nonstandard splits where official splits exist
+- Location: Sec. 5.1, Supplementary S1.
+- Issue: GTSRB ignores its official test set (12,630 images) and splits the training set instead. Oxford-IIIT Pet has an official trainval/test split, and CUB-200-2011 an official train/test split with 200 classes, but the paper uses a random split and a 199 class redistribution. This prevents comparison with other work.
+- Fix: Use official splits where they exist, or justify each deviation.
+
+### F14 (minor) Fig. 4 and the 87 KB Fashion-MNIST result use per-point hyperparameters without a stated selection protocol
+- Location: Fig. 4, Sec. 6.3, Sec. 6.5, Table S1.
+- Issue: The 20 clause models use L = 150, LF = 75 and 30 epochs, the 512 clause models T = 32 and 30 epochs, the 200 clause models the default setting and 15 epochs. The paper does not say how these settings were chosen, nor whether the pixel FPTM received the same search. The 89.70% at 87 KB in Sec. 6.5 relies on this setting.
+- Fix: State that the settings were chosen on validation data with the same search for all three FPTMs, or use one setting per clause count for all three.
+
+### F15 (minor) RvFTM_V gets a model selection step that baselines do not get
+- Location: Sec. 5.2, Sec. 6.1 ("the highest of all models").
+- Issue: RvFTM_V chooses between two input encodings on validation data. LogReg_R could equally choose between reservoir bits and hybrid bits, and the TM baselines between pixel and reservoir bits.
+- Fix: Give the strongest baselines the same choice, or drop the "highest of all models" statement.
+
+### F16 (minor) Statistical reporting details
+- Location: Sec. 5.4, Sec. 6.1.
+- Issue: (a) The Friedman test over nine models, four of them weak, is uninformative. The Iman-Davenport F statistic is the better omnibus test (recomputed F = 67.5). (b) The Holm family includes only comparisons against RvFTM, while the text also compares RvFTM-H, RvFTM_V and the TM_R/CoTM_R gains without correction. (c) Mean macro-F1 ranks are computed from unrounded values (EuroSAT tie at 53.97), so they cannot be reproduced from Table S3. (d) Table 5 reports SD from three runs without intervals.
+- Fix: Report Iman-Davenport, put all tested comparisons into the Holm family or state which are exploratory, print values with enough digits to reproduce ranks, and use intervals (t with 2 df, or bootstrap) in Table 5. Consider the Bayesian signed rank test (Benavoli et al., JMLR 2017) for the key pairs.
+
+### F17 (minor) Reproducibility details
+- Location: Sec. 5.3, Data availability, Table S1.
+- Issue: Missing items: software versions (FPTM reference implementation commit, TMU, scikit-learn, Python or Julia), LogReg solver and multiclass scheme, convergence status at 300 iterations, ridge solver, dataset versions and download dates (e.g., Fruits-360 release with 131 classes, Kaggle dataset versions), the HAM10000 subset selection rule and seed, the split index files, and the handling of ties at the quartile thresholds. Result logs are offered only "on reasonable request".
+- Fix: Release split indices, result logs, per-image predictions and an environment file with the code, and add the missing settings to Table S1.
+
+### F18 (minor) Related work misses the closest fixed feature image classifiers
+- Location: Sec. 2.2.
+- Issue: The reservoir computing paragraph cites many application papers (human activity recognition, ambient assisted living, industrial modelling, federated learning, [91-97]) that are distant from image classification. It omits the closest fixed or random convolutional feature extractors for images: local receptive field extreme learning machines (G.-B. Huang et al., IEEE Computational Intelligence Magazine, 2015), PCANet (T.-H. Chan et al., IEEE TIP, 2015) and wavelet scattering networks (J. Bruna and S. Mallat, IEEE TPAMI, 2013). Each was confirmed to exist on IEEE Xplore or arXiv.
+- Fix: Replace the distant application citations with these works and position RvFTM against them.
+
+### F19 (minor) Table 8 and presentation
+- Location: Table 8, Sec. 6.5, Supplementary.
+- Issue: (a) Table 8 gives no model memory for the published entries, so the reader cannot weigh the 3% gap to the 20 clause FPTM with convolutional booleanization (93.19%). (b) The ESN entries process images as sequences with recurrent reservoirs, a different setting. (c) RvFTM-H is listed with "1152 states" although it also uses pixel bits. (d) The supplementary headings S2, S3, S4 and S6 have no text; their tables float to other pages.
+- Fix: Add memory or parameter counts to Table 8 where the sources give them, state the setting differences, correct the RvFTM-H entry, and add one sentence under each supplementary heading pointing to its table.
+
+## Overall recommendation: MAJOR REVISION
+
+## Summary
+The manuscript proposes a fixed random convolutional feature map, booleanized by per-state quartile thermometer codes, followed by a Fuzzy-Pattern Tsetlin Machine readout, and evaluates it on 20 image datasets against five TM baselines and two linear readouts. The work is clearly written, the evaluation is broad, and nearly every number I could recompute (Table 3 means, ranks, Friedman, Wilcoxon and Holm p values, the paired interval, Table 5, Table 6 memory formulas and geometric means, Table 7) reproduces from the printed tables. The gain of the random feature map over thermometer coded pixels for all three TM types is convincing. The central comparative claims are weaker than stated. The TM baselines receive fixed, untuned settings and too few CoTM epochs, which inflates the TM win counts, and seven of the 17 "wins" are inside sampling noise. The "matches logistic regression" claim rests on nonsignificance rather than an equivalence test. The memory efficiency claim in the title depends on storing the linear readouts in 32 bit floats: with routine int8 weights, LogReg_R is smaller than RvFTM on 18 of 20 datasets at matching accuracy. Its additions-only inference also weakens the "no weights, no multiplications" argument. Several datasets carry group leakage risks (HAM10000 lesions, Malaria patients, Concrete crack source images, Brain MRI duplicates). The reservoir is feed forward and untested against fixed deterministic filter banks, LogReg on real states, nonlinear readouts and physical noise. A revision with tuned baselines, more seeds and per-dataset tests, group aware splits, quantized linear readouts, cost measurements, ablations and a noise study would make the paper a solid FGCS contribution.
+
+Scripts used for recomputation: /home/claude/rvftm/review/scripts/ (t3.py, t4.py, t6.py, t7.py, margin.py).

@@ -1,0 +1,11 @@
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:216: LinAlgWarning: Ill-conditioned matrix (rcond=4.0774e-08): result may not be accurate.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'L_facemask_s2', 'readout': 'ridge_states', 'param': 10, 'val_acc': 0.91131, 'test_acc': 0.92176, 'test_macroF1': 0.92166, 'fit_s': 0.1, 'd': 1568}
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:255: UserWarning: Singular matrix in solving dual problem. Using least-squares solution instead.
+  warnings.warn(
+{'tag': 'L_facemask_s2', 'readout': 'ridge_bits', 'param': 100, 'val_acc': 0.89908, 'test_acc': 0.93399, 'test_macroF1': 0.93381, 'fit_s': 1.1, 'd': 4704}
+{'tag': 'L_facemask_s2', 'readout': 'logreg_bits', 'param': 1, 'val_acc': 0.91131, 'test_acc': 0.93888, 'test_macroF1': 0.9387, 'fit_s': 2.6, 'd': 4704}
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:216: LinAlgWarning: Ill-conditioned matrix (rcond=3.46528e-08): result may not be accurate.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'L_facemask_s2', 'readout': 'ridge_states', 'param': 0.01, 'val_acc': 0.88073, 'test_acc': 0.88875, 'test_macroF1': 0.88859, 'fit_s': 0.2, 'd': 1568, 'converged': 1}
+{'tag': 'L_facemask_s2', 'readout': 'logreg_bits', 'param': 0.001, 'val_acc': 0.88685, 'test_acc': 0.91198, 'test_macroF1': 0.91181, 'fit_s': 1.2, 'd': 4704, 'converged': 1}

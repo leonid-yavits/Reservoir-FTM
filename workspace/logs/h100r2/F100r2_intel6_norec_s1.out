@@ -1,0 +1,1 @@
+{'tag': 'F100r2_intel6_norec_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 72.9, 'best_val': '0.68852', 'epoch': '68', 'test_at_best_val': '0.66967', 'literals': '15623', 'train_s_to_epoch': '51.12', 'best_test_any_epoch': '0.68133', 'd': '4704'}

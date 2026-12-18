@@ -1,0 +1,8 @@
+tag,readout,param,val_acc,test_acc,test_macroF1,fit_s,d,converged
+MS_carbon_rs2,logreg_bits,0.0001,0.44167,0.5,0.48663,0.2,4704,1
+MS_carbon_rs3,logreg_bits,0.0001,0.45,0.51,0.49497,0.2,4704,1
+MS_signdigits_rs2,logreg_bits,10.0,0.86667,0.86308,0.86405,0.4,4704,1
+MS_signdigits_rs3,logreg_bits,10.0,0.85455,0.86064,0.86037,0.6,4704,1
+MS_brainmri_rs2,logreg_bits,10.0,0.91419,0.93974,0.93547,1.9,4704,1
+MS_brainmri_rs3,logreg_bits,10.0,0.91594,0.9344,0.9301,2.6,4704,1
+MS_signdigits_rs2,logreg_bits,100.0,0.84242,0.8533,0.853,0.6,4704,1

@@ -1,0 +1,62 @@
+{'tag': 'L_animals6_s1', 'readout': 'logreg_bits', 'param': 0.0001, 'val_acc': 0.50932, 'test_acc': 0.47046, 'test_macroF1': 0.34621, 'fit_s': 10.9, 'd': 4704}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 6.8744978598545e-09.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'L_brainmri_s1', 'readout': 'ridge_states', 'param': 0.001, 'val_acc': 0.89667, 'test_acc': 0.92525, 'test_macroF1': 0.92011, 'fit_s': 0.5, 'd': 1568}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 6.806148089566477e-09.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'L_brainmri_s1', 'readout': 'ridge_states', 'param': 0.0001, 'val_acc': 0.89667, 'test_acc': 0.92525, 'test_macroF1': 0.92011, 'fit_s': 0.2, 'd': 1568}
+{'tag': 'L_brainmri_s1', 'readout': 'logreg_bits', 'param': 10.0, 'val_acc': 0.92995, 'test_acc': 0.93669, 'test_macroF1': 0.93242, 'fit_s': 1.8, 'd': 4704}
+{'tag': 'L_carbon_s1', 'readout': 'ridge_states', 'param': 10000.0, 'val_acc': 0.5, 'test_acc': 0.51333, 'test_macroF1': 0.49974, 'fit_s': 0.0, 'd': 1568}
+{'tag': 'L_carbon_s1', 'readout': 'logreg_bits', 'param': 0.0001, 'val_acc': 0.525, 'test_acc': 0.55, 'test_macroF1': 0.5415, 'fit_s': 0.2, 'd': 4704}
+{'tag': 'L_crack_s1', 'readout': 'logreg_bits', 'param': 10.0, 'val_acc': 0.97406, 'test_acc': 0.97175, 'test_macroF1': 0.97175, 'fit_s': 10.9, 'd': 4704}
+{'tag': 'L_cub200_s1', 'readout': 'logreg_bits', 'param': 10.0, 'val_acc': 0.06349, 'test_acc': 0.04971, 'test_macroF1': 0.04498, 'fit_s': 22.9, 'd': 4704}
+{'tag': 'L_intel6_s1', 'readout': 'logreg_bits', 'param': 0.0001, 'val_acc': 0.58304, 'test_acc': 0.56067, 'test_macroF1': 0.53943, 'fit_s': 11.6, 'd': 4704}
+{'tag': 'L_mtile_s1', 'readout': 'logreg_bits', 'param': 10.0, 'val_acc': 0.91589, 'test_acc': 0.94382, 'test_macroF1': 0.89404, 'fit_s': 0.3, 'd': 4704}
+{'tag': 'L_pets_s1', 'readout': 'ridge_states', 'param': 10000.0, 'val_acc': 0.15736, 'test_acc': 0.13473, 'test_macroF1': 0.12289, 'fit_s': 0.2, 'd': 1568}
+{'tag': 'L_pets_s1', 'readout': 'logreg_bits', 'param': 0.0001, 'val_acc': 0.11168, 'test_acc': 0.10765, 'test_macroF1': 0.08694, 'fit_s': 3.1, 'd': 4704}
+{'tag': 'L_weather_s1', 'readout': 'logreg_bits', 'param': 10.0, 'val_acc': 0.85556, 'test_acc': 0.89732, 'test_macroF1': 0.88869, 'fit_s': 0.2, 'd': 4704}
+Traceback (most recent call last):
+  File "/home/claude/rvftm/src/r15/gridext3.py", line 30, in <module>
+    z = np.load(f'{wd}/states.npz'); S = {q: z[f'R_{q}'] for q in ('train', 'val', 'test')}; Y = {q: z[f'y_{q}'] for q in S}
+  File "/usr/local/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/claude/rvftm/work/MSE_brainmri_rs3/states.npz'
+{"ds": "brainmri", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 3, "reservoir_s": 4.456381797790527, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'L_brainmri_s3', 'readout': 'logreg_bits', 'param': 10.0, 'val_acc': 0.9317, 'test_acc': 0.93822, 'test_macroF1': 0.93368, 'fit_s': 1.9, 'd': 4704}
+{'tag': 'L_brainmri_s3', 'readout': 'logreg_bits', 'param': 100.0, 'val_acc': 0.92294, 'test_acc': 0.93593, 'test_macroF1': 0.93115, 'fit_s': 1.6, 'd': 4704}
+{"ds": "carbon", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 2, "reservoir_s": 1.9034225940704346, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'L_carbon_s2', 'readout': 'ridge_states', 'param': 10000.0, 'val_acc': 0.50833, 'test_acc': 0.52, 'test_macroF1': 0.50572, 'fit_s': 0.0, 'd': 1568}
+{'tag': 'L_carbon_s2', 'readout': 'logreg_bits', 'param': 10.0, 'val_acc': 0.475, 'test_acc': 0.56667, 'test_macroF1': 0.56651, 'fit_s': 0.3, 'd': 4704}
+{"ds": "cub200", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 2, "reservoir_s": 5.412683725357056, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'L_cub200_s2', 'readout': 'logreg_bits', 'param': 10.0, 'val_acc': 0.06105, 'test_acc': 0.06194, 'test_macroF1': 0.05794, 'fit_s': 25.1, 'd': 4704}
+{"ds": "cub200", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 3, "reservoir_s": 5.533580780029297, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'L_cub200_s3', 'readout': 'logreg_bits', 'param': 10.0, 'val_acc': 0.05739, 'test_acc': 0.06194, 'test_macroF1': 0.06, 'fit_s': 25.1, 'd': 4704}
+{"ds": "facemask", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 2, "reservoir_s": 3.0687360763549805, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'L_facemask_s2', 'readout': 'logreg_bits', 'param': 10.0, 'val_acc': 0.9052, 'test_acc': 0.93888, 'test_macroF1': 0.93871, 'fit_s': 0.2, 'd': 4704}
+{"ds": "facemask", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 3, "reservoir_s": 2.9708597660064697, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'L_facemask_s3', 'readout': 'logreg_bits', 'param': 10.0, 'val_acc': 0.91743, 'test_acc': 0.94254, 'test_macroF1': 0.94232, 'fit_s': 0.3, 'd': 4704}
+{'tag': 'L_facemask_s3', 'readout': 'logreg_bits', 'param': 100.0, 'val_acc': 0.92966, 'test_acc': 0.94132, 'test_macroF1': 0.94115, 'fit_s': 0.3, 'd': 4704}
+{'tag': 'L_facemask_s3', 'readout': 'logreg_bits', 'param': 1000.0, 'val_acc': 0.92966, 'test_acc': 0.93888, 'test_macroF1': 0.9387, 'fit_s': 0.2, 'd': 4704}
+{"ds": "fer2013", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 2, "reservoir_s": 16.85227370262146, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'L_fer2013_s2', 'readout': 'logreg_bits', 'param': 0.0001, 'val_acc': 0.38118, 'test_acc': 0.39914, 'test_macroF1': 0.29358, 'fit_s': 39.3, 'd': 4704}
+{"ds": "fer2013", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 3, "reservoir_s": 14.689494848251343, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'L_fer2013_s3', 'readout': 'logreg_bits', 'param': 0.0001, 'val_acc': 0.37909, 'test_acc': 0.39064, 'test_macroF1': 0.28389, 'fit_s': 22.6, 'd': 4704}
+{"ds": "gtsrb", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 2, "reservoir_s": 16.98107385635376, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_ridge.py:227: LinAlgWarning: An ill-conditioned matrix detected: slice 0 has rcond = 8.638463810939356e-08.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'L_gtsrb_s2', 'readout': 'ridge_states', 'param': 0.001, 'val_acc': 0.94673, 'test_acc': 0.87311, 'test_macroF1': 0.78295, 'fit_s': 1.0, 'd': 1568}
+{"ds": "intel6", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 2, "reservoir_s": 7.8233959674835205, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'L_intel6_s2', 'readout': 'logreg_bits', 'param': 0.0001, 'val_acc': 0.58375, 'test_acc': 0.56467, 'test_macroF1': 0.54178, 'fit_s': 10.2, 'd': 4704}
+{"ds": "intel6", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 3, "reservoir_s": 7.833264589309692, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'L_intel6_s3', 'readout': 'logreg_bits', 'param': 0.0001, 'val_acc': 0.57876, 'test_acc': 0.56833, 'test_macroF1': 0.54895, 'fit_s': 10.5, 'd': 4704}
+{"ds": "mtile", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 2, "reservoir_s": 1.7546699047088623, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'L_mtile_s2', 'readout': 'logreg_bits', 'param': 10.0, 'val_acc': 0.92523, 'test_acc': 0.92884, 'test_macroF1': 0.87053, 'fit_s': 0.3, 'd': 4704}
+{"ds": "mtile", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 3, "reservoir_s": 1.7627370357513428, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'L_mtile_s3', 'readout': 'logreg_bits', 'param': 10.0, 'val_acc': 0.90654, 'test_acc': 0.92884, 'test_macroF1': 0.8828, 'fit_s': 0.3, 'd': 4704}
+{"ds": "pets", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 2, "reservoir_s": 4.020354986190796, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'L_pets_s2', 'readout': 'ridge_states', 'param': 10000.0, 'val_acc': 0.15905, 'test_acc': 0.12729, 'test_macroF1': 0.11514, 'fit_s': 0.2, 'd': 1568}
+{'tag': 'L_pets_s2', 'readout': 'ridge_states', 'param': 100000.0, 'val_acc': 0.14382, 'test_acc': 0.11713, 'test_macroF1': 0.09389, 'fit_s': 0.2, 'd': 1568}
+{"ds": "pets", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 3, "reservoir_s": 4.342324495315552, "W_in": 2400, "W_nnz": 3072, "b": 32, "states": 1568, "bits_res": 4704}
+{'tag': 'L_pets_s3', 'readout': 'ridge_states', 'param': 10000.0, 'val_acc': 0.15398, 'test_acc': 0.13406, 'test_macroF1': 0.12213, 'fit_s': 0.2, 'd': 1568}
+{'tag': 'L_pets_s3', 'readout': 'ridge_states', 'param': 100000.0, 'val_acc': 0.13367, 'test_acc': 0.1151, 'test_macroF1': 0.09323, 'fit_s': 0.2, 'd': 1568}

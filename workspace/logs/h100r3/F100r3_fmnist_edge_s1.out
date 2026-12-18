@@ -1,0 +1,1 @@
+{'tag': 'F100r3_fmnist_edge_s1', 'cfg': 'c200', 'seed': 1, 'epochs': 100, 'wall_s': 276.7, 'best_val': '0.91200', 'epoch': '90', 'test_at_best_val': '0.89960', 'literals': '46714', 'train_s_to_epoch': '241.63', 'best_test_any_epoch': '0.90510', 'd': '1014'}

@@ -1,0 +1,1 @@
+{'tag': 'C100_fruits360_raw_s1', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 100, 'best_val': 0.99867, 'epoch': 91, 'test_at_best_val': 0.90026, 'test_macroF1': 0.89451, 'train_s_to_epoch': 12426.9, 'literals': 149078, 'd': 6144, 'platform': 'CPU'}

@@ -1,0 +1,27 @@
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:216: LinAlgWarning: Ill-conditioned matrix (rcond=1.22308e-08): result may not be accurate.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:216: LinAlgWarning: Ill-conditioned matrix (rcond=2.25537e-08): result may not be accurate.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'L_malaria_s3', 'readout': 'ridge_states', 'param': 1, 'val_acc': 0.82713, 'test_acc': 0.82311, 'test_macroF1': 0.82249, 'fit_s': 4.5, 'd': 1568}
+{'tag': 'L_malaria_s3', 'readout': 'ridge_bits', 'param': 1000, 'val_acc': 0.7686, 'test_acc': 0.77975, 'test_macroF1': 0.77975, 'fit_s': 7.9, 'd': 4704}
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:469: ConvergenceWarning: lbfgs failed to converge (status=1):
+STOP: TOTAL NO. of ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:469: ConvergenceWarning: lbfgs failed to converge (status=1):
+STOP: TOTAL NO. of ITERATIONS REACHED LIMIT.
+
+Increase the number of iterations (max_iter) or scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+{'tag': 'L_malaria_s3', 'readout': 'logreg_bits', 'param': 0.01, 'val_acc': 0.76361, 'test_acc': 0.77903, 'test_macroF1': 0.77903, 'fit_s': 80.6, 'd': 4704}
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:216: LinAlgWarning: Ill-conditioned matrix (rcond=1.17087e-08): result may not be accurate.
+  return linalg.solve(A, Xy, assume_a="pos", overwrite_a=True).T
+{'tag': 'L_malaria_s3', 'readout': 'ridge_states', 'param': 0.01, 'val_acc': 0.82623, 'test_acc': 0.82402, 'test_macroF1': 0.82338, 'fit_s': 0.9, 'd': 1568, 'converged': 1}
+{'tag': 'L_malaria_s3', 'readout': 'logreg_bits', 'param': 0.001, 'val_acc': 0.75998, 'test_acc': 0.76959, 'test_macroF1': 0.76959, 'fit_s': 23.6, 'd': 4704, 'converged': 1}

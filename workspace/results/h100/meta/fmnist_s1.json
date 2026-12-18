@@ -1,0 +1,1 @@
+{"ds": "fmnist", "reservoir": "LocalESN", "N": 32, "rho": 0.9, "leak": 0.3, "in_scale": 4.0, "win": 4, "topology": "local", "levels": 3, "seed": 1, "reservoir_s": 16.084224700927734, "W_in": 800, "W_nnz": 3072, "b": 32, "states": 1152, "bits_res": 3456}

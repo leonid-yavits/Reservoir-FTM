@@ -1,0 +1,1 @@
+{'tag': 'C100_animals6_res_s1', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 100, 'best_val': 0.57644, 'epoch': 22, 'test_at_best_val': 0.55772, 'test_macroF1': 0.51201, 'train_s_to_epoch': 1173.4, 'literals': 20829, 'd': 4704, 'platform': 'CPU'}

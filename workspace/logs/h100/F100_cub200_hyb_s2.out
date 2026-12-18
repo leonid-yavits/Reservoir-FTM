@@ -1,0 +1,1 @@
+{'tag': 'F100_cub200_hyb_s2', 'cfg': 'c100', 'seed': 2, 'epochs': 100, 'wall_s': 720.6, 'best_val': '0.04762', 'epoch': '13', 'test_at_best_val': '0.04808', 'literals': '15896125', 'train_s_to_epoch': '221.41', 'best_test_any_epoch': '0.05297', 'd': '10848'}

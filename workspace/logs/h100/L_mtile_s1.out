@@ -1,0 +1,9 @@
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:253: LinAlgWarning: Ill-conditioned matrix (rcond=1.35418e-08): result may not be accurate.
+  dual_coef = linalg.solve(K, y, assume_a="pos", overwrite_a=False)
+{'tag': 'L_mtile_s1', 'readout': 'ridge_states', 'param': 1, 'val_acc': 0.95327, 'test_acc': 0.96629, 'test_macroF1': 0.92838, 'fit_s': 0.0, 'd': 1568}
+{'tag': 'L_mtile_s1', 'readout': 'ridge_bits', 'param': 0.1, 'val_acc': 0.92523, 'test_acc': 0.97378, 'test_macroF1': 0.94787, 'fit_s': 0.0, 'd': 4704}
+{'tag': 'L_mtile_s1', 'readout': 'logreg_bits', 'param': 1, 'val_acc': 0.91589, 'test_acc': 0.95506, 'test_macroF1': 0.91922, 'fit_s': 0.4, 'd': 4704}
+/data/harelsh/rvftm/venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py:253: LinAlgWarning: Ill-conditioned matrix (rcond=1.13768e-09): result may not be accurate.
+  dual_coef = linalg.solve(K, y, assume_a="pos", overwrite_a=False)
+{'tag': 'L_mtile_s1', 'readout': 'ridge_states', 'param': 0.01, 'val_acc': 0.90654, 'test_acc': 0.93258, 'test_macroF1': 0.87111, 'fit_s': 0.0, 'd': 1568, 'converged': 1}
+{'tag': 'L_mtile_s1', 'readout': 'logreg_bits', 'param': 0.001, 'val_acc': 0.74766, 'test_acc': 0.72659, 'test_macroF1': 0.20321, 'fit_s': 0.4, 'd': 4704, 'converged': 1}

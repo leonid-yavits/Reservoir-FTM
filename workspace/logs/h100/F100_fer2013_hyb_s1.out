@@ -1,0 +1,1 @@
+{'tag': 'F100_fer2013_hyb_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 636.8, 'best_val': '0.44669', 'epoch': '96', 'test_at_best_val': '0.45486', 'literals': '15886', 'train_s_to_epoch': '598.85', 'best_test_any_epoch': '0.46489', 'd': '10848'}

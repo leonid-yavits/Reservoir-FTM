@@ -1,0 +1,364 @@
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\usepackage{comment}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{lineno}
+
+\journal{Future Generation Computer Systems}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Reservoir Fuzzy-Pattern Tsetlin Machine for Memory Efficient Image Classification}
+
+\author{Leonid Yavits\corref{cor1}}
+\ead{leonid.yavits@biu.ac.il}
+\cortext[cor1]{Corresponding author.}
+\address{Faculty of Engineering and EnICS Labs, Bar-Ilan University, Ramat Gan, Israel}
+
+\begin{abstract}
+Tsetlin machines classify data with propositional logic. Their inference consists of logic operations and counting, and their models are compact and interpretable. These properties suit memory constrained edge platforms. On natural images, however, a Tsetlin machine that operates on booleanized pixels needs many clauses and large memory to reach competitive accuracy. This paper presents the Reservoir Fuzzy-Pattern Tsetlin Machine (RvFTM). A fixed, untrained random convolutional reservoir maps each image to a feature vector. A thermometer code converts the features to bits. A Fuzzy-Pattern Tsetlin Machine learns the class rules from these bits. Only the Tsetlin machine is trained. We evaluate RvFTM on 20 public image classification sets from domains such as crop disease, remote sensing, medical imaging, industrial inspection and traffic signs. RvFTM is the most accurate Tsetlin machine on <<NBESTTM>> of the 20 sets. It improves the accuracy of the Fuzzy-Pattern Tsetlin Machine on raw pixels by <<GAINMEAN>>\% on average. It matches the accuracy of a logistic regression readout of the same reservoir, and it needs <<RATIO_TM>>$\times$ and <<RATIO_COTM>>$\times$ less model memory than the vanilla and coalesced Tsetlin machines trained on the same reservoir bits.
+\end{abstract}
+
+\begin{keyword}
+Tsetlin machine \sep reservoir computing \sep image classification \sep logic based machine learning \sep model memory \sep edge computing
+\end{keyword}
+
+\end{frontmatter}
+
+\linenumbers
+
+\section{Introduction}
+\label{sec:intro}
+
+Image classification moves from data centers to edge devices such as sensors, cameras and satellites. Such platforms limit the memory and the energy of the classifier. Deep neural networks reach high accuracy, but they store millions of real valued weights and execute billions of multiply accumulate operations per image.
+
+The Tsetlin machine (TM)~\cite{granmo2018tm} offers a different route. A TM represents each class by a set of conjunctive clauses over input bits and their negations. Teams of Tsetlin automata learn which literals each clause includes. Inference evaluates the clauses and counts their votes. It uses no multiplications and no real valued weights. The learned clauses are human readable. These properties make the TM attractive for low energy hardware~\cite{wheeldon2020tmhw}.
+
+Natural images challenge the TM. A clause over booleanized pixels captures a fixed pixel pattern. Translations, illumination changes and texture variation multiply the number of patterns the machine must learn. TM variants address this with convolutional clause evaluation~\cite{granmo2019ctm}, clause sharing across classes~\cite{glimsdal2021cotm}, ensembles of specialized machines~\cite{granmo2023composites} and fuzzy clause evaluation~\cite{hnilov2025fptm}. These variants learn their image features inside the clauses, from booleanized pixels or from handcrafted transforms.
+
+Reservoir computing~\cite{jaeger2001esn,maass2002lsm,lukosevicius2009rc} follows the opposite principle. A fixed random dynamical system, the reservoir, maps the input to a high dimensional state. Only a simple readout is trained. The reservoir needs no training and suits physical implementation, including photonic platforms~\cite{tanaka2019physical,vandoorne2014photonic,rafayelyan2020optical}. The readout, however, is usually a linear regression on real valued states. It stores full precision weights and computes dot products.
+
+This paper combines the two principles. A fixed random convolutional reservoir extracts image features. A thermometer code booleanizes them. A Fuzzy-Pattern Tsetlin Machine (FPTM)~\cite{hnilov2025fptm} learns logic rules over the resulting bits. We call the classifier the Reservoir Fuzzy-Pattern Tsetlin Machine (RvFTM). The reservoir gives the clauses local, pooled and partially translation invariant features. The FPTM readout keeps inference logic based and its model sparse.
+
+The contributions of this paper are as follows.
+\begin{itemize}
+\item We present RvFTM, a classifier that trains only a logic based readout on the booleanized states of a fixed random convolutional reservoir. We also present a hybrid variant, RvFTM-H, which adds booleanized pixels to the reservoir bits.
+\item We evaluate RvFTM on 20 public image sets from diverse application domains. We compare it with the FPTM, the vanilla TM and the coalesced TM, each trained on raw pixels and on the same reservoir bits. We also compare it with two reservoir readouts, ridge regression and logistic regression.
+\item We define a model memory metric that covers the reservoir and the readout, and we report it for every model and dataset.
+\item We analyze the results with paired statistical tests across datasets and with repeated runs under different random seeds.
+\end{itemize}
+
+Section~\ref{sec:background} reviews Tsetlin machines and reservoir computing. Section~\ref{sec:rvftm} describes RvFTM. Section~\ref{sec:memory} defines the memory metric. Section~\ref{sec:method} presents the evaluation methodology, and Section~\ref{sec:results} reports the results. Section~\ref{sec:conclusion} concludes the paper. The supplementary material holds the dataset details, the full hyperparameter settings and additional results.
+
+\section{Background and related work}
+\label{sec:background}
+
+\subsection{Tsetlin machines}
+
+A TM~\cite{granmo2018tm} classifies a binary input vector $\mathbf{x}\in\{0,1\}^d$. The $2d$ literals are the input bits and their negations. Each class owns a set of clauses. Each clause is a conjunction of the literals it includes. Half of the clauses vote for the class and half vote against it. The class with the largest vote sum wins. Each clause holds one Tsetlin automaton per literal. The automaton decides whether the clause includes or excludes that literal. Training rewards and penalizes the automata through two feedback types. The threshold $T$ controls how many clauses receive feedback, and the specificity $s$ controls how many literals a clause includes. Inference needs only the include decisions.
+
+The convolutional TM (CTM)~\cite{granmo2019ctm} evaluates each clause on every image patch and augments patches with their coordinates. It reports a peak accuracy of 89.56\% on Fashion-MNIST. The coalesced TM (CoTM)~\cite{glimsdal2021cotm} shares one clause pool among all classes and learns a weight per clause and class. With 50 clauses per class it reaches 89.66\% on Fashion-MNIST. Drop Clause~\cite{sharma2023dropclause} randomly removes clauses during training and reports 92.5\% on Fashion-MNIST with a CTM. TM Composites~\cite{granmo2023composites} combine specialized machines that operate on handcrafted image transforms, such as histograms of oriented gradients, adaptive Gaussian thresholding and color thermometers. They reach 93.0\% on Fashion-MNIST.
+
+The FPTM~\cite{hnilov2025fptm} replaces the all or nothing clause evaluation of the TM with fuzzy evaluation. A clause outputs a graded vote that decreases with the number of mismatched literals, up to a tolerance $L_F$. A literal budget $L$ limits clause growth during training. Fuzzy evaluation reduces the number of clauses that a given accuracy requires. With 20 clauses per class and a convolutional booleanization of the input, the FPTM reaches 93.19\% on Fashion-MNIST. With 8000 clauses per class and data augmentation it reaches 94.68\%.
+
+In all these works the clauses operate on booleanized pixels or on handcrafted image transforms. In RvFTM, the clauses operate on the booleanized states of a fixed random reservoir.
+
+\subsection{Reservoir computing}
+
+Echo state networks~\cite{jaeger2001esn} and liquid state machines~\cite{maass2002lsm} introduced reservoir computing. A randomly generated recurrent network maps the input stream to a high dimensional state, and a trained linear readout produces the output~\cite{lukosevicius2009rc}. Because the reservoir is never trained, it can be realized by physical systems~\cite{tanaka2019physical}. Photonic reservoirs operate on a silicon chip~\cite{vandoorne2014photonic} and, through multiple light scattering, with up to 50,000 optical nodes~\cite{rafayelyan2020optical}.
+
+Reservoir computing also classifies images. Tong and Tanaka combine untrained convolutional networks with reservoir computing for image recognition~\cite{tong2018cnnrc}. López-Ortiz et al. combine 20 parallel reservoirs of 1000 units each and report 89.13\% on Fashion-MNIST, while a single reservoir of 20,000 units reaches 88.70\%~\cite{lopezortiz2024mresn}. Random feature models follow the same principle without recurrence. Extreme learning machines train only the output layer of a network with random hidden weights~\cite{huang2006elm}. Saxe et al. show that convolutional pooling architectures with random weights are frequency selective and translation invariant~\cite{saxe2011random}.
+
+These reservoirs feed real valued readouts. RvFTM booleanizes the reservoir state and trains a logic based readout.
+
+\subsection{Booleanization}
+
+A TM needs binary inputs. A thermometer code represents a real value $v$ by $k$ bits. Bit $i$ equals one when $v$ exceeds the threshold $\theta_i$~\cite{buckman2018thermometer}. Unlike a one hot code, a thermometer code preserves order. A single literal therefore expresses ``$v$ is above $\theta_i$'' or ``$v$ is below $\theta_i$''.
+
+\section{Reservoir Fuzzy-Pattern Tsetlin Machine}
+\label{sec:rvftm}
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  node distance=0.45cm,
+  blk/.style={draw, rectangle, rounded corners=2pt, minimum height=1.25cm, align=center, font=\footnotesize, inner sep=3pt},
+  fixed/.style={blk, dashed},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[blk, minimum width=1.4cm] (img) {Image\\$H{\times}W{\times}C$};
+\node[fixed, right=of img, minimum width=2.2cm] (conv) {Random\\convolution\\$F$ filters $k{\times}k{\times}C$};
+\node[fixed, right=of conv, minimum width=1.3cm] (nl) {tanh};
+\node[fixed, right=of nl, minimum width=1.6cm] (pool) {Average\\pooling\\$p{\times}p$};
+\node[fixed, right=of pool, minimum width=1.9cm] (th) {Thermometer\\code\\(3 bits)};
+\node[blk, right=of th, minimum width=1.9cm, line width=1pt] (tm) {FPTM\\clauses\\and votes};
+\node[blk, right=of tm, minimum width=1.0cm] (out) {Class};
+\draw[arr] (img) -- (conv); \draw[arr] (conv) -- (nl); \draw[arr] (nl) -- (pool);
+\draw[arr] (pool) -- node[above, font=\scriptsize] {$\mathbf{s}$} (th);
+\draw[arr] (th) -- node[above, font=\scriptsize] {$\mathbf{b}$} (tm); \draw[arr] (tm) -- (out);
+\node[fit=(conv)(nl)(pool), draw, dotted, inner sep=5pt, label={[font=\footnotesize]above:Fixed random reservoir (never trained)}] {};
+\node[blk, below=0.9cm of pool, minimum width=2.4cm, dashed] (raw) {Pixel thermometer\\code (RvFTM-H only)};
+\draw[arr] (img) |- (raw);
+\draw[arr] (raw) -| (tm);
+\node[below=0.15cm of tm, font=\scriptsize] {trained};
+\end{tikzpicture}}
+\caption{RvFTM. Dashed blocks are fixed. Only the FPTM readout is trained. RvFTM-H adds the thermometer coded pixels to the reservoir bits.}
+\label{fig:arch}
+\end{figure}
+
+Fig.~\ref{fig:arch} shows RvFTM. It has three stages: a fixed random convolutional reservoir, a thermometer booleanization and an FPTM readout.
+
+\subsection{Random convolutional reservoir}
+
+The reservoir convolves the image with $F$ random filters of size $k\times k\times C$. Each filter weight is drawn once from a standard normal distribution. Each filter is then shifted to zero mean and scaled to unit Euclidean norm, and it receives a small random bias. A hyperbolic tangent follows the convolution. Average pooling over non overlapping $p\times p$ windows reduces the spatial size. For an input $\mathbf{x}$ with pixel values shifted to $[-0.5,0.5]$, the reservoir state is
+\begin{equation}
+\mathbf{s}=\mathrm{pool}_{p}\big(\tanh(\mathbf{W}\ast\mathbf{x}+\mathbf{c})\big),
+\label{eq:res}
+\end{equation}
+where $\mathbf{W}$ holds the filters, $\mathbf{c}$ the biases and $\ast$ denotes valid convolution. The reservoir is drawn once from a seed and never changes. Training touches neither the filters nor the biases. In this paper $F=32$, $k=5$ and $p=4$. A $32\times32\times3$ image thus yields $32\times7\times7=1568$ state values.
+
+The reservoir is feed forward. It has no recurrence because each image is a single static input. It shares the defining property of reservoir computing: a fixed random high dimensional map followed by a trained readout~\cite{lukosevicius2009rc,tanaka2019physical}.
+
+\subsection{Booleanization}
+
+Each state value receives a 3 bit thermometer code. The three thresholds of state $j$ are the quartiles of that state over the training set. The thresholds are computed once, before the readout is trained. The validation and test images use the same thresholds. A $32\times32\times3$ image yields $3\times1568=4704$ reservoir bits $\mathbf{b}$.
+
+The hybrid variant RvFTM-H appends booleanized pixels to $\mathbf{b}$. Each pixel channel value receives a 2 bit thermometer code with fixed thresholds $1/3$ and $2/3$. A $32\times32\times3$ image thus yields 6144 pixel bits and 10,848 bits in total.
+
+\subsection{FPTM readout}
+
+The FPTM~\cite{hnilov2025fptm} reads out the bits. Each class owns $n$ positive and $n$ negative clauses. A clause includes a set of literals. Let $m$ be the number of included literals that the input violates. The clause output is
+\begin{equation}
+c=\max\big(0,\,\min(|\mathcal{L}|,L_F)-m\big),
+\end{equation}
+where $|\mathcal{L}|$ is the number of included literals and $L_F$ is the fuzziness tolerance. The class score is the sum of the positive clause outputs minus the sum of the negative clause outputs. The class with the highest score is the prediction. Training uses Tsetlin automata feedback controlled by the vote threshold $T$, the specificity $S$ and the literal budget $L$~\cite{hnilov2025fptm}.
+
+Inference thus needs the reservoir, the thresholds and the lists of included literals. The FPTM stores each clause as a list of literal indices. Most clauses include few literals, so the model is sparse.
+
+\subsection{Training and inference}
+
+Training proceeds in two steps. First, every training image passes once through the reservoir, and the thresholds are fitted. Second, the FPTM trains on the bit vectors for a fixed number of epochs. The epoch with the highest validation accuracy is kept. The reservoir pass costs one forward pass per image. No gradient flows through the reservoir. Inference applies Eq.~\eqref{eq:res}, compares each state with its thresholds and evaluates the clauses.
+
+\section{Model memory}
+\label{sec:memory}
+
+This paper reports model memory, the number of bytes a model needs to classify an image. Table~\ref{tab:memformula} lists the storage format of each model. We count the parameters that inference needs, in the format of the implementation we use.
+
+The FPTM implementation stores each included literal as a 16 bit index and each clause list with a 16 bit length. The vanilla TM and CoTM implementations~\cite{tmu} store one include bit per Tsetlin automaton, that is $2d$ bits per clause. The CoTM adds a 32 bit weight per clause and class. The linear readouts store 32 bit weights and biases. The reservoir stores 32 bit filter weights and biases. The booleanizing models also store 32 bit thresholds, three per state value. The ridge readout operates on the real valued states and stores no thresholds.
+
+\begin{table}[t]
+\centering
+\caption{Model memory per image classifier. $K$: classes, $n$: clauses per class, $N_c$: shared CoTM clauses, $d$: input bits, $N_s$: reservoir states, $\ell$: included literals. $M_R=4(Fk^2C+F)$ bytes: reservoir filters and biases. $M_\theta=12N_s$ bytes: thermometer thresholds.}
+\label{tab:memformula}
+\scriptsize
+\begin{tabular}{lll}
+\toprule
+Model & Readout storage (bytes) & Reservoir storage (bytes)\\
+\midrule
+FPTM, RvFTM, RvFTM-H & $2\ell+2\cdot 2nK$ & $M_R+M_\theta$ (RvFTM, RvFTM-H)\\
+Vanilla TM & $2dnK/8$ & $M_R+M_\theta$ (on reservoir bits)\\
+CoTM & $2dN_c/8+4N_cK$ & $M_R+M_\theta$ (on reservoir bits)\\
+Ridge regression on states & $4(N_s+1)K$ & $M_R$\\
+Logistic regression on bits & $4(d+1)K$ & $M_R+M_\theta$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For a $32\times32\times3$ image, the reservoir and its thresholds occupy <<RESKB>>~KB. We report memory and not operation counts. The operation cost depends strongly on the hardware platform, especially for a fixed reservoir that a physical system can realize~\cite{tanaka2019physical}.
+
+\section{Evaluation methodology}
+\label{sec:method}
+
+\subsection{Datasets}
+
+Table~\ref{tab:datasets} lists the 20 image sets. They cover apparel, crops, produce, industrial and civil inspection, gestures, faces, street surfaces, animals, birds, materials, medical imaging, natural scenes, remote sensing, traffic signs and weather. All images are resized to $32\times32\times3$. Fashion-MNIST keeps its $28\times28\times1$ format. Where a set provides an official test split, we use it. Otherwise we draw a stratified 80/20 split with a fixed seed. GTSRB is split by physical track, so no track appears in both splits. In every set, 10\% of the training images form the validation split. Supplementary Section~S1 gives the sources and the split of each set.
+
+\begin{table}[t]
+\centering
+\caption{Image sets. Train, validation and test sizes in images.}
+\label{tab:datasets}
+\footnotesize
+\begin{tabular}{llrrrr}
+\toprule
+Dataset & Domain & Classes & Train & Val. & Test\\
+\midrule
+<<DS_ROWS>>
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Models}
+
+We compare nine models. Three are FPTMs: the FPTM on pixel bits, RvFTM on reservoir bits and RvFTM-H on both. The pixel bits of the FPTM are those of RvFTM-H (for Fashion-MNIST, a 4 bit thermometer with thresholds 0, 0.25, 0.5 and 0.75). Four are TM baselines: the vanilla TM and the CoTM, each on pixel bits and on the same reservoir bits as RvFTM. We denote the reservoir versions by TM$_\mathrm{R}$ and CoTM$_\mathrm{R}$. Two are reservoir readouts: ridge regression on the real valued states (Ridge$_\mathrm{S}$), which is the classical reservoir computing readout, and logistic regression on the reservoir bits (LogReg$_\mathrm{R}$). All reservoir models of a dataset use the same reservoir draw.
+
+\subsection{Settings}
+
+The TM models use one fixed hyperparameter setting for all datasets. The FPTM uses 100 clauses per class and polarity (200 for Fashion-MNIST), $T=20$, $S=200$, $L=16$ and $L_F=8$, and trains for 15 epochs. The vanilla TM uses 100 clauses per class, $T=25$ and $s=10$, and trains for 15 epochs. The CoTM uses 2000 shared clauses, $T=2000$ and $s=10$, and trains for 5 epochs. Fruits-360 uses 8 epochs for the FPTM and vanilla TM models. Each TM model reports the test accuracy at the epoch with the highest validation accuracy. The linear readouts select their regularization strength on the validation split. Supplementary Section~S2 lists all settings.
+
+The FPTM models run on the reference implementation~\cite{fptmcode}, without modification. The vanilla TM and CoTM run on the TMU library~\cite{tmu}. The linear readouts use scikit-learn~\cite{pedregosa2011sklearn}. All experiments run on a two core CPU.
+
+\subsection{Metrics and statistics}
+
+Accuracy is the fraction of correctly classified test images. Macro-F1 is the unweighted mean over classes of the F1 score, the harmonic mean of precision and recall. The rank of a model on a dataset is its position when the nine models are sorted by decreasing accuracy, with ties sharing the mean rank. The mean rank averages the ranks over the 20 datasets~\cite{demsar2006}. To compare two models across datasets, we use the Wilcoxon signed rank test~\cite{wilcoxon1945,demsar2006} on the 20 paired accuracies. The main experiments use one seed. For <<MS_N>> datasets we repeat the FPTM, RvFTM and RvFTM-H runs with two additional seeds, each of which draws a new reservoir and a new FPTM initialization.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Accuracy}
+
+\begin{table}[t]
+\centering
+\caption{Test accuracy (\%). Bold marks the best model of each dataset. The subscript R denotes a model on the reservoir bits, and Ridge$_\mathrm{S}$ is ridge regression on the real valued reservoir states. The last rows give the mean accuracy and the mean rank (lower is better) over the 20 datasets.}
+\label{tab:acc}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{FPTM family} & \multicolumn{4}{c}{TM baselines} & \multicolumn{2}{c}{Reservoir readouts}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-8}\cmidrule(lr){9-10}
+Dataset & FPTM & RvFTM & RvFTM-H & TM & TM$_\mathrm{R}$ & CoTM & CoTM$_\mathrm{R}$ & Ridge$_\mathrm{S}$ & LogReg$_\mathrm{R}$\\
+\midrule
+<<ACC_ROWS>>
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:acc} reports the test accuracy of the nine models on the 20 datasets. RvFTM or RvFTM-H is the most accurate model on <<NBESTALL>> datasets and the most accurate TM on <<NBESTTM>> datasets. On Malaria cells, CoTM$_\mathrm{R}$ exceeds RvFTM by <<MALARIA>>\%. RvFTM-H has the best mean rank, <<RANK_H>>, followed by RvFTM with <<RANK_R>> and LogReg$_\mathrm{R}$ with <<RANK_LR>>.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_gain.pdf}
+\caption{Accuracy difference of RvFTM and RvFTM-H relative to the FPTM on pixel bits, per dataset.}
+\label{fig:gain}
+\end{figure}
+
+\paragraph{Reservoir versus pixels} Fig.~\ref{fig:gain} shows the accuracy gain of the reservoir over pixel bits for the FPTM. RvFTM exceeds the FPTM on all 20 datasets ($p=<<P_RF>>$). The mean gain is <<GAINMEAN>>\% and the largest gain is <<GAINMAX>>\%, on GTSRB. The largest gains occur on traffic signs, satellite images, street surfaces, industrial defects and crop disease. In these sets the class depends on local shape or texture at varying positions. The pooled random filters encode such structure in a form that short clauses capture. The reservoir also lifts the other TMs. TM$_\mathrm{R}$ exceeds TM by <<GAIN_TM>>\% on average, and CoTM$_\mathrm{R}$ exceeds CoTM by <<GAIN_COTM>>\%. The reservoir is thus a general input transform for TMs.
+
+\paragraph{RvFTM versus other TMs} On the same reservoir bits, RvFTM exceeds TM$_\mathrm{R}$ on all 20 datasets by <<D_TMR>>\% on average, and it exceeds CoTM$_\mathrm{R}$ on 19 datasets by <<D_COTMR>>\% on average. Compared with the best TM baseline of each dataset, including the pixel versions, the better of RvFTM and RvFTM-H is <<D_BESTCOTM>>\% more accurate than the best CoTM and <<D_BESTTM>>\% more accurate than the best vanilla TM, on average.
+
+\paragraph{RvFTM versus reservoir readouts} RvFTM exceeds the classical ridge readout on 17 datasets, by <<D_RIDGE>>\% on average ($p=<<P_RIDGE>>$). RvFTM and LogReg$_\mathrm{R}$ read out the same bits. RvFTM is more accurate on 14 datasets and LogReg$_\mathrm{R}$ on 6. The mean difference is <<D_LR>>\% in favor of RvFTM, and the test finds no significant difference ($p=<<P_LR>>$). LogReg$_\mathrm{R}$ leads on Fruits-360, Oxford-IIIT Pet and CUB-200-2011, which have 37 to 199 classes, and on three of the four smallest training sets. On Pets and CUB-200-2011, which require fine grained distinction at $32\times32$ pixels, all nine models stay below 15\% accuracy. The logic based readout thus reaches the accuracy of a trained real valued readout of the same reservoir. Unlike that readout, it uses no multiplications at inference.
+
+\paragraph{Macro-F1} Supplementary Table~S3 reports macro-F1. The mean macro-F1 is <<F1_R>>\% for RvFTM, <<F1_H>>\% for RvFTM-H, <<F1_LR>>\% for LogReg$_\mathrm{R}$, <<F1_RIDGE>>\% for Ridge$_\mathrm{S}$ and <<F1_COTMR>>\% for CoTM$_\mathrm{R}$. The ordering of the TM models matches the accuracy ordering.
+
+\subsection{Seed variability}
+
+\begin{table}[t]
+\centering
+\caption{Test accuracy (\%) over three seeds, mean $\pm$ standard deviation. Each seed draws a new reservoir and a new FPTM initialization.}
+\label{tab:seeds}
+\footnotesize
+\begin{tabular}{lccc}
+\toprule
+Dataset & FPTM & RvFTM & RvFTM-H\\
+\midrule
+<<MS_ROWS>>
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:seeds} repeats the FPTM models with three seeds on <<MS_N>> datasets. <<MS_TEXT>>
+
+\subsection{Model memory}
+
+\begin{table}[t]
+\centering
+\caption{Model memory (KB) including the reservoir and the thresholds where a model uses them. Bold marks the smallest model of each dataset. The last row gives the geometric mean over the 20 datasets.}
+\label{tab:mem}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+Dataset & $K$ & FPTM & RvFTM & RvFTM-H & TM & TM$_\mathrm{R}$ & CoTM & CoTM$_\mathrm{R}$ & Ridge$_\mathrm{S}$ & LogReg$_\mathrm{R}$\\
+\midrule
+<<MEM_ROWS>>
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:mem} reports the model memory, and Fig.~\ref{fig:memacc} places each model by its geometric mean memory and its mean accuracy. RvFTM needs <<RATIO_TM>>$\times$ less memory than TM$_\mathrm{R}$ and <<RATIO_COTM>>$\times$ less than CoTM$_\mathrm{R}$, as geometric means over the datasets. It needs <<RATIO_LR>>$\times$ less memory than LogReg$_\mathrm{R}$, at the same mean accuracy. The FPTM on pixels and Ridge$_\mathrm{S}$ are the smallest models. The FPTM stores no reservoir, and Ridge$_\mathrm{S}$ stores one weight per state rather than per bit. They are <<GAINMEAN>>\% and <<D_RIDGE>>\% less accurate than RvFTM on average.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figs/fig_mem_acc.pdf}
+\caption{Mean test accuracy versus geometric mean model memory over the 20 datasets. Filled markers denote RvFTM and RvFTM-H.}
+\label{fig:memacc}
+\end{figure}
+
+The FPTM readout is sparse. On 17 of the 20 datasets, an RvFTM clause includes <<LITPC>> literals on average. The clauses grow larger on three datasets. CUB-200-2011 has about 40 training images per class. In Magnetic tile and HAM10000, the largest class holds 71\% and 67\% of the training images. On CUB-200-2011, RvFTM stores 5.1 million literals and needs more memory than CoTM$_\mathrm{R}$. The literal count adapts to the data, while the dense formats of the TM and CoTM implementations fix the memory in advance.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.7\linewidth]{figs/fig_fmnist_sweep.pdf}
+\caption{Fashion-MNIST test accuracy versus the number of included literals, for 20, 200 and 512 clauses per class and polarity.}
+\label{fig:sweep}
+\end{figure}
+
+Fig.~\ref{fig:sweep} shows the accuracy and literal count of the three FPTM models on Fashion-MNIST for 20, 200 and 512 clauses per class. At every literal count, RvFTM and RvFTM-H are more accurate than the FPTM on pixels. RvFTM with 20 clauses per class reaches <<SW_R20>>\% with <<SW_R20L>> thousand literals. The FPTM on pixels needs 512 clauses per class and <<SW_F512L>> thousand literals to reach <<SW_F512>>\%.
+
+\subsection{Comparison with published results on Fashion-MNIST}
+
+\begin{table}[t]
+\centering
+\caption{Fashion-MNIST accuracy of published TM and reservoir computing classifiers and of RvFTM.}
+\label{tab:published}
+\footnotesize
+\begin{tabular}{p{4.1cm}p{5.9cm}r}
+\toprule
+Model & Setting & Accuracy (\%)\\
+\midrule
+CTM~\cite{granmo2019ctm} & convolutional clauses, peak accuracy & 89.56\\
+CoTM~\cite{glimsdal2021cotm} & 50 clauses per class & 89.66\\
+CTM with Drop Clause~\cite{sharma2023dropclause} & convolutional clauses & 92.5\\
+TM Composite~\cite{granmo2023composites} & team of specialized TMs & 93.0\\
+FPTM~\cite{hnilov2025fptm} & 20 clauses per class, convolutional booleanization & 93.19\\
+FPTM~\cite{hnilov2025fptm} & 8000 clauses per class, augmentation & 94.68\\
+\midrule
+ESN~\cite{lopezortiz2024mresn} & 20,000 units, ridge readout & 88.70\\
+Multi reservoir ESN~\cite{lopezortiz2024mresn} & 20 $\times$ 1000 units, ridge readout & 89.13\\
+\midrule
+RvFTM (this work) & 200 clauses per class, no augmentation & <<FM_R>>\\
+RvFTM-H (this work) & 200 clauses per class, no augmentation & <<FM_H>>\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:published} compares RvFTM with published results on Fashion-MNIST. RvFTM and RvFTM-H exceed the published reservoir computing classifiers. Their readout uses 200 clauses per class, and their reservoir has 1152 states. The published TM results use convolutional clause evaluation, handcrafted image transforms, a convolutional booleanization or data augmentation. The reservoir of RvFTM is an input transform, and these techniques apply to its readout as well.
+
+\subsection{Discussion}
+
+The results support three observations. First, a fixed random reservoir is an effective input representation for TMs. It improves the accuracy of all three TM types on nearly every dataset, at no training cost. Second, among the readouts of the same reservoir, the FPTM combines the accuracy of logistic regression with a smaller and logic based model. Third, the FPTM readout keeps the model small. Its memory follows the complexity of the learned rules rather than the input width.
+
+The reservoir and the readout are separate stages with separate requirements. The reservoir is fixed, so a platform can realize it without storage for trainable weights, for example as a fixed filter bank in optics~\cite{tanaka2019physical,rafayelyan2020optical}. The readout consists of literal lists and counters, which suit memory constrained digital logic~\cite{wheeldon2020tmhw}.
+
+\paragraph{Scope} This paper reports classification accuracy and model memory. Hardware implementation and operation counts belong to future work on specific platforms.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper presented the Reservoir Fuzzy-Pattern Tsetlin Machine. A fixed random convolutional reservoir and a thermometer code turn images into bits, and a Fuzzy-Pattern Tsetlin Machine learns logic rules over them. Only the readout is trained. On 20 image sets, RvFTM is the most accurate Tsetlin machine on <<NBESTTM>> sets. It improves the Fuzzy-Pattern Tsetlin Machine on pixels by <<GAINMEAN>>\% on average. It matches logistic regression on the same reservoir bits, with <<RATIO_LR>>$\times$ less memory, and it needs <<RATIO_TM>>$\times$ and <<RATIO_COTM>>$\times$ less memory than the vanilla and coalesced Tsetlin machines on the same bits. Future work will realize the fixed reservoir in optics and pair it with a digital Tsetlin machine readout.
+
+\section*{CRediT authorship contribution statement}
+\textbf{Leonid Yavits:} Conceptualization, Methodology, Software, Validation, Investigation, Writing (original draft), Writing (review and editing).
+
+\section*{Declaration of competing interest}
+The author declares that he has no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Data availability}
+All image sets are public (Table~\ref{tab:datasets} and Supplementary Section~S1). The code and the result logs are available from the corresponding author on reasonable request.
+
+\section*{Declaration of generative AI use}
+AI was used in preparation of this work.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}

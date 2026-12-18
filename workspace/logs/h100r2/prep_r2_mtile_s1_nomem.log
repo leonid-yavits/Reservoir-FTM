@@ -1,0 +1,1 @@
+{'ds': 'mtile', 'variant': 'nomem', 'seed': 1, 'rho': 0.0, 'leak': 1.0, 'reservoir_s': 1.8841123580932617, 'W_in': 2400, 'W_nnz': 0, 'b': 32}

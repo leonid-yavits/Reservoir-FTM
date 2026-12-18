@@ -1,0 +1,1 @@
+{'tag': 'CV100_pets_s1', 'model': 'conv_coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'patch': 10, 'seed': 1, 'epochs': 100, 'best_val': 0.17766, 'epoch': 12, 'test_at_best_val': 0.13338, 'test_macroF1': 0.12269, 'train_s_to_epoch': 1137.1, 'platform': 'CPU'}

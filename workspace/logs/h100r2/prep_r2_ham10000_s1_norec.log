@@ -1,0 +1,1 @@
+{'ds': 'ham10000', 'variant': 'norec', 'seed': 1, 'rho': 0.0, 'leak': 0.3, 'reservoir_s': 4.194804430007935, 'W_in': 2400, 'W_nnz': 0, 'b': 32}

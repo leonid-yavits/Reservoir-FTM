@@ -1,0 +1,6 @@
+tag,readout,param,val_acc,test_acc,test_macroF1,fit_s,d,converged
+carbon_F32k5p4L3,logreg_bits,0.0001,0.44167,0.49667,0.47356,0.2,4704,1
+intel6_F32k5p4L3,logreg_bits,0.0001,0.60014,0.57567,0.55798,10.3,4704,1
+intel6_F32k5p4L3,logreg_bits,0.001,0.64505,0.647,0.64329,26.9,4704,1
+signdigits_F32k5p4L3,logreg_bits,10.0,0.84848,0.85819,0.85858,0.4,4704,1
+brainmri_F32k5p4L3,logreg_bits,10.0,0.91594,0.92601,0.92129,2.0,4704,1

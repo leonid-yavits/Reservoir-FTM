@@ -1,0 +1,1 @@
+{'tag': 'S100_fmnist_res_c512_s1', 'cfg': 'c512', 'seed': 1, 'epochs': 100, 'wall_s': 572.9, 'best_val': '0.91400', 'epoch': '69', 'test_at_best_val': '0.90520', 'literals': '126180', 'train_s_to_epoch': '422.94', 'best_test_any_epoch': '0.90860', 'd': '3456'}

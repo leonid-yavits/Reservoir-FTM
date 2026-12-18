@@ -1,0 +1,106 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{xiao2017fmnist}
+H.~Xiao, K.~Rasul, R.~Vollgraf, {Fashion-MNIST}: a novel image dataset for
+  benchmarking machine learning algorithms, arXiv preprint arXiv:1708.07747
+  (2017).
+\newblock \href {https://doi.org/10.48550/arXiv.1708.07747}
+  {\path{doi:10.48550/arXiv.1708.07747}}.
+
+\bibitem{muresan2018fruits}
+H.~Mure{\c{s}}an, M.~Oltean, Fruit recognition from images using deep learning,
+  Acta Universitatis Sapientiae, Informatica 10~(1) (2018) 26--42.
+\newblock \href {https://doi.org/10.2478/ausi-2018-0002}
+  {\path{doi:10.2478/ausi-2018-0002}}.
+
+\bibitem{intel2018scenes}
+{Intel}, Intel image classification (natural scenes), Kaggle,
+  \url{https://www.kaggle.com/datasets/puneet6060/intel-image-classification}
+  (2018).
+
+\bibitem{nickparvar2021brain}
+M.~Nickparvar, Brain tumor {MRI} dataset, Kaggle,
+  \url{https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset},
+  accessed December 2026.
+
+\bibitem{goodfellow2013fer}
+I.~J. Goodfellow, D.~Erhan, P.~L. Carrier, A.~Courville, M.~Mirza, B.~Hamner,
+  W.~Cukierski, Y.~Tang, D.~Thaler, D.-H. Lee, et~al., Challenges in
+  representation learning: A report on three machine learning contests, in:
+  Neural Information Processing (ICONIP 2013), Vol. 8228 of Lecture Notes in
+  Computer Science, Springer, 2013, pp. 117--124.
+\newblock \href {https://doi.org/10.1007/978-3-642-42051-1_16}
+  {\path{doi:10.1007/978-3-642-42051-1_16}}.
+
+\bibitem{wah2011cub}
+C.~Wah, S.~Branson, P.~Welinder, P.~Perona, S.~Belongie, The {Caltech-UCSD}
+  birds-200-2011 dataset, Tech. Rep. CNS-TR-2011-001, California Institute of
+  Technology (2011).
+
+\bibitem{stallkamp2012gtsrb}
+J.~Stallkamp, M.~Schlipsing, J.~Salmen, C.~Igel, Man vs. computer: Benchmarking
+  machine learning algorithms for traffic sign recognition, Neural Networks 32
+  (2012) 323--332.
+\newblock \href {https://doi.org/10.1016/j.neunet.2012.02.016}
+  {\path{doi:10.1016/j.neunet.2012.02.016}}.
+
+\bibitem{deb2020facemask}
+C.~Deb, Face mask detection, GitHub repository,
+  \url{https://github.com/chandrikadeb7/Face-Mask-Detection}, accessed December
+  2026.
+
+\bibitem{vestena2024pavements}
+K.~de~Moraes~Vestena, S.~P. Camboim, M.~A. Brovelli, D.~R. dos Santos,
+  Investigating the performance of open-vocabulary classification algorithms
+  for pathway and surface material detection in urban environments, ISPRS
+  International Journal of Geo-Information 13~(12) (2024) 422.
+\newblock \href {https://doi.org/10.3390/ijgi13120422}
+  {\path{doi:10.3390/ijgi13120422}}.
+
+\bibitem{silenzi2023carbon}
+A.~Silenzi, V.~Castorani, S.~Tomassini, N.~Falcionelli, P.~Contardo, A.~Bonci,
+  A.~F. Dragoni, P.~Sernani, Quality control of carbon look components via
+  surface defect classification with deep neural networks, Sensors 23~(17)
+  (2023) 7607.
+\newblock \href {https://doi.org/10.3390/s23177607}
+  {\path{doi:10.3390/s23177607}}.
+
+\bibitem{tschandl2018ham}
+P.~Tschandl, C.~Rosendahl, H.~Kittler, The {HAM10000} dataset, a large
+  collection of multi-source dermatoscopic images of common pigmented skin
+  lesions, Scientific Data 5 (2018) 180161.
+\newblock \href {https://doi.org/10.1038/sdata.2018.161}
+  {\path{doi:10.1038/sdata.2018.161}}.
+
+\bibitem{huang2020mtile}
+Y.~Huang, C.~Qiu, K.~Yuan, Surface defect saliency of magnetic tile, The Visual
+  Computer 36~(1) (2020) 85--96.
+\newblock \href {https://doi.org/10.1007/s00371-018-1588-5}
+  {\path{doi:10.1007/s00371-018-1588-5}}.
+
+\bibitem{ozgenel2019crack}
+{\c{C}}.~F. {\"O}zgenel, Concrete crack images for classification, Mendeley
+  Data, V2 (2019).
+\newblock \href {https://doi.org/10.17632/5y9wdsg2zt.2}
+  {\path{doi:10.17632/5y9wdsg2zt.2}}.
+
+\bibitem{rajaraman2018malaria}
+S.~Rajaraman, S.~K. Antani, M.~Poostchi, K.~Silamut, M.~A. Hossain, R.~J.
+  Maude, S.~Jaeger, G.~R. Thoma, Pre-trained convolutional neural networks as
+  feature extractors toward improved malaria parasite detection in thin blood
+  smear images, PeerJ 6 (2018) e4568.
+\newblock \href {https://doi.org/10.7717/peerj.4568}
+  {\path{doi:10.7717/peerj.4568}}.
+
+\bibitem{ajayi2018weather}
+G.~Ajayi, Multi-class weather dataset for image classification, Mendeley Data,
+  V1 (2018).
+\newblock \href {https://doi.org/10.17632/4drtyfjtfy.1}
+  {\path{doi:10.17632/4drtyfjtfy.1}}.
+
+\end{thebibliography}

@@ -1,0 +1,1 @@
+{'tag': 'F100r3_intel6_edgehyb_s1', 'cfg': 'c100', 'seed': 1, 'epochs': 100, 'wall_s': 216.5, 'best_val': '0.72131', 'epoch': '63', 'test_at_best_val': '0.69567', 'literals': '16394', 'train_s_to_epoch': '143.66', 'best_test_any_epoch': '0.69567', 'd': '10194'}

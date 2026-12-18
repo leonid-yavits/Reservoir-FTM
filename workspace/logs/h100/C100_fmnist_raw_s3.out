@@ -1,0 +1,1 @@
+{'tag': 'C100_fmnist_raw_s3', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 3, 'epochs': 100, 'best_val': 0.88217, 'epoch': 33, 'test_at_best_val': 0.8696, 'test_macroF1': 0.86839, 'train_s_to_epoch': 2184.4, 'literals': 56978, 'd': 3136, 'platform': 'CPU'}

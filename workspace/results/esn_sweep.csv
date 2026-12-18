@@ -1,0 +1,5 @@
+tag,cfg,seed,epochs,wall_s,best_val,epoch,test_at_best_val,literals,train_s_to_epoch,best_test_any_epoch,d
+ESW_fmnist_res_c20,c20,1,30,90.9,0.90083,30,0.89610,35835,64.89,0.89610,3456
+ESW_fmnist_hyb_c20,c20,1,30,125.1,0.90917,24,0.89950,37443,64.91,0.89980,6592
+ESW_fmnist_res_c512,c512,1,30,845.2,0.91150,27,0.90160,123956,699.52,0.90720,3456
+ESW_fmnist_hyb_c512,c512,1,30,967.8,0.91850,14,0.90530,126314,544.12,0.90920,6592

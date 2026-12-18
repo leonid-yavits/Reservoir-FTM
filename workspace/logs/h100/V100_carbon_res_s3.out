@@ -1,0 +1,1 @@
+{'tag': 'V100_carbon_res_s3', 'model': 'vanilla', 'clauses': 100, 'T': 25, 's': 10.0, 'seed': 3, 'epochs': 100, 'best_val': 0.51667, 'epoch': 64, 'test_at_best_val': 0.54, 'test_macroF1': 0.53801, 'train_s_to_epoch': 20.7, 'literals': 6309, 'd': 4704, 'platform': 'CPU'}

@@ -1,0 +1,1 @@
+{'tag': 'C100_fer2013_res_s1', 'model': 'coalesced', 'clauses': 2000, 'T': 2000, 's': 10.0, 'seed': 1, 'epochs': 100, 'best_val': 0.38084, 'epoch': 5, 'test_at_best_val': 0.38646, 'test_macroF1': 0.3008, 'train_s_to_epoch': 841.5, 'literals': 18845, 'd': 4704, 'platform': 'CPU'}
