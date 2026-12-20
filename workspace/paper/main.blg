@@ -22,45 +22,45 @@ Warning--empty year in tmu
 Warning--empty year in deb2020facemask
 Warning--empty pages in parkhi2012pets
 Warning--empty year in nickparvar2021brain
-You've used 142 entries,
+You've used 144 entries,
             2952 wiz_defined-function locations,
-            1474 strings with 37667 characters,
-and the built_in function-call counts, 49807 in all, are:
-= -- 4642
-> -- 2026
+            1482 strings with 37912 characters,
+and the built_in function-call counts, 50212 in all, are:
+= -- 4680
+> -- 2037
 < -- 39
-+ -- 770
-- -- 628
-* -- 3840
-:= -- 6731
-add.period$ -- 242
-call.type$ -- 142
-change.case$ -- 145
++ -- 775
+- -- 631
+* -- 3851
+:= -- 6792
+add.period$ -- 244
+call.type$ -- 144
+change.case$ -- 147
 chr.to.int$ -- 0
-cite$ -- 161
-duplicate$ -- 1482
-empty$ -- 5357
-format.name$ -- 752
-if$ -- 12707
+cite$ -- 163
+duplicate$ -- 1497
+empty$ -- 5409
+format.name$ -- 756
+if$ -- 12821
 int.to.chr$ -- 0
-int.to.str$ -- 142
-missing$ -- 134
-newline$ -- 534
-num.names$ -- 142
-pop$ -- 879
+int.to.str$ -- 144
+missing$ -- 136
+newline$ -- 540
+num.names$ -- 144
+pop$ -- 892
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 0
-skip$ -- 3297
+skip$ -- 3333
 stack$ -- 0
 substring$ -- 2527
-swap$ -- 558
+swap$ -- 560
 text.length$ -- 39
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 0
 warning$ -- 19
-while$ -- 344
-width$ -- 145
-write$ -- 1382
+while$ -- 346
+width$ -- 147
+write$ -- 1398
 (There were 19 warnings)

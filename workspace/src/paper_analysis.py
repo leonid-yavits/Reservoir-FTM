@@ -341,7 +341,7 @@ lines = []
 for i, d in enumerate(DS):
     mn = Mk[i].min()
     lines.append(f'{NAME[d]} & {NCLS[d]} & ' + ' & '.join(('\\textbf{%s}' if abs(v - mn) < 1e-9 else '%s') % (
-        f'{v:,.0f}' if v >= 10 else f'{v:.1f}') for v in Mk[i]) + ' \\\\')
+        f'{v:,.0f}' if v >= 100 else f'{v:.1f}') for v in Mk[i]) + ' \\\\')
 gm = np.exp(np.log(Mk).mean(0))
 lines.append('\\midrule')
 lines.append('Geo. mean & & ' + ' & '.join(f'{v:,.0f}' for v in gm) + ' \\\\')
@@ -353,9 +353,10 @@ for d in DS:
     if d == 'fmnist': ntr, nte = 60000, 10000
     else:
         z = np.load(os.path.join(D, d + '.npz')); ntr, nte = len(z['ytr']), len(z['yte'])
+    maj = 10.0 if d == 'fmnist' else 100.0 * np.bincount(z['yte']).max() / nte
     nva = int(ntr * 0.1); c = f"~\\cite{{{CITE[d]}}}" if d in CITE else ''
     res = '28$\\times$28$\\times$1' if d == 'fmnist' else '32$\\times$32$\\times$3'
-    lines.append(f'{NAME[d]}{c} & {DOMAIN[d]} & {NCLS[d]} & {ntr - nva:,} & {nva:,} & {nte:,} \\\\')
+    lines.append(f'{NAME[d]}{c} & {DOMAIN[d]} & {NCLS[d]} & {ntr - nva:,} & {nva:,} & {nte:,} & {maj:.1f} \\\\')
 open(os.path.join(GEN, 'tab_ds_rows.tex'), 'w').write('\n'.join(lines) + '\n')
 
 # literal / training-time supplementary table
@@ -695,3 +696,13 @@ fig.savefig(os.path.join(FIG, 'fig_fmnist_sweep.pdf'), bbox_inches='tight'); plt
 json.dump({k: v for k, v in sw.items()}, open(os.path.join(GEN, 'sweep.json'), 'w'))
 
 print(json.dumps(S, indent=1))
+
+_sl = []
+for _i, _d in enumerate(DS):
+    _h = bool(selH[_i]); _m = MEM[_d]['RvFTM-H' if _h else 'RvFTM'] / 1024
+    _sl.append(f"{NAME[_d]} & {100*VAL[_d]['RvFTM']:.2f} & {100*VAL[_d]['RvFTM-H']:.2f} & {'RvFTM-H' if _h else 'RvFTM'} & {sel[_i]:.2f} & {_m:,.0f} \\\\")
+_sm = np.array([MEM[_d]['RvFTM-H' if selH[_i] else 'RvFTM'] / 1024 for _i, _d in enumerate(DS)])
+_sl.append('\\midrule')
+_sl.append(f"Mean / geo. mean & & & & {sel.mean():.2f} & {np.exp(np.log(_sm).mean()):,.0f} \\\\")
+S['val-selected geomean KB'] = float(np.exp(np.log(_sm).mean()))
+open(os.path.join(GEN, 'tab_sel_rows.tex'), 'w').write('\n'.join(_sl) + '\n')

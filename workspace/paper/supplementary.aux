@@ -36,39 +36,43 @@
 \newlabel{sec:s-time}{{S6}{3}{Training and reservoir time}{section.6}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {S7}Convolutional CoTM}{3}{section.7}\protected@file@percent }
 \newlabel{sec:s-conv}{{S7}{3}{Convolutional CoTM}{section.7}{}}
-\bibstyle{elsarticle-num}
-\bibdata{references}
-\bibcite{xiao2017fmnist}{{1}{}{{}}{{}}}
-\bibcite{muresan2018fruits}{{2}{}{{}}{{}}}
 \@writefile{lot}{\contentsline {table}{\numberline {S3}{\ignorespaces Test macro-F1 (\%). Bold marks the best model of each dataset.}}{4}{table.3}\protected@file@percent }
 \newlabel{tab:s-f1}{{S3}{4}{Test macro-F1 (\%). Bold marks the best model of each dataset}{table.3}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {S8}FPTM on edge filtered pixels}{4}{section.8}\protected@file@percent }
 \newlabel{sec:s-edge}{{S8}{4}{FPTM on edge filtered pixels}{section.8}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {S9}Validation selected variant}{4}{section.9}\protected@file@percent }
+\newlabel{sec:s-sel}{{S9}{4}{Validation selected variant}{section.9}{}}
+\bibstyle{elsarticle-num}
+\bibdata{references}
+\bibcite{xiao2017fmnist}{{1}{}{{}}{{}}}
+\bibcite{muresan2018fruits}{{2}{}{{}}{{}}}
 \bibcite{intel2018scenes}{{3}{}{{}}{{}}}
 \bibcite{nickparvar2021brain}{{4}{}{{}}{{}}}
-\bibcite{goodfellow2013fer}{{5}{}{{}}{{}}}
-\bibcite{wah2011cub}{{6}{}{{}}{{}}}
 \@writefile{lot}{\contentsline {table}{\numberline {S4}{\ignorespaces Included literals of the trained FPTM models and input width in bits. The last column divides the RvFTM literals by the $nK$ clauses.}}{5}{table.4}\protected@file@percent }
 \newlabel{tab:s-lit}{{S4}{5}{Included literals of the trained FPTM models and input width in bits. The last column divides the RvFTM literals by the $nK$ clauses}{table.4}{}}
+\bibcite{goodfellow2013fer}{{5}{}{{}}{{}}}
+\bibcite{wah2011cub}{{6}{}{{}}{{}}}
 \bibcite{stallkamp2012gtsrb}{{7}{}{{}}{{}}}
 \bibcite{deb2020facemask}{{8}{}{{}}{{}}}
 \bibcite{vestena2024pavements}{{9}{}{{}}{{}}}
 \bibcite{silenzi2023carbon}{{10}{}{{}}{{}}}
+\@writefile{lot}{\contentsline {table}{\numberline {S5}{\ignorespaces RvFTM validation and test accuracy on Fashion-MNIST for several echo state reservoirs, 200 clauses per class, 15 epochs. $\rho $: spectral radius, $a$: leak rate, $g$: input scaling.}}{6}{table.5}\protected@file@percent }
+\newlabel{tab:s-sweep}{{S5}{6}{RvFTM validation and test accuracy on Fashion-MNIST for several echo state reservoirs, 200 clauses per class, 15 epochs. $\rho $: spectral radius, $a$: leak rate, $g$: input scaling}{table.5}{}}
 \bibcite{tschandl2018ham}{{11}{}{{}}{{}}}
 \bibcite{huang2020mtile}{{12}{}{{}}{{}}}
 \bibcite{ozgenel2019crack}{{13}{}{{}}{{}}}
-\@writefile{lot}{\contentsline {table}{\numberline {S5}{\ignorespaces RvFTM validation and test accuracy on Fashion-MNIST for several echo state reservoirs, 200 clauses per class, 15 epochs. $\rho $: spectral radius, $a$: leak rate, $g$: input scaling.}}{6}{table.5}\protected@file@percent }
-\newlabel{tab:s-sweep}{{S5}{6}{RvFTM validation and test accuracy on Fashion-MNIST for several echo state reservoirs, 200 clauses per class, 15 epochs. $\rho $: spectral radius, $a$: leak rate, $g$: input scaling}{table.5}{}}
 \bibcite{rajaraman2018malaria}{{14}{}{{}}{{}}}
+\@writefile{lot}{\contentsline {table}{\numberline {S6}{\ignorespaces Wall clock time on an Intel Xeon processor at 2.1~GHz with two cores. Reservoir: time per image measured on 2000 images, times the number of images of the dataset, including the training, validation and test splits. FPTM and RvFTM training: mean time per training epoch, measured over epochs 2 and 3 of a timing run in which the two models run back to back. LogReg$_\mathrm  {R}$: one fit on the seed 1 reservoir bits, from an earlier run on the same processor with its own validation selected regularization value. RvFTM inference: readout time per test image in the same timing run, batches of 64 images, two threads.}}{7}{table.6}\protected@file@percent }
+\newlabel{tab:s-time}{{S6}{7}{Wall clock time on an Intel Xeon processor at 2.1~GHz with two cores. Reservoir: time per image measured on 2000 images, times the number of images of the dataset, including the training, validation and test splits. FPTM and RvFTM training: mean time per training epoch, measured over epochs 2 and 3 of a timing run in which the two models run back to back. LogReg$_\mathrm {R}$: one fit on the seed 1 reservoir bits, from an earlier run on the same processor with its own validation selected regularization value. RvFTM inference: readout time per test image in the same timing run, batches of 64 images, two threads}{table.6}{}}
 \bibcite{ajayi2018weather}{{15}{}{{}}{{}}}
 \bibcite{rodan2011minimum}{{16}{}{{}}{{}}}
 \providecommand\NAT@force@numbers{}\NAT@force@numbers
-\@writefile{lot}{\contentsline {table}{\numberline {S6}{\ignorespaces Wall clock time on an Intel Xeon processor at 2.1~GHz with two cores. Reservoir: time per image measured on 2000 images, times the number of images of the dataset, including the training, validation and test splits. FPTM and RvFTM training: mean time per training epoch, measured over epochs 2 and 3 of a timing run in which the two models run back to back. LogReg$_\mathrm  {R}$: one fit on the seed 1 reservoir bits, from an earlier run on the same processor with its own validation selected regularization value. RvFTM inference: readout time per test image in the same timing run, batches of 64 images, two threads.}}{7}{table.6}\protected@file@percent }
-\newlabel{tab:s-time}{{S6}{7}{Wall clock time on an Intel Xeon processor at 2.1~GHz with two cores. Reservoir: time per image measured on 2000 images, times the number of images of the dataset, including the training, validation and test splits. FPTM and RvFTM training: mean time per training epoch, measured over epochs 2 and 3 of a timing run in which the two models run back to back. LogReg$_\mathrm {R}$: one fit on the seed 1 reservoir bits, from an earlier run on the same processor with its own validation selected regularization value. RvFTM inference: readout time per test image in the same timing run, batches of 64 images, two threads}{table.6}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {S7}{\ignorespaces Test accuracy (\%) over three seeds, mean $\pm $ standard deviation. Each seed draws a new reservoir and repeats the training of every readout. For the FPTM, it also sets the sample order and the random feedback draws. Bold marks the best FPTM model.}}{8}{table.7}\protected@file@percent }
 \newlabel{tab:s-seeds}{{S7}{8}{Test accuracy (\%) over three seeds, mean $\pm $ standard deviation. Each seed draws a new reservoir and repeats the training of every readout. For the FPTM, it also sets the sample order and the random feedback draws. Bold marks the best FPTM model}{table.7}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {S8}{\ignorespaces Test accuracy (\%) with seed 1 of the FPTM on pixel bits, the convolutional CoTM on pixel bits (Conv.\ CoTM), RvFTM and RvFTM-H. Bold marks the best model.}}{9}{table.8}\protected@file@percent }
 \newlabel{tab:s-conv}{{S8}{9}{Test accuracy (\%) with seed 1 of the FPTM on pixel bits, the convolutional CoTM on pixel bits (Conv.\ CoTM), RvFTM and RvFTM-H. Bold marks the best model}{table.8}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {S9}{\ignorespaces Test accuracy (\%) with seed 1 of the FPTM on pixel bits, the FPTM on edge bits (Edge), the FPTM on edge and pixel bits (Edge+pixel), RvFTM and RvFTM-H. Bold marks the best model.}}{10}{table.9}\protected@file@percent }
 \newlabel{tab:s-edge}{{S9}{10}{Test accuracy (\%) with seed 1 of the FPTM on pixel bits, the FPTM on edge bits (Edge), the FPTM on edge and pixel bits (Edge+pixel), RvFTM and RvFTM-H. Bold marks the best model}{table.9}{}}
-\gdef \@abspage@last{10}
+\@writefile{lot}{\contentsline {table}{\numberline {S10}{\ignorespaces Validation selected variant RvFTM$_\mathrm  {V}$. Val.: mean validation accuracy over three seeds (\%). Test: mean test accuracy of the selected variant (\%). Memory: model memory of the selected variant (KB), mean over seeds. Last row: mean test accuracy and geometric mean memory.}}{11}{table.10}\protected@file@percent }
+\newlabel{tab:s-sel}{{S10}{11}{Validation selected variant RvFTM$_\mathrm {V}$. Val.: mean validation accuracy over three seeds (\%). Test: mean test accuracy of the selected variant (\%). Memory: model memory of the selected variant (KB), mean over seeds. Last row: mean test accuracy and geometric mean memory}{table.10}{}}
+\gdef \@abspage@last{11}

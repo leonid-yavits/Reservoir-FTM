@@ -60,7 +60,7 @@ V = {
     'SW_F512': f"{sw['FPTM']['c512'][1]:.2f}", 'SW_F512L': f"{sw['FPTM']['c512'][0] / 1000:.1f}",
     'FM_R': f"{A[ds.index('fmnist')][1]:.2f}", 'FM_H': f"{A[ds.index('fmnist')][2]:.2f}",
     'MS_N': str(S['multiseed datasets']),
-    'ACC_ROWS': rd('tab_acc_rows.tex'), 'MEM_ROWS': rd('tab_mem_rows.tex'), 'DS_ROWS': rd('tab_ds_rows.tex'),
+    'ACC_ROWS': rd('tab_acc_rows.tex'), 'MEM_ROWS': rd('tab_mem_rows.tex'), 'DS_ROWS': rd('tab_ds_rows.tex'), 'SEL_ROWS': rd('tab_sel_rows.tex'),
     'MS_ROWS': rd('tab_ms_rows.tex'), 'F1_ROWS': rd('tab_f1_rows.tex'), 'LIT_ROWS': rd('tab_lit_rows.tex'),
     'REG_ROWS': rd('tab_reg_rows.tex'),
 }
@@ -123,7 +123,7 @@ V['P_LR_RAW'] = pfmt(S['RvFTM vs LogReg-res']['p']); V['F1N'] = str(S['f1 sets']
 rr = S['RvFTM memory KB range']; V['RV_MEM_RANGE'] = f"from {rr[0]:,.0f}~KB to {rr[1]:,.0f}~KB"
 V['FIT64'], V['FIT128'], V['FIT256'] = (str(S['RvFTM fits within'][k]) for k in ('64', '128', '256'))
 V['TT_MED'] = f"{S['train time RvFTM s median']:,.1f}"; V['TT_MIN'] = f"{S['train time RvFTM s range'][0]:,.1f}"
-V['TT_MAX'] = f"{S['train time RvFTM s range'][1]:,.1f}"; V['INF_MIN'] = f"{S['infer us RvFTM range'][0]:,.1f}"; V['RESPI_MIN'] = f"{S['reservoir ms per image range'][0]:.2f}"; V['RESPI_MAX'] = f"{S['reservoir ms per image range'][1]:.2f}"; V['CUB_KB'] = f"{S['cub RvFTM KB']:,.0f}"; V['INF_MED'] = f"{S['infer us RvFTM median']:,.1f}"; V['INF_MAX'] = f"{S['infer us RvFTM range'][1]:,.0f}"; V['RES_MAX'] = f"{S['reservoir pass s max']:,.1f}"
+V['TT_MAX'] = f"{S['train time RvFTM s range'][1]:,.1f}"; V['INF_MIN'] = f"{S['infer us RvFTM range'][0]:,.1f}"; V['RESPI_MIN'] = f"{S['reservoir ms per image range'][0]:.1f}"; V['RESPI_MAX'] = f"{S['reservoir ms per image range'][1]:.1f}"; V['CUB_KB'] = f"{S['cub RvFTM KB']:,.0f}"; V['INF_MED'] = f"{S['infer us RvFTM median']:,.1f}"; V['INF_MAX'] = f"{S['infer us RvFTM range'][1]:,.0f}"; V['RES_MAX'] = f"{S['reservoir pass s max']:,.1f}"
 V['FM20KB'] = f"{S['fmnist RvFTM c20 KB']:.0f}"; V['FILTKB'] = f"{S['filters KB (32x32x3)']:.1f}"; V['THRKB'] = f"{S['thresholds KB (32x32x3)']:.1f}"
 ml = S.get('multiseed RvFTM vs LogReg')
 V['MS_LR_TEXT'] = (f"Over the three reservoir draws, RvFTM has a higher mean accuracy than LogReg$_\\mathrm{{R}}$ on {ml['wins']} of the {S['multiseed datasets']} datasets. The mean difference is {abs(ml['mean_diff']):.1f}\\% in favor of {'RvFTM' if ml['mean_diff'] > 0 else 'LogReg$_\\mathrm{R}$'} (Wilcoxon $p={pfmt(ml['p'])}$)." if ml else '')

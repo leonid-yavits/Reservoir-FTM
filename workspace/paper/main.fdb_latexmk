@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1797601848.21259 "main.aux" "main.bbl" "main" 1797601848.8701 0
+["bibtex main"] 1797762640.79311 "main.aux" "main.bbl" "main" 1797762641.39289 0
   "./elsarticle-num.bst" 1796391639.12787 29462 43db4fe246825ec69ed81b2463c17f04 ""
-  "./references.bib" 1797601811.56037 52711 e2152fef23c2f35e52b4edde9567bca6 ""
-  "main.aux" 1797601848.75371 24256 a6170dd4692f6825e948e98484f742fe "pdflatex"
+  "./references.bib" 1797762592.08579 53106 0218607179845cba9b5862b0a5f42200 ""
+  "main.aux" 1797762641.28247 24531 3eb8a4835286df50a5ab46e2d4957481 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1797601848.23328 "main.tex" "main.pdf" "main" 1797601848.87031 0
+["pdflatex"] 1797762640.81068 "main.tex" "main.pdf" "main" 1797762641.39306 0
   "/etc/texmf/tex/latex/sandbox/graphics.cfg" 1795172207 976 b9c872088b0e8d55cdc2b8771cca88d5 ""
   "/etc/texmf/web2c/texmf.cnf" 1795172207 1229 7706eb4027717dda55cce69422de04e0 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/adobe/symbol/psyr.tfm" 1136768653 1408 5937f58aa508ea2cea4901c07d10f5fe ""
@@ -219,14 +219,14 @@
   "/var/lib/texmf/fonts/pk/ljfour/jknappen/ec/tcrm1200.600pk" 1795172207 14040 373d67830ca51e91308acf46be4af314 ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1795172207 6831002 9879c82672716631ba081dc2721aa397 ""
   "elsarticle.cls" 1796391639.12783 26090 66cc8c18d3a84663c23a99f1778a02ea ""
-  "figs/fig_fmnist_sweep.pdf" 1797601827.53371 18093 824496bd026f3729564ce64158edd648 ""
-  "figs/fig_gain.pdf" 1797601827.24171 26209 c004541c4ea68ccbb6f1b3f51011c376 ""
-  "figs/fig_mem_acc.pdf" 1797601827.42571 18357 31a7137bd30479b3a433596d4ed5dff3 ""
-  "main.aux" 1797601848.75371 24256 a6170dd4692f6825e948e98484f742fe "pdflatex"
-  "main.bbl" 1797601848.22571 42692 463d6c46808b32e1aaf80e749aa694ed "bibtex main"
-  "main.out" 1797601848.75371 3555 11723c65cb6adba74354a46d7a8f0c7e "pdflatex"
-  "main.spl" 1797601848.75371 43 2928c360112602ef4e96605f60652299 "pdflatex"
-  "main.tex" 1797601828.39771 69897 b077e6186e3aba4ef2be5f93521113d3 ""
+  "figs/fig_fmnist_sweep.pdf" 1797762635.33846 18093 244797618339609168033ff573bca110 ""
+  "figs/fig_gain.pdf" 1797762635.07047 26209 95075618ddb726122ac24d81bfa0a14c ""
+  "figs/fig_mem_acc.pdf" 1797762635.23447 18357 ffcc34868370d4c70a8748d4932da39a ""
+  "main.aux" 1797762641.28247 24531 3eb8a4835286df50a5ab46e2d4957481 "pdflatex"
+  "main.bbl" 1797762640.80647 42973 8323655c272a5110ec238fb28f8752b9 "bibtex main"
+  "main.out" 1797762641.28247 3555 11723c65cb6adba74354a46d7a8f0c7e "pdflatex"
+  "main.spl" 1797762641.28247 43 2928c360112602ef4e96605f60652299 "pdflatex"
+  "main.tex" 1797762636.42666 70659 347f13d0d7bfe4afb45401d1b216d7a8 ""
   (generated)
   "main.aux"
   "main.log"

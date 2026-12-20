@@ -52,7 +52,7 @@ The contributions of this paper are as follows.
 \begin{itemize}
 \item We present RvFTM and a hybrid variant, RvFTM-H, which adds booleanized pixels to the reservoir bits. One reservoir configuration serves all 20 datasets, and only the readout is trained per task.
 \item We evaluate RvFTM on 20 public image datasets from diverse application domains. We compare it with the FPTM on pixel bits and with the vanilla TM and the coalesced TM, each trained on pixel bits and on the same reservoir bits. We also compare it with two real valued reservoir readouts.
-\item We define a model memory metric that covers the reservoir and the readout. We report it for every model and dataset, and we compare all TMs in the same sparse storage format. We relate the memory to microcontroller memory sizes and to the partition between a fixed front end and a digital readout.
+\item We report the model memory of the reservoir and the readout for every model and dataset, and we compare all TMs in the same sparse storage format. We relate the memory to microcontroller memory sizes and to the partition between a fixed front end and a digital readout.
 \item We analyze the results with nonparametric tests across datasets, with three seeds for every model and dataset, each with its own reservoir draw.
 \end{itemize}
 
@@ -83,7 +83,7 @@ Echo state networks (ESNs)~\cite{jaeger2001esn} and liquid state machines~\cite{
 
 Optical hardware also accelerates neural network inference. Coherent nanophotonic circuits perform matrix multiplication~\cite{shen2017deep}. Diffractive layers implement trained networks in free space~\cite{lin2018diffractive}. Hybrid classifiers combine a diffractive optical front end with an electronic network~\cite{mengu2020hybrid}. Wetzstein et al. review optical computing for artificial intelligence inference~\cite{wetzstein2020inference}.
 
-Reservoir computing also classifies images. Tong and Tanaka combine untrained convolutional networks with reservoir computing for image recognition~\cite{tong2018cnnrc}. Echo state networks also recognize handwritten digits, including noisy ones~\cite{schaetti2016mnist,jalalvand2018noisy}. López-Ortiz et al. combine 20 parallel reservoirs of 1000 units each and report 89.13\% on Fashion-MNIST, while a single reservoir of 20,000 units reaches 88.70\%~\cite{lopezortiz2024mresn}. Random feature models follow the same principle without recurrence. Random convolutional kernels with a linear classifier reach state of the art accuracy in time series classification at a small computational cost~\cite{dempster2020rocket}. In object recognition, a two stage system with random filters reaches almost 63\% on Caltech-101 when it uses suitable nonlinearities and pooling~\cite{jarrett2009best}. Single layer networks of unsupervised features with dense extraction and pooling reach high accuracy on CIFAR-10 and NORB~\cite{coates2011analysis}. Random Fourier features approximate kernel machines with linear models~\cite{rahimi2007random}. Multiple light scattering computes such random projections optically~\cite{saade2016random}. Extreme learning machines train only the output layer of a network with random hidden weights~\cite{huang2006elm}. Randomized residual convolutional networks apply random untrained weights in deep architectures~\cite{gal_rescnn2026}. Saxe et al. show that convolutional pooling architectures with random weights are frequency selective and translation invariant~\cite{saxe2011random}.
+Reservoir computing also classifies images. Tong and Tanaka combine untrained convolutional networks with reservoir computing for image recognition~\cite{tong2018cnnrc}. Echo state networks also recognize handwritten digits, including noisy ones~\cite{schaetti2016mnist,jalalvand2018noisy}. López-Ortiz et al. combine 20 parallel reservoirs of 1000 units each and report 89.13\% on Fashion-MNIST, while a single reservoir of 20,000 units reaches 88.70\%~\cite{lopezortiz2024mresn}. Random feature models follow the same principle without recurrence. Random convolutional kernels with a linear classifier reach state of the art accuracy in time series classification at a small computational cost~\cite{dempster2020rocket}. In object recognition, a two stage system with random filters reaches almost 63\% on Caltech-101 when it uses suitable nonlinearities and pooling~\cite{jarrett2009best}. Single layer networks of unsupervised features with dense extraction and pooling reach high accuracy on CIFAR-10 and NORB~\cite{coates2011analysis}. Random Fourier features approximate kernel machines with linear models~\cite{rahimi2007random}. Multiple light scattering computes such random projections optically~\cite{saade2016random}. Extreme learning machines train only the output layer of a network with random hidden weights~\cite{huang2006elm}. Randomized residual convolutional networks apply random untrained weights in deep architectures~\cite{gal_rescnn2026}. Saxe et al. show that convolutional pooling architectures with random weights are frequency selective and translation invariant~\cite{saxe2011random}. Binary reservoir states also arise in cellular automata reservoirs. Yilmaz uses elementary cellular automata as the reservoir~\cite{yilmaz2014ca}. Nichele and Gundersen use non uniform binary cellular automata~\cite{nichele2017ca}.
 
 Integer echo state networks replace the recurrent matrix multiplication with a cyclic shift and hold states of a few bits~\cite{kleyko2022intesn}. These reservoirs and random feature models feed real valued readouts. RvFTM booleanizes the reservoir state and trains a logic based readout.
 
@@ -166,7 +166,7 @@ for a nonempty clause, where $L_F$ is the fuzziness tolerance. An empty clause o
 
 Each literal of each clause has a Tsetlin automaton with 256 states. The literal is included when its automaton state reaches the include limit of 200. All automata start one state below the include limit, so all clauses start empty. For each training sample, every class updates its clauses. Let $v$ be the class score, clipped to $[-T,T]$. For the target class, each clause receives feedback with probability $(T-v)/(2T)$. For every other class, the probability is $(T+v)/(2T)$. The vote threshold $T$ thus stops feedback once a class score is decided. The positive clauses of the target class and the negative clauses of the other classes receive the first feedback type. The remaining clauses receive the second type.
 
-The first feedback type learns frequent patterns. If the clause output is positive, the automata of the literals that the input satisfies move one state toward inclusion. This step applies only while the clause holds at most $L$ literals. The literal budget $L$ thus limits the growth of a clause under the first feedback type. The excluded literals that the input violates move one state toward exclusion. If the clause output is zero, $2\,\mathrm{round}(d/S)$ automata, drawn at random with replacement, move one state toward exclusion, half for the input bits and half for their negations. The parameter $S$ thus sets the specificity of the clauses, in the role of $s$ in the vanilla TM. The second feedback type separates the classes. If the clause output is positive, the excluded literals that the input violates move one state toward inclusion. The clause thus learns to reject inputs of the wrong class. A single update can move several automata past the include limit at once, so a clause can exceed $L$ literals. Clause size constrained TMs also condition the first feedback type on the clause length, and their automata start to exclude literals once a clause exceeds the limit~\cite{abeyrathna2023csc}.
+The first feedback type learns frequent patterns. If the clause output is positive, the automata of the literals that the input satisfies move one state toward inclusion. This step applies only while the clause holds at most $L$ literals. The literal budget $L$ thus limits the growth of a clause under the first feedback type. The excluded literals that the input violates move one state toward exclusion. If the clause output is zero, $2\,\mathrm{round}(d/S)$ automata, drawn at random with replacement, move one state toward exclusion, half for the input bits and half for their negations. The parameter $S$ thus sets the specificity of the clauses, in the role of $s$ in the vanilla TM. The second feedback type separates the classes. If the clause output is positive, the excluded literals that the input violates move one state toward inclusion. The clause thus learns to reject inputs of the wrong class. A single update can move several automata past the include limit at once, so a clause can exceed $L$ literals. Section~\ref{sec:mem} reports the resulting clause sizes. Clause size constrained TMs also condition the first feedback type on the clause length, and their automata start to exclude literals once a clause exceeds the limit~\cite{abeyrathna2023csc}.
 
 Algorithm~\ref{alg:rvftm} lists the training and inference steps. As in the reference implementation~\cite{fptmcode}, parallel threads update the shared automata without locks. No gradient flows through the reservoir. The reservoir cost is paid once per image, and the FPTM epochs operate on the stored bits. Inference needs the reservoir, the thresholds and the lists of included literals. The FPTM stores each clause as a list of literal indices. Each clause includes a small fraction of the $2d$ literals, so the model is sparse. The readout evaluates Eq.~\eqref{eq:fuzzy} with comparisons, counting and additions only.
 
@@ -237,33 +237,33 @@ Table~\ref{tab:datasets} lists the 20 image datasets. They cover apparel, crops,
 
 \begin{table}[t]
 \centering
-\caption{Datasets. Train, validation and test sizes in images.}
+\caption{Datasets. Train, validation and test sizes in images. Maj.: accuracy of predicting the most frequent class of the test split.}
 \label{tab:datasets}
 \footnotesize
-\begin{tabular}{llrrrr}
+\begin{tabular}{llrrrrr}
 \toprule
-Dataset & Domain & Classes & Train & Val. & Test\\
+Dataset & Domain & Classes & Train & Val. & Test & Maj. (\%)\\
 \midrule
-Fashion-MNIST~\cite{xiao2017fmnist} & Apparel & 10 & 54,000 & 6,000 & 10,000 \\
-PlantVillage~\cite{hughes2015plantvillage} & Crop disease & 38 & 39,111 & 4,345 & 10,849 \\
-Fruits-360~\cite{muresan2018fruits} & Produce & 131 & 60,923 & 6,769 & 22,688 \\
-Magnetic tile~\cite{huang2020mtile} & Industrial defects & 6 & 970 & 107 & 267 \\
-Sign digits~\cite{mavi2020signdigits} & Gesture & 10 & 1,488 & 165 & 409 \\
-Face mask~\cite{deb2020facemask} & Faces & 2 & 2,947 & 327 & 818 \\
-Pavement types~\cite{vestena2024pavements} & Street surfaces & 10 & 3,600 & 400 & 1,000 \\
-Oxford-IIIT Pet~\cite{parkhi2012pets} & Fine grained animals & 37 & 5,322 & 591 & 1,477 \\
-Animals (6) & Animals & 6 & 12,071 & 1,341 & 1,845 \\
-CUB birds~\cite{wah2011cub} & Fine grained birds & 199 & 7,371 & 819 & 1,227 \\
-Carbon defects~\cite{silenzi2023carbon} & Material defects & 3 & 1,080 & 120 & 300 \\
-Brain MRI~\cite{nickparvar2021brain} & Medical (MRI) & 4 & 5,141 & 571 & 1,311 \\
-Intel scenes~\cite{intel2018scenes} & Natural scenes & 6 & 12,631 & 1,403 & 3,000 \\
-EuroSAT~\cite{helber2019eurosat} & Remote sensing & 10 & 19,440 & 2,160 & 5,400 \\
-Malaria cells~\cite{rajaraman2018malaria} & Medical (microscopy) & 2 & 19,842 & 2,204 & 5,512 \\
-Concrete crack~\cite{ozgenel2019crack} & Civil infrastructure & 2 & 28,800 & 3,200 & 8,000 \\
-GTSRB~\cite{stallkamp2012gtsrb} & Traffic signs & 43 & 28,728 & 3,191 & 7,290 \\
-Weather~\cite{ajayi2018weather} & Weather & 4 & 811 & 90 & 224 \\
-HAM10000~\cite{tschandl2018ham} & Medical (dermatoscopy) & 7 & 3,609 & 400 & 999 \\
-FER-2013~\cite{goodfellow2013fer} & Facial expression & 7 & 25,839 & 2,870 & 7,178 \\
+Fashion-MNIST~\cite{xiao2017fmnist} & Apparel & 10 & 54,000 & 6,000 & 10,000 & 10.0 \\
+PlantVillage~\cite{hughes2015plantvillage} & Crop disease & 38 & 39,111 & 4,345 & 10,849 & 10.1 \\
+Fruits-360~\cite{muresan2018fruits} & Produce & 131 & 60,923 & 6,769 & 22,688 & 1.4 \\
+Magnetic tile~\cite{huang2020mtile} & Industrial defects & 6 & 970 & 107 & 267 & 71.2 \\
+Sign digits~\cite{mavi2020signdigits} & Gesture & 10 & 1,488 & 165 & 409 & 10.0 \\
+Face mask~\cite{deb2020facemask} & Faces & 2 & 2,947 & 327 & 818 & 52.8 \\
+Pavement types~\cite{vestena2024pavements} & Street surfaces & 10 & 3,600 & 400 & 1,000 & 10.0 \\
+Oxford-IIIT Pet~\cite{parkhi2012pets} & Fine grained animals & 37 & 5,322 & 591 & 1,477 & 2.7 \\
+Animals (6) & Animals & 6 & 12,071 & 1,341 & 1,845 & 25.6 \\
+CUB birds~\cite{wah2011cub} & Fine grained birds & 199 & 7,371 & 819 & 1,227 & 0.6 \\
+Carbon defects~\cite{silenzi2023carbon} & Material defects & 3 & 1,080 & 120 & 300 & 33.3 \\
+Brain MRI~\cite{nickparvar2021brain} & Medical (MRI) & 4 & 5,141 & 571 & 1,311 & 30.9 \\
+Intel scenes~\cite{intel2018scenes} & Natural scenes & 6 & 12,631 & 1,403 & 3,000 & 18.4 \\
+EuroSAT~\cite{helber2019eurosat} & Remote sensing & 10 & 19,440 & 2,160 & 5,400 & 11.1 \\
+Malaria cells~\cite{rajaraman2018malaria} & Medical (microscopy) & 2 & 19,842 & 2,204 & 5,512 & 50.0 \\
+Concrete crack~\cite{ozgenel2019crack} & Civil infrastructure & 2 & 28,800 & 3,200 & 8,000 & 50.0 \\
+GTSRB~\cite{stallkamp2012gtsrb} & Traffic signs & 43 & 28,728 & 3,191 & 7,290 & 6.2 \\
+Weather~\cite{ajayi2018weather} & Weather & 4 & 811 & 90 & 224 & 31.7 \\
+HAM10000~\cite{tschandl2018ham} & Medical (dermatoscopy) & 7 & 3,609 & 400 & 999 & 67.1 \\
+FER-2013~\cite{goodfellow2013fer} & Facial expression & 7 & 25,839 & 2,870 & 7,178 & 24.7 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -274,13 +274,13 @@ We compare nine models. Three are FPTMs: the FPTM on pixel bits, RvFTM on reserv
 
 \subsection{Settings}
 
-The TM models use fixed hyperparameters across datasets. The FPTM uses $n=100$ clauses per class ($n=200$ for Fashion-MNIST), $T=20$, $S=200$, $L=16$ and $L_F=8$. The values of $T$, $S$, $L$ and $L_F$ are those of the 200 clause MNIST example of the reference implementation~\cite{fptmcode}. All TM models train for 100 epochs. Section~\ref{sec:budget} repeats the vanilla TM with twice the clauses on the reservoir bits. Each TM model reports the test accuracy at the first epoch with the highest validation accuracy. The linear readouts select their regularization strength on the validation split. Supplementary Section~S2 lists all settings. The reservoir configuration was selected with the FPTM readout on the Fashion-MNIST validation split (Supplementary Section~S5) and then fixed for all datasets and all reservoir models. The other 19 datasets play no part in this selection.
+The TM models use fixed hyperparameters across datasets. The FPTM uses $n=100$ clauses per class ($n=200$ for Fashion-MNIST), $T=20$, $S=200$, $L=16$ and $L_F=8$. The values of $T$, $S$, $L$ and $L_F$ are those of the 200 clause configuration listed in the MNIST example of the reference implementation (commit e25a51e)~\cite{fptmcode}. All TM models train for 100 epochs. Section~\ref{sec:budget} repeats the vanilla TM with twice the clauses on the reservoir bits. Each TM model reports the test accuracy at the first epoch with the highest validation accuracy. The linear readouts select their regularization strength on the validation split. Supplementary Section~S2 lists all settings. The reservoir configuration was selected with the FPTM readout on the Fashion-MNIST validation split (Supplementary Section~S5) and then fixed for all datasets and all reservoir models. The other 19 datasets play no part in this selection.
 
 The FPTM models run on the reference implementation~\cite{fptmcode}, without modification. The vanilla TM and CoTM run on the TMU library~\cite{tmu}. Per training sample, the TMU vanilla TM and CoTM give negative feedback to one randomly chosen other class, while the FPTM gives feedback to all other classes. The linear readouts use scikit-learn~\cite{pedregosa2011sklearn}. The training runs execute on a server with two AMD EPYC 9534 processors (128 cores in total). Each FPTM run uses eight CPU threads. The vanilla TM and CoTM runs use the TMU CPU implementation. The timing measurements of Section~\ref{sec:mem} run on an Intel Xeon processor at 2.1~GHz with two cores and 7~GB of memory.
 
 \subsection{Metrics and statistics}
 
-Accuracy denotes the fraction of correctly classified test images. Accuracy differences are absolute differences, in \%. Macro-F1 is the unweighted mean over classes of the F1 score, the harmonic mean of precision and recall. Macro-F1 weights every class equally and thus exposes classifiers that favor the majority class. The rank of a model on a dataset is its position when the models are sorted by decreasing accuracy, with ties sharing the mean rank. The mean rank averages the ranks over the datasets. We test for differences among the nine models with the Friedman test, and we compare two models across the 20 datasets with the Wilcoxon signed rank test~\cite{wilcoxon1945,demsar2006}. When RvFTM or RvFTM-H is compared with the seven baseline models, we report $p$ values with the Holm correction over these seven comparisons~\cite{demsar2006}. Ranks and tests use the mean accuracies over the seeds, rounded to 0.01\%. The mean rows of the tables average the unrounded values. FPTM training uses parallel threads that update shared automata, and TMU draws its own random numbers, so a repeated run with the same seed can differ slightly. Every model runs with three seeds. Each seed draws a new reservoir and repeats the training of every readout. For the FPTM, the seed also sets the sample order and the random feedback draws. All reported accuracies, macro-F1 values and literal counts are means over the three seeds.
+Accuracy denotes the fraction of correctly classified test images. Accuracy differences are absolute differences, in \%. Macro-F1 is the unweighted mean over classes of the F1 score, the harmonic mean of precision and recall. Macro-F1 weights every class equally and thus exposes classifiers that favor the majority class. The rank of a model on a dataset is its position when the models are sorted by decreasing accuracy, with ties sharing the mean rank. The mean rank averages the ranks over the datasets. We test for differences among the nine models with the Friedman test, and we compare two models across the 20 datasets with the Wilcoxon signed rank test~\cite{wilcoxon1945,demsar2006}. The Wilcoxon $p$ values are two sided, and zero differences are dropped. When RvFTM or RvFTM-H is compared with the seven baseline models, we report $p$ values with the Holm correction over these seven comparisons~\cite{demsar2006}. Ranks and tests use the mean accuracies over the seeds, rounded to 0.01\%. The mean rows of the tables average the unrounded values. FPTM training uses parallel threads that update shared automata, and TMU draws its own random numbers, so a repeated run with the same seed can differ slightly. Every model runs with three seeds. Each seed draws a new reservoir and repeats the training of every readout. For the FPTM, the seed also sets the sample order and the random feedback draws. All reported accuracies, macro-F1 values and literal counts are means over the three seeds.
 
 \section{Results}
 \label{sec:results}
@@ -326,7 +326,7 @@ Mean rank & 5.73 & 2.58 & \textbf{1.90} & 8.85 & 7.75 & 6.70 & 4.40 & 3.95 & 3.1
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:acc} reports the test accuracy of the nine models on the 20 datasets. The Friedman test rejects equal performance of the nine models ($p=7.1\times10^{-23}$). RvFTM or RvFTM-H is the most accurate of the seven TMs on 19 datasets and the most accurate of all nine models on 12. On CUB birds, CoTM$_\mathrm{R}$ exceeds the better of RvFTM and RvFTM-H by 0.22\%. RvFTM alone exceeds the five baseline TMs on 16 datasets. RvFTM-H has the best mean rank, 1.90. RvFTM follows with 2.58, and LogReg$_\mathrm{R}$ with 3.15. RvFTM$_\mathrm{V}$ selects RvFTM-H on 15 datasets and reaches a mean accuracy of 73.54\%, the highest of all models.
+Table~\ref{tab:acc} reports the test accuracy of the nine models on the 20 datasets. The Friedman test rejects equal performance of the nine models ($p=7.1\times10^{-23}$). RvFTM or RvFTM-H is the most accurate of the seven TMs on 19 datasets and the most accurate of all nine models on 12. On CUB birds, CoTM$_\mathrm{R}$ exceeds the better of RvFTM and RvFTM-H by 0.22\%. RvFTM alone exceeds the five baseline TMs on 16 datasets. RvFTM-H has the best mean rank, 1.90. RvFTM follows with 2.58, and LogReg$_\mathrm{R}$ with 3.15. RvFTM$_\mathrm{V}$ selects RvFTM-H on 15 datasets and reaches a mean accuracy of 73.54\%, the highest of all models (Supplementary Table~S10).
 
 \begin{figure}[t]
 \centering
@@ -381,33 +381,33 @@ Supplementary Table~S7 reports the mean and the standard deviation of the test a
 \toprule
 Dataset & $K$ & FPTM & RvFTM & RvFTM-H & TM & TM$_\mathrm{R}$ & CoTM & CoTM$_\mathrm{R}$ & Ridge$_\mathrm{S}$ & LogReg$_\mathrm{R}$\\
 \midrule
-Fashion-MNIST & 10 & 99 & 130 & 133 & 1,531 & 1,716 & 1,609 & 1,794 & \textbf{60} & 164 \\
+Fashion-MNIST & 10 & 99.1 & 130 & 133 & 1,531 & 1,716 & 1,609 & 1,794 & \textbf{60.3} & 164 \\
 PlantVillage & 38 & \textbf{241} & 270 & 287 & 5,700 & 4,404 & 3,297 & 2,634 & 254 & 738 \\
 Fruits-360 & 131 & 869 & 1,017 & 2,396 & 19,650 & 15,084 & 4,023 & 3,360 & \textbf{824} & 2,448 \\
-Magnetic tile & 6 & 112 & 84 & 96 & 900 & 729 & 3,047 & 2,384 & \textbf{58} & 150 \\
-Sign digits & 10 & \textbf{65} & 102 & 105 & 1,500 & 1,188 & 3,078 & 2,415 & 83 & 224 \\
-Face mask & 2 & \textbf{12} & 52 & 52 & 300 & 270 & 3,016 & 2,352 & 34 & 77 \\
-Pavement types & 10 & \textbf{54} & 93 & 97 & 1,500 & 1,188 & 3,078 & 2,415 & 83 & 224 \\
+Magnetic tile & 6 & 112 & 84.5 & 95.5 & 900 & 729 & 3,047 & 2,384 & \textbf{58.3} & 150 \\
+Sign digits & 10 & \textbf{65.4} & 102 & 105 & 1,500 & 1,188 & 3,078 & 2,415 & 82.8 & 224 \\
+Face mask & 2 & \textbf{11.9} & 51.8 & 52.4 & 300 & 270 & 3,016 & 2,352 & 33.8 & 76.6 \\
+Pavement types & 10 & \textbf{53.6} & 93.0 & 96.8 & 1,500 & 1,188 & 3,078 & 2,415 & 82.8 & 224 \\
 Oxford-IIIT Pet & 37 & \textbf{210} & 247 & 254 & 5,550 & 4,289 & 3,289 & 2,626 & 248 & 720 \\
-Animals (6) & 6 & \textbf{31} & 71 & 73 & 900 & 729 & 3,047 & 2,384 & 58 & 150 \\
+Animals (6) & 6 & \textbf{30.6} & 70.8 & 73.0 & 900 & 729 & 3,047 & 2,384 & 58.3 & 150 \\
 CUB birds & 199 & 7,485 & 2,167 & 34,149 & 29,850 & 22,894 & 4,555 & 3,891 & \textbf{1,241} & 3,697 \\
-Carbon defects & 3 & \textbf{17} & 57 & 58 & 450 & 384 & 3,023 & 2,360 & 40 & 95 \\
-Brain MRI & 4 & \textbf{27} & 64 & 65 & 600 & 499 & 3,031 & 2,368 & 46 & 113 \\
-Intel scenes & 6 & \textbf{31} & 72 & 74 & 900 & 729 & 3,047 & 2,384 & 58 & 150 \\
-EuroSAT & 10 & \textbf{50} & 91 & 97 & 1,500 & 1,188 & 3,078 & 2,415 & 83 & 224 \\
-Malaria cells & 2 & \textbf{11} & 49 & 50 & 300 & 270 & 3,016 & 2,352 & 34 & 77 \\
-Concrete crack & 2 & \textbf{26} & 52 & 56 & 300 & 270 & 3,016 & 2,352 & 34 & 77 \\
+Carbon defects & 3 & \textbf{17.1} & 56.9 & 57.7 & 450 & 384 & 3,023 & 2,360 & 39.9 & 95.0 \\
+Brain MRI & 4 & \textbf{27.5} & 64.2 & 65.2 & 600 & 499 & 3,031 & 2,368 & 46.0 & 113 \\
+Intel scenes & 6 & \textbf{30.9} & 71.7 & 73.6 & 900 & 729 & 3,047 & 2,384 & 58.3 & 150 \\
+EuroSAT & 10 & \textbf{49.6} & 91.5 & 96.6 & 1,500 & 1,188 & 3,078 & 2,415 & 82.8 & 224 \\
+Malaria cells & 2 & \textbf{10.8} & 49.4 & 49.7 & 300 & 270 & 3,016 & 2,352 & 33.8 & 76.6 \\
+Concrete crack & 2 & \textbf{26.0} & 51.7 & 55.8 & 300 & 270 & 3,016 & 2,352 & 33.8 & 76.6 \\
 GTSRB & 43 & \textbf{202} & 281 & 286 & 6,450 & 4,978 & 3,336 & 2,673 & 285 & 830 \\
-Weather & 4 & \textbf{28} & 65 & 66 & 600 & 499 & 3,031 & 2,368 & 46 & 113 \\
-HAM10000 & 7 & \textbf{39} & 79 & 82 & 1,050 & 844 & 3,055 & 2,391 & 64 & 169 \\
-FER-2013 & 7 & \textbf{31} & 71 & 72 & 1,050 & 844 & 3,055 & 2,391 & 64 & 169 \\
+Weather & 4 & \textbf{27.6} & 64.5 & 65.8 & 600 & 499 & 3,031 & 2,368 & 46.0 & 113 \\
+HAM10000 & 7 & \textbf{39.1} & 79.3 & 81.8 & 1,050 & 844 & 3,055 & 2,391 & 64.4 & 169 \\
+FER-2013 & 7 & \textbf{31.5} & 71.4 & 72.3 & 1,050 & 844 & 3,055 & 2,391 & 64.4 & 169 \\
 \midrule
 Geo. mean & & 69 & 120 & 148 & 1,468 & 1,214 & 3,089 & 2,486 & 91 & 240 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:mem} reports the model memory, and Fig.~\ref{fig:memacc} places each model by its geometric mean memory and its mean accuracy. RvFTM needs from 49~KB to 2,167~KB per dataset. It fits within 64~KB on 4 datasets, within 128~KB on 14 and within 256~KB on 16. The model memory is read only and can reside in flash memory. A microcontroller with 1~MB of flash memory and 320~KB of SRAM~\cite{lin2020mcunet} holds RvFTM on 18 of the 20 datasets with the largest model over the three seeds (Fruits-360 needs 1,181~KB with seed 1), and the working memory of about 5.4~KB occupies less than 2\% of its SRAM. The FPTM on pixels and Ridge$_\mathrm{S}$ are the smallest models. The FPTM stores no reservoir, and Ridge$_\mathrm{S}$ stores one weight per state rather than per bit. They are 7.1\% and 2.5\% less accurate than RvFTM on average.
+Table~\ref{tab:mem} reports the model memory, and Fig.~\ref{fig:memacc} places each model by its geometric mean memory and its mean accuracy. RvFTM needs from 49~KB to 2,167~KB per dataset. It fits within 64~KB on 4 datasets, within 128~KB on 14 and within 256~KB on 16. The model memory is read only and can reside in flash memory. The STM32F746 microcontroller targeted by MCUNet, with 1~MB of flash memory and 320~KB of SRAM~\cite{lin2020mcunet}, holds RvFTM on 18 of the 20 datasets with the largest model over the three seeds (Fruits-360 needs 1,181~KB with seed 1), and the working memory of about 5.4~KB occupies less than 2\% of its SRAM. The FPTM on pixels and Ridge$_\mathrm{S}$ are the smallest models. The FPTM stores no reservoir, and Ridge$_\mathrm{S}$ stores one weight per state rather than per bit. They are 7.1\% and 2.5\% less accurate than RvFTM on average.
 
 \begin{table}[t]
 \centering
@@ -428,7 +428,7 @@ Parameters & FPTM & RvFTM & RvFTM-H & TM & TM$_\mathrm{R}$ & CoTM & CoTM$_\mathr
 
 Table~\ref{tab:int8} repeats the memory comparison with 8 bit parameters. With 8 bit stored filter weights, recurrent weights, biases and thresholds, and 32 bit floating point arithmetic in the reservoir, a median of 0.9\% of the reservoir bits of the test images change, with a range of 0.7\% to 2.7\% over the datasets (seed 1). The reservoir and its thresholds then occupy 10.0~KB, and RvFTM needs 77~KB as a geometric mean. It fits within 128~KB on 15 datasets. The linear readouts shrink by a factor of four. LogReg$_\mathrm{R}$ then needs 60~KB and is smaller than RvFTM on 19 datasets, and Ridge$_\mathrm{S}$ needs 23~KB. Among the TMs in the formats of Table~\ref{tab:mem}, only the FPTM on pixels needs less geometric mean memory than RvFTM, and it is 7.1\% less accurate. In the sparse format, TM, TM$_\mathrm{R}$, CoTM and CoTM$_\mathrm{R}$ need 288, 201, 417 and 205~KB as geometric means, against 120~KB for RvFTM. Section~\ref{sec:budget} adds the vanilla TM with twice the clauses. Over all nine models, the FPTM on pixels, Ridge$_\mathrm{S}$, RvFTM and RvFTM-H form the Pareto front of mean accuracy versus geometric mean memory with 32 bit parameters (Fig.~\ref{fig:memacc}).
 
-The reservoir also shortens training. As a geometric mean over epochs 2 and 3 of the timing run, an RvFTM training epoch takes 0.76$\times$ the time of an FPTM epoch. The epoch time excludes the reservoir pass, which runs once before training. RvFTM trains faster on 19 datasets. An RvFTM epoch takes 4.0~s as a median over the datasets, from 0.4~s to 69.0~s, and the reservoir pass over a dataset takes at most 90.4~s (Supplementary Table~S6). In batches of 64 test images on two threads, the RvFTM readout of the timing run needs 12.7~$\mu$s per image as a median over the datasets, from 1.0~$\mu$s to 2,037~$\mu$s. The readout time is a mean over the evaluations after training epochs 2 and 3. At these epochs, the clauses hold more literals than in the reported models on 19 of the 20 datasets. The longest time occurs on CUB birds, with 199 classes. On this processor, the software reservoir pass takes 0.53 to 1.00~ms per image and thus dominates the inference time on 19 datasets. Per $32\times32\times3$ image, the reservoir needs about 4.2 million multiply accumulate operations and 25,088 tanh evaluations, while the readout tests each included literal once. A reservoir in the front end moves this step out of the digital processor.
+The reservoir also shortens training. As a geometric mean over epochs 2 and 3 of the timing run, an RvFTM training epoch takes 0.76$\times$ the time of an FPTM epoch. The epoch time excludes the reservoir pass, which runs once before training. RvFTM trains faster on 19 datasets. An RvFTM epoch takes 4.0~s as a median over the datasets, from 0.4~s to 69.0~s, and the reservoir pass over a dataset takes at most 90.4~s (Supplementary Table~S6). In batches of 64 test images on two threads, the RvFTM readout of the timing run needs 12.7~$\mu$s per image as a median over the datasets, from 1.0~$\mu$s to 2,037~$\mu$s. The readout time is a mean over the evaluations after training epochs 2 and 3. At these epochs, the clauses hold more literals than in the reported models on 19 of the 20 datasets. The longest time occurs on CUB birds, with 199 classes. On this processor, the software reservoir pass takes 0.5 to 1.0~ms per image and thus dominates the inference time on 19 datasets. Per $32\times32\times3$ image, the reservoir needs about 4.2 million multiply accumulate operations and 25,088 tanh evaluations, while the readout tests each included literal once. A reservoir in the front end moves this step out of the digital processor.
 
 \begin{figure}[t]
 \centering
@@ -503,7 +503,7 @@ Model & Setting & Accuracy (\%)\\
 CTM~\cite{granmo2019ctm} & convolutional clauses, peak accuracy & 91.5\\
 Convolutional CoTM~\cite{glimsdal2021cotm} & 50 clauses per class, mean accuracy & 86.79\\
 Convolutional CoTM~\cite{glimsdal2021cotm} & 8000 clauses per class, mean accuracy & 91.18\\
-Convolutional CoTM~\cite{glimsdal2021cotm} & 64,000 clauses, mean accuracy & 91.83\\
+CoTM~\cite{glimsdal2021cotm} & 64,000 clauses, mean accuracy & 91.83\\
 Convolutional CoTM chip~\cite{tunheim2025asic} & 128 clauses, 65~nm & 84.54\\
 CTM with Drop Clause~\cite{sharma2023dropclause} & convolutional clauses, peak accuracy & 92.5\\
 TM Composite~\cite{granmo2023composites} & team of specialized TMs & 93.0\\

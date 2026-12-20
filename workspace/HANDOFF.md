@@ -1,4 +1,4 @@
-# RvFTM workspace: status and how to continue (18 Dec 2026)
+# RvFTM workspace: status and how to continue (20 Dec 2026)
 
 Private working copy of the RvFTM paper project. The public code release is github.com/leonid-yavits/Reservoir-FTM (commit 18af9c3, 18 Dec 2026).
 
@@ -28,3 +28,8 @@ Private working copy of the RvFTM paper project. The public code release is gith
   4. Interpretability analysis for KBS fit.
   5. CRediT roles.
 - Do not submit without Leonid's explicit "submit".
+
+## Round 22 (20 Dec 2026, reviewers saw only paper, supplementary and cover letter)
+- Verdicts: domain, methods, editor Major revision; numbers Minor revision; references reviewer stopped.
+- Fixes applied: majority class column in Table 2, Supplementary Table S10 (validation selected variant), FPTM settings source (200 clause configuration in the reference MNIST example, commit e25a51e), Table 8 CoTM label, STM32F746 named, two cellular automata reservoir references, Wilcoxon details, memory values below 100 KB with one decimal.
+- Remaining items need new runs or Leonid's decision (see review/round22_journal and the 20 Dec email).

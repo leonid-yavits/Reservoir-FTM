@@ -185,6 +185,7 @@ Dataset & FPTM & RvFTM & RvFTM-H & CoTM$_\mathrm{R}$ & Ridge$_\mathrm{S}$ & LogR
 \end{tabular}}
 \end{table}
 
+
 \section{Convolutional CoTM}
 \label{sec:s-conv}
 Table~\ref{tab:s-conv} compares a convolutional CoTM on the pixel bits with the FPTM models, all with seed 1 and 100 epochs. The convolutional CoTM uses 2000 clauses, $T=2000$, $s=10$ and $10\times10$ patches, and runs on the TMU library.
@@ -217,6 +218,24 @@ Table~\ref{tab:s-edge} compares the FPTM on edge filtered pixels with the FPTM m
 Dataset & FPTM & Edge & Edge+pixel & RvFTM & RvFTM-H\\
 \midrule
 <<EDGE_ROWS>>
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Validation selected variant}
+\label{sec:s-sel}
+RvFTM$_\mathrm{V}$ takes, on each dataset, RvFTM or RvFTM-H, whichever has the higher mean validation accuracy over the three seeds. Table~\ref{tab:s-sel} lists the validation accuracies, the selected variant, its mean test accuracy and its model memory.
+
+\begin{table}[h]
+\centering
+\caption{Validation selected variant RvFTM$_\mathrm{V}$. Val.: mean validation accuracy over three seeds (\%). Test: mean test accuracy of the selected variant (\%). Memory: model memory of the selected variant (KB), mean over seeds. Last row: mean test accuracy and geometric mean memory.}
+\label{tab:s-sel}
+\footnotesize
+\begin{tabular}{lrrlrr}
+\toprule
+Dataset & Val. RvFTM & Val. RvFTM-H & Selected & Test & Memory\\
+\midrule
+<<SEL_ROWS>>
 \bottomrule
 \end{tabular}
 \end{table}

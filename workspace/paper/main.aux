@@ -26,9 +26,6 @@
 \citation{elmisadr2025asymmetric}
 \citation{helin2025uncertainty}
 \citation{kundu2026review}
-\@writefile{toc}{\contentsline {section}{\numberline {2}Background and related work}{3}{section.2}\protected@file@percent }
-\newlabel{sec:background}{{2}{3}{Background and related work}{section.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Tsetlin machines}{3}{subsection.2.1}\protected@file@percent }
 \citation{abeyrathna2020regression}
 \citation{abeyrathna2021weighted}
 \citation{saha2022relational}
@@ -48,6 +45,9 @@
 \citation{bhattarai2022novelty}
 \citation{lei2021kws}
 \citation{blakely2021closedform}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Background and related work}{3}{section.2}\protected@file@percent }
+\newlabel{sec:background}{{2}{3}{Background and related work}{section.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Tsetlin machines}{3}{subsection.2.1}\protected@file@percent }
 \citation{wheeldon2020tmhw}
 \citation{lei2020arithmetic}
 \citation{shafik2020explainability}
@@ -106,6 +106,8 @@
 \citation{huang2006elm}
 \citation{gal_rescnn2026}
 \citation{saxe2011random}
+\citation{yilmaz2014ca}
+\citation{nichele2017ca}
 \citation{kleyko2022intesn}
 \citation{lin2020mcunet}
 \citation{lin2020mcunet}
@@ -113,14 +115,14 @@
 \citation{hubara2016bnn}
 \citation{rastegari2016xnornet}
 \citation{chang2018hybrid,mengu2020hybrid}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Memory constrained edge inference}{6}{subsection.2.3}\protected@file@percent }
 \citation{buckman2018thermometer}
-\citation{jaeger2001esn,jaeger2007leaky}
 \@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces RvFTM. Dashed blocks are not trained. The echo state reservoir reads the image one column per time step, and its recurrent weights $\mathbf  {W}$ carry the state from column to column. The reservoir configuration and the three seeds are the same for all datasets. The thermometer thresholds are fitted once per dataset and reservoir draw. Only the FPTM readout is trained. RvFTM-H adds the thermometer coded pixels to the reservoir bits.}}{7}{figure.1}\protected@file@percent }
 \newlabel{fig:arch}{{1}{7}{RvFTM. Dashed blocks are not trained. The echo state reservoir reads the image one column per time step, and its recurrent weights $\mathbf {W}$ carry the state from column to column. The reservoir configuration and the three seeds are the same for all datasets. The thermometer thresholds are fitted once per dataset and reservoir draw. Only the FPTM readout is trained. RvFTM-H adds the thermometer coded pixels to the reservoir bits}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Memory constrained edge inference}{7}{subsection.2.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Booleanization}{7}{subsection.2.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {3}Reservoir Fuzzy-Pattern Tsetlin Machine}{7}{section.3}\protected@file@percent }
 \newlabel{sec:rvftm}{{3}{7}{Reservoir Fuzzy-Pattern Tsetlin Machine}{section.3}{}}
+\citation{jaeger2001esn,jaeger2007leaky}
 \citation{jaeger2001esn,lukosevicius2009rc,lukosevicius2012practical}
 \citation{yildiz2012esp}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Echo state reservoir}{8}{subsection.3.1}\protected@file@percent }
@@ -128,17 +130,17 @@
 \citation{hnilov2025fptm}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Booleanization}{9}{subsection.3.2}\protected@file@percent }
 \newlabel{eq:thermo}{{2}{9}{Booleanization}{equation.3.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}FPTM readout}{9}{subsection.3.3}\protected@file@percent }
 \citation{abeyrathna2023csc}
-\citation{fptmcode}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}FPTM readout}{10}{subsection.3.3}\protected@file@percent }
 \newlabel{eq:fuzzy}{{3}{10}{FPTM readout}{equation.3.3}{}}
-\citation{tmu}
+\citation{fptmcode}
 \@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces RvFTM training and inference.}}{11}{algorithm.1}\protected@file@percent }
 \newlabel{alg:rvftm}{{1}{11}{FPTM readout}{algorithm.1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {4}Model memory}{11}{section.4}\protected@file@percent }
-\newlabel{sec:memory}{{4}{11}{Model memory}{section.4}{}}
+\citation{tmu}
 \@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Model memory per image classifier. $K$: classes, $n$: FPTM clauses per class, $n_v$: vanilla TM clauses per class, $N_c$: shared CoTM clauses, $d$: input bits, $N_s$: reservoir states, $\ell $: included literals. $M_R=4(Fk^2C+3F^2+F)$ bytes: reservoir input filters, recurrent weights and biases. $M_\theta =12N_s$ bytes: thermometer thresholds.}}{12}{table.1}\protected@file@percent }
 \newlabel{tab:memformula}{{1}{12}{Model memory per image classifier. $K$: classes, $n$: FPTM clauses per class, $n_v$: vanilla TM clauses per class, $N_c$: shared CoTM clauses, $d$: input bits, $N_s$: reservoir states, $\ell $: included literals. $M_R=4(Fk^2C+3F^2+F)$ bytes: reservoir input filters, recurrent weights and biases. $M_\theta =12N_s$ bytes: thermometer thresholds}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Model memory}{12}{section.4}\protected@file@percent }
+\newlabel{sec:memory}{{4}{12}{Model memory}{section.4}{}}
 \citation{xiao2017fmnist}
 \citation{hughes2015plantvillage}
 \citation{muresan2018fruits}
@@ -158,31 +160,31 @@
 \citation{ajayi2018weather}
 \citation{tschandl2018ham}
 \citation{goodfellow2013fer}
-\citation{fptmcode}
 \@writefile{toc}{\contentsline {section}{\numberline {5}Evaluation methodology}{13}{section.5}\protected@file@percent }
 \newlabel{sec:method}{{5}{13}{Evaluation methodology}{section.5}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Datasets}{13}{subsection.5.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Models}{13}{subsection.5.2}\protected@file@percent }
 \citation{fptmcode}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Datasets. Train, validation and test sizes in images. Maj.: accuracy of predicting the most frequent class of the test split.}}{14}{table.2}\protected@file@percent }
+\newlabel{tab:datasets}{{2}{14}{Datasets. Train, validation and test sizes in images. Maj.: accuracy of predicting the most frequent class of the test split}{table.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Settings}{14}{subsection.5.3}\protected@file@percent }
+\citation{fptmcode}
 \citation{tmu}
 \citation{pedregosa2011sklearn}
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Datasets. Train, validation and test sizes in images.}}{14}{table.2}\protected@file@percent }
-\newlabel{tab:datasets}{{2}{14}{Datasets. Train, validation and test sizes in images}{table.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Settings}{14}{subsection.5.3}\protected@file@percent }
 \citation{wilcoxon1945,demsar2006}
 \citation{demsar2006}
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Metrics and statistics}{15}{subsection.5.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {6}Results}{15}{section.6}\protected@file@percent }
-\newlabel{sec:results}{{6}{15}{Results}{section.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Accuracy}{15}{subsection.6.1}\protected@file@percent }
 \@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Test accuracy (\%), mean over three seeds. Bold marks the best model of each dataset. The subscript R denotes a model on the reservoir bits, and Ridge$_\mathrm  {S}$ is ridge regression on the real valued reservoir states. The last rows give the mean accuracy and the mean rank (lower is better) over the 20 datasets.}}{16}{table.3}\protected@file@percent }
 \newlabel{tab:acc}{{3}{16}{Test accuracy (\%), mean over three seeds. Bold marks the best model of each dataset. The subscript R denotes a model on the reservoir bits, and Ridge$_\mathrm {S}$ is ridge regression on the real valued reservoir states. The last rows give the mean accuracy and the mean rank (lower is better) over the 20 datasets}{table.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Results}{16}{section.6}\protected@file@percent }
+\newlabel{sec:results}{{6}{16}{Results}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Accuracy}{16}{subsection.6.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Reservoir versus pixels}{16}{section*.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{RvFTM versus other TMs}{16}{section*.2}\protected@file@percent }
 \@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Accuracy difference of RvFTM and RvFTM-H relative to the FPTM on pixel bits, per dataset.}}{17}{figure.2}\protected@file@percent }
 \newlabel{fig:gain}{{2}{17}{Accuracy difference of RvFTM and RvFTM-H relative to the FPTM on pixel bits, per dataset}{figure.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{RvFTM versus other TMs}{17}{section*.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Convolutional CoTM}{17}{section*.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{FPTM on edge filtered pixels}{17}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{FPTM on edge filtered pixels}{18}{section*.4}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{RvFTM versus reservoir readouts}{18}{section*.5}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Macro-F1}{18}{section*.6}\protected@file@percent }
 \citation{lin2020mcunet}
@@ -195,12 +197,6 @@
 \newlabel{tab:mem}{{5}{20}{Model memory (KB) including the reservoir and the thresholds where a model uses them. The FPTM models are in the sparse format, and the vanilla TM and CoTM in the dense format of their implementation. Weights, biases and thresholds are 32 bit values. Bold marks the smallest model of each dataset. The last row gives the geometric mean over the 20 datasets}{table.5}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Geometric mean model memory (KB) over the 20 datasets with 32 bit and with 8 bit filter weights, recurrent weights, biases, thresholds and readout weights. The FPTM models keep 16 bit literal indices, and the vanilla TM and CoTM keep one include bit per automaton.}}{21}{table.6}\protected@file@percent }
 \newlabel{tab:int8}{{6}{21}{Geometric mean model memory (KB) over the 20 datasets with 32 bit and with 8 bit filter weights, recurrent weights, biases, thresholds and readout weights. The FPTM models keep 16 bit literal indices, and the vanilla TM and CoTM keep one include bit per automaton}{table.6}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Mean test accuracy versus geometric mean model memory over the 20 datasets. Filled markers denote RvFTM and RvFTM-H. The vanilla TM and CoTM are in the dense format of their implementation. Table~\ref {tab:budget} reports TM$_\mathrm  {R}^{2n}$ and CoTM$_\mathrm  {R}$ in the sparse format.}}{21}{figure.3}\protected@file@percent }
-\newlabel{fig:memacc}{{3}{21}{Mean test accuracy versus geometric mean model memory over the 20 datasets. Filled markers denote RvFTM and RvFTM-H. The vanilla TM and CoTM are in the dense format of their implementation. Table~\ref {tab:budget} reports TM$_\mathrm {R}^{2n}$ and CoTM$_\mathrm {R}$ in the sparse format}{figure.3}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Fashion-MNIST test accuracy versus the number of included literals, for 20, 200 and 512 clauses per class, seed 1. All models train for 100 epochs. The 20 clause models use $L=150$ and $L_F=75$, and the 512 clause models use $T=32$.}}{22}{figure.4}\protected@file@percent }
-\newlabel{fig:sweep}{{4}{22}{Fashion-MNIST test accuracy versus the number of included literals, for 20, 200 and 512 clauses per class, seed 1. All models train for 100 epochs. The 20 clause models use $L=150$ and $L_F=75$, and the 512 clause models use $T=32$}{figure.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Doubled clause budget and sparse format}{22}{subsection.6.4}\protected@file@percent }
-\newlabel{sec:budget}{{6.4}{22}{Doubled clause budget and sparse format}{subsection.6.4}{}}
 \citation{granmo2019ctm}
 \citation{glimsdal2021cotm}
 \citation{glimsdal2021cotm}
@@ -213,17 +209,23 @@
 \citation{hnilov2025fptm}
 \citation{lopezortiz2024mresn}
 \citation{lopezortiz2024mresn}
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Doubled clause budget on the reservoir bits. TM$_\mathrm  {R}^{2n}$ is the vanilla TM with twice the clauses of RvFTM per class ($2n=200$, 400 for Fashion-MNIST), $T=50$ (100 for Fashion-MNIST) and $s=10$, and trains for 100 epochs. CoTM$_\mathrm  {R}$ is the model of Table~\ref {tab:acc}. Accuracy in \%, memory in KB, including the reservoir and thresholds.}}{23}{table.7}\protected@file@percent }
-\newlabel{tab:budget}{{7}{23}{Doubled clause budget on the reservoir bits. TM$_\mathrm {R}^{2n}$ is the vanilla TM with twice the clauses of RvFTM per class ($2n=200$, 400 for Fashion-MNIST), $T=50$ (100 for Fashion-MNIST) and $s=10$, and trains for 100 epochs. CoTM$_\mathrm {R}$ is the model of Table~\ref {tab:acc}. Accuracy in \%, memory in KB, including the reservoir and thresholds}{table.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Mean test accuracy versus geometric mean model memory over the 20 datasets. Filled markers denote RvFTM and RvFTM-H. The vanilla TM and CoTM are in the dense format of their implementation. Table~\ref {tab:budget} reports TM$_\mathrm  {R}^{2n}$ and CoTM$_\mathrm  {R}$ in the sparse format.}}{22}{figure.3}\protected@file@percent }
+\newlabel{fig:memacc}{{3}{22}{Mean test accuracy versus geometric mean model memory over the 20 datasets. Filled markers denote RvFTM and RvFTM-H. The vanilla TM and CoTM are in the dense format of their implementation. Table~\ref {tab:budget} reports TM$_\mathrm {R}^{2n}$ and CoTM$_\mathrm {R}$ in the sparse format}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Doubled clause budget and sparse format}{22}{subsection.6.4}\protected@file@percent }
+\newlabel{sec:budget}{{6.4}{22}{Doubled clause budget and sparse format}{subsection.6.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Fashion-MNIST test accuracy versus the number of included literals, for 20, 200 and 512 clauses per class, seed 1. All models train for 100 epochs. The 20 clause models use $L=150$ and $L_F=75$, and the 512 clause models use $T=32$.}}{23}{figure.4}\protected@file@percent }
+\newlabel{fig:sweep}{{4}{23}{Fashion-MNIST test accuracy versus the number of included literals, for 20, 200 and 512 clauses per class, seed 1. All models train for 100 epochs. The 20 clause models use $L=150$ and $L_F=75$, and the 512 clause models use $T=32$}{figure.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.5}Comparison with published results on Fashion-MNIST}{23}{subsection.6.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.6}Discussion}{23}{subsection.6.6}\protected@file@percent }
 \citation{appeltant2011single,larger2012photonic,paquot2012optoelectronic,duport2012alloptical}
 \citation{rafayelyan2020optical}
 \citation{tanaka2019physical}
 \citation{wheeldon2020tmhw,tunheim2025asic}
-\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Fashion-MNIST accuracy of published TM and reservoir computing classifiers and of RvFTM. Peak accuracy is the highest test accuracy over the training epochs. The RvFTM values are means over three seeds.}}{24}{table.8}\protected@file@percent }
-\newlabel{tab:published}{{8}{24}{Fashion-MNIST accuracy of published TM and reservoir computing classifiers and of RvFTM. Peak accuracy is the highest test accuracy over the training epochs. The RvFTM values are means over three seeds}{table.8}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.6}Discussion}{24}{subsection.6.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Outlook: fixed front end}{25}{section*.7}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Doubled clause budget on the reservoir bits. TM$_\mathrm  {R}^{2n}$ is the vanilla TM with twice the clauses of RvFTM per class ($2n=200$, 400 for Fashion-MNIST), $T=50$ (100 for Fashion-MNIST) and $s=10$, and trains for 100 epochs. CoTM$_\mathrm  {R}$ is the model of Table~\ref {tab:acc}. Accuracy in \%, memory in KB, including the reservoir and thresholds.}}{24}{table.7}\protected@file@percent }
+\newlabel{tab:budget}{{7}{24}{Doubled clause budget on the reservoir bits. TM$_\mathrm {R}^{2n}$ is the vanilla TM with twice the clauses of RvFTM per class ($2n=200$, 400 for Fashion-MNIST), $T=50$ (100 for Fashion-MNIST) and $s=10$, and trains for 100 epochs. CoTM$_\mathrm {R}$ is the model of Table~\ref {tab:acc}. Accuracy in \%, memory in KB, including the reservoir and thresholds}{table.7}{}}
+\@writefile{toc}{\contentsline {paragraph}{Outlook: fixed front end}{24}{section*.7}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Fashion-MNIST accuracy of published TM and reservoir computing classifiers and of RvFTM. Peak accuracy is the highest test accuracy over the training epochs. The RvFTM values are means over three seeds.}}{25}{table.8}\protected@file@percent }
+\newlabel{tab:published}{{8}{25}{Fashion-MNIST accuracy of published TM and reservoir computing classifiers and of RvFTM. Peak accuracy is the highest test accuracy over the training epochs. The RvFTM values are means over three seeds}{table.8}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {7}Conclusion}{25}{section.7}\protected@file@percent }
 \newlabel{sec:conclusion}{{7}{25}{Conclusion}{section.7}{}}
 \bibstyle{elsarticle-num}
@@ -340,35 +342,37 @@
 \bibcite{huang2006elm}{{110}{}{{}}{{}}}
 \bibcite{gal_rescnn2026}{{111}{}{{}}{{}}}
 \bibcite{saxe2011random}{{112}{}{{}}{{}}}
-\bibcite{kleyko2022intesn}{{113}{}{{}}{{}}}
-\bibcite{lin2020mcunet}{{114}{}{{}}{{}}}
-\bibcite{buckman2018thermometer}{{115}{}{{}}{{}}}
-\bibcite{jaeger2007leaky}{{116}{}{{}}{{}}}
-\bibcite{lukosevicius2012practical}{{117}{}{{}}{{}}}
-\bibcite{yildiz2012esp}{{118}{}{{}}{{}}}
-\bibcite{fptmcode}{{119}{}{{}}{{}}}
-\bibcite{tmu}{{120}{}{{}}{{}}}
-\bibcite{xiao2017fmnist}{{121}{}{{}}{{}}}
-\bibcite{hughes2015plantvillage}{{122}{}{{}}{{}}}
-\bibcite{muresan2018fruits}{{123}{}{{}}{{}}}
-\bibcite{huang2020mtile}{{124}{}{{}}{{}}}
-\bibcite{mavi2020signdigits}{{125}{}{{}}{{}}}
-\bibcite{deb2020facemask}{{126}{}{{}}{{}}}
-\bibcite{vestena2024pavements}{{127}{}{{}}{{}}}
-\bibcite{parkhi2012pets}{{128}{}{{}}{{}}}
-\bibcite{wah2011cub}{{129}{}{{}}{{}}}
-\bibcite{silenzi2023carbon}{{130}{}{{}}{{}}}
-\bibcite{nickparvar2021brain}{{131}{}{{}}{{}}}
-\bibcite{intel2018scenes}{{132}{}{{}}{{}}}
-\bibcite{helber2019eurosat}{{133}{}{{}}{{}}}
-\bibcite{rajaraman2018malaria}{{134}{}{{}}{{}}}
-\bibcite{ozgenel2019crack}{{135}{}{{}}{{}}}
-\bibcite{stallkamp2012gtsrb}{{136}{}{{}}{{}}}
-\bibcite{ajayi2018weather}{{137}{}{{}}{{}}}
-\bibcite{tschandl2018ham}{{138}{}{{}}{{}}}
-\bibcite{goodfellow2013fer}{{139}{}{{}}{{}}}
-\bibcite{pedregosa2011sklearn}{{140}{}{{}}{{}}}
-\bibcite{wilcoxon1945}{{141}{}{{}}{{}}}
-\bibcite{demsar2006}{{142}{}{{}}{{}}}
+\bibcite{yilmaz2014ca}{{113}{}{{}}{{}}}
+\bibcite{nichele2017ca}{{114}{}{{}}{{}}}
+\bibcite{kleyko2022intesn}{{115}{}{{}}{{}}}
+\bibcite{lin2020mcunet}{{116}{}{{}}{{}}}
+\bibcite{buckman2018thermometer}{{117}{}{{}}{{}}}
+\bibcite{jaeger2007leaky}{{118}{}{{}}{{}}}
+\bibcite{lukosevicius2012practical}{{119}{}{{}}{{}}}
+\bibcite{yildiz2012esp}{{120}{}{{}}{{}}}
+\bibcite{fptmcode}{{121}{}{{}}{{}}}
+\bibcite{tmu}{{122}{}{{}}{{}}}
+\bibcite{xiao2017fmnist}{{123}{}{{}}{{}}}
+\bibcite{hughes2015plantvillage}{{124}{}{{}}{{}}}
+\bibcite{muresan2018fruits}{{125}{}{{}}{{}}}
+\bibcite{huang2020mtile}{{126}{}{{}}{{}}}
+\bibcite{mavi2020signdigits}{{127}{}{{}}{{}}}
+\bibcite{deb2020facemask}{{128}{}{{}}{{}}}
+\bibcite{vestena2024pavements}{{129}{}{{}}{{}}}
+\bibcite{parkhi2012pets}{{130}{}{{}}{{}}}
+\bibcite{wah2011cub}{{131}{}{{}}{{}}}
+\bibcite{silenzi2023carbon}{{132}{}{{}}{{}}}
+\bibcite{nickparvar2021brain}{{133}{}{{}}{{}}}
+\bibcite{intel2018scenes}{{134}{}{{}}{{}}}
+\bibcite{helber2019eurosat}{{135}{}{{}}{{}}}
+\bibcite{rajaraman2018malaria}{{136}{}{{}}{{}}}
+\bibcite{ozgenel2019crack}{{137}{}{{}}{{}}}
+\bibcite{stallkamp2012gtsrb}{{138}{}{{}}{{}}}
+\bibcite{ajayi2018weather}{{139}{}{{}}{{}}}
+\bibcite{tschandl2018ham}{{140}{}{{}}{{}}}
+\bibcite{goodfellow2013fer}{{141}{}{{}}{{}}}
+\bibcite{pedregosa2011sklearn}{{142}{}{{}}{{}}}
+\bibcite{wilcoxon1945}{{143}{}{{}}{{}}}
+\bibcite{demsar2006}{{144}{}{{}}{{}}}
 \providecommand\NAT@force@numbers{}\NAT@force@numbers
-\gdef \@abspage@last{42}
+\gdef \@abspage@last{43}

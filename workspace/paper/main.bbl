@@ -734,6 +734,14 @@ A.~M. Saxe, P.~W. Koh, Z.~Chen, M.~Bhand, B.~Suresh, A.~Y. Ng, On random
   weights and unsupervised feature learning, in: Proceedings of the 28th
   International Conference on Machine Learning (ICML), 2011.
 
+\bibitem{yilmaz2014ca}
+O.~Yilmaz, Reservoir computing using cellular automata, arXiv preprint
+  arXiv:1410.0162 (2014).
+
+\bibitem{nichele2017ca}
+S.~Nichele, M.~S. Gundersen, Reservoir computing using non-uniform binary
+  cellular automata, arXiv preprint arXiv:1702.03812 (2017).
+
 \bibitem{kleyko2022intesn}
 D.~Kleyko, E.~P. Frady, M.~Kheffache, E.~Osipov, Integer echo state networks:
   efficient reservoir computing for digital hardware, IEEE Transactions on

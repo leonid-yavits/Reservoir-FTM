@@ -283,6 +283,7 @@ FER-2013 & 40.40 $\pm$ 0.35 & 45.50 $\pm$ 0.80 & \textbf{45.77 $\pm$ 0.46} & 38.
 \end{tabular}}
 \end{table}
 
+
 \section{Convolutional CoTM}
 \label{sec:s-conv}
 Table~\ref{tab:s-conv} compares a convolutional CoTM on the pixel bits with the FPTM models, all with seed 1 and 100 epochs. The convolutional CoTM uses 2000 clauses, $T=2000$, $s=10$ and $10\times10$ patches, and runs on the TMU library.
@@ -357,6 +358,45 @@ HAM10000 & 68.37 & 69.87 & 70.67 & \textbf{72.97} & 72.27 \\
 FER-2013 & 40.71 & 44.71 & 45.32 & \textbf{45.60} & 45.49 \\
 \midrule
 Mean & 65.18 & 67.16 & 71.38 & 72.44 & 73.50 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Validation selected variant}
+\label{sec:s-sel}
+RvFTM$_\mathrm{V}$ takes, on each dataset, RvFTM or RvFTM-H, whichever has the higher mean validation accuracy over the three seeds. Table~\ref{tab:s-sel} lists the validation accuracies, the selected variant, its mean test accuracy and its model memory.
+
+\begin{table}[h]
+\centering
+\caption{Validation selected variant RvFTM$_\mathrm{V}$. Val.: mean validation accuracy over three seeds (\%). Test: mean test accuracy of the selected variant (\%). Memory: model memory of the selected variant (KB), mean over seeds. Last row: mean test accuracy and geometric mean memory.}
+\label{tab:s-sel}
+\footnotesize
+\begin{tabular}{lrrlrr}
+\toprule
+Dataset & Val. RvFTM & Val. RvFTM-H & Selected & Test & Memory\\
+\midrule
+Fashion-MNIST & 90.92 & 91.64 & RvFTM-H & 90.77 & 133 \\
+PlantVillage & 89.63 & 91.18 & RvFTM-H & 90.47 & 287 \\
+Fruits-360 & 100.00 & 100.00 & RvFTM & 93.13 & 1,017 \\
+Magnetic tile & 94.39 & 93.15 & RvFTM & 96.13 & 84 \\
+Sign digits & 89.90 & 90.71 & RvFTM-H & 90.14 & 105 \\
+Face mask & 94.09 & 94.50 & RvFTM-H & 95.68 & 52 \\
+Pavement types & 61.83 & 68.42 & RvFTM-H & 62.70 & 97 \\
+Oxford-IIIT Pet & 17.15 & 18.33 & RvFTM-H & 14.33 & 254 \\
+Animals (6) & 63.31 & 64.58 & RvFTM-H & 62.64 & 73 \\
+CUB birds & 5.58 & 4.84 & RvFTM & 3.88 & 2,167 \\
+Carbon defects & 61.11 & 67.22 & RvFTM-H & 63.56 & 58 \\
+Brain MRI & 96.03 & 95.68 & RvFTM & 96.29 & 64 \\
+Intel scenes & 68.14 & 70.73 & RvFTM-H & 67.83 & 74 \\
+EuroSAT & 72.81 & 76.19 & RvFTM-H & 74.88 & 97 \\
+Malaria cells & 82.41 & 82.67 & RvFTM-H & 81.53 & 50 \\
+Concrete crack & 98.43 & 98.93 & RvFTM-H & 98.57 & 56 \\
+GTSRB & 99.39 & 99.41 & RvFTM-H & 82.41 & 286 \\
+Weather & 89.63 & 92.22 & RvFTM-H & 88.10 & 66 \\
+HAM10000 & 78.08 & 78.00 & RvFTM & 72.07 & 79 \\
+FER-2013 & 44.65 & 45.17 & RvFTM-H & 45.77 & 72 \\
+\midrule
+Mean / geo. mean & & & & 73.54 & 122 \\
 \bottomrule
 \end{tabular}
 \end{table}
